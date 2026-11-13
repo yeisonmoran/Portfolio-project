@@ -1,0 +1,94 @@
+import { env } from '../src/config/env.js'
+import { supabase } from '../src/db/supabase.js'
+
+const TABLES = [
+  'profiles',
+  'projects',
+  'experiences',
+  'education',
+  'tech_stack',
+  'value_propositions',
+  'contact_messages',
+  'chat_sessions',
+  'chat_messages',
+]
+
+const REQUIRED_COLUMNS = [
+  ['profiles', 'phone'],
+  ['experiences', 'type'],
+  ['tech_stack', 'icon'],
+  ['value_propositions', 'category'],
+  ['contact_messages', 'last_name'],
+  ['contact_messages', 'phone'],
+]
+
+function fail(message) {
+  console.error(`\n✗ ${message}\n`)
+  process.exitCode = 1
+}
+
+function printSetupHelp() {
+  console.error('Revisa server/.env y ejecuta el SQL en Supabase:')
+  console.error('  1. server/db/schema.sql')
+  console.error('  2. server/db/seed.sql')
+}
+
+if (!env.hasSupabase || !supabase) {
+  fail(
+    'Faltan SUPABASE_URL y SUPABASE_SECRET_KEY (o SUPABASE_SERVICE_ROLE_KEY) en server/.env. Copia server/.env.example y completa las credenciales.',
+  )
+  printSetupHelp()
+  process.exit(1)
+}
+
+console.log(`Supabase: ${env.supabaseUrl}`)
+
+const counts = new Map()
+let hasErrors = false
+
+for (const table of TABLES) {
+  const { count, error } = await supabase
+    .from(table)
+    .select('*', { count: 'exact' })
+    .limit(1)
+
+  if (error) {
+    hasErrors = true
+    console.error(`✗ ${table}: ${error.message}`)
+    continue
+  }
+
+  counts.set(table, count ?? 0)
+  console.log(`✓ ${table}: ${count ?? 0} filas`)
+}
+
+for (const [table, column] of REQUIRED_COLUMNS) {
+  if (!counts.has(table)) continue
+
+  const { error } = await supabase.from(table).select(column).limit(1)
+
+  if (error) {
+    hasErrors = true
+    console.error(`✗ ${table}.${column}: ${error.message}`)
+    continue
+  }
+
+  console.log(`✓ ${table}.${column}`)
+}
+
+if (hasErrors) {
+  fail(
+    'La base de datos no tiene el esquema esperado. Ejecuta schema.sql y seed.sql actualizados.',
+  )
+  printSetupHelp()
+  process.exit(1)
+}
+
+if (counts.get('projects') === 0) {
+  fail(
+    'Las tablas existen, pero no hay proyectos. Ejecuta server/db/seed.sql o carga el contenido real.',
+  )
+  process.exit(1)
+}
+
+console.log('\n✓ Base de datos lista para el portafolio.')
