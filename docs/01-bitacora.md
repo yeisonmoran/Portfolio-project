@@ -370,6 +370,7 @@
 - `server/package.json` usa `node --watch-path=src`, así el backend no se reinicia por cambios en `node_modules`.
 - El teléfono del perfil se completó en Supabase (`+57 321 503 3494`); el seed ya lo incluye.
 - `AGENTS.md` y `docs/06-pruebas.md` reflejan el estado verificado de la fase.
+- Se documentó el ciclo de vida de los servidores de desarrollo: cómo distinguir un cierre de terminal de un fallo real y por qué `node --watch-path=src` reinicia el backend.
 
 ### Verificación
 

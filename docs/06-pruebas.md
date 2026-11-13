@@ -290,6 +290,36 @@ Se cargó `/proyectos` en un iframe y se dispararon eventos reales sobre React:
 | Propuesta de valor con datos reales | Servicio de soporte TI y stack completo |
 | Chat con Gemini y contexto real | Responde con la experiencia en Agrícola Himalaya |
 | Revisión a 390 px (CDP) | `scrollWidth = 390` sin desbordes en las cinco vistas |
+| Caída del backend en desarrollo | Sin stack trace: el proceso se terminó al cerrarse su terminal |
+
+### Ciclo de vida de los servidores de desarrollo
+
+Los dos servidores se ejecutan en terminales separadas y no se reinician solos si su terminal se cierra. Esa es la causa más común de que la API “desaparezca” mientras el frontend sigue respondiendo.
+
+Cómo distinguir un cierre de terminal de un fallo real:
+
+| Señal | Cierre de terminal | Fallo de la aplicación |
+|---|---|---|
+| Log del backend | Termina en `API disponible...` sin líneas adicionales | Stack trace, `Error`, `EADDRINUSE` o timeout |
+| Puerto 3001 | Queda libre | Puede seguir ocupado o a medias |
+| Eventos de Windows | Sin registros de `node` | Puede registrar el fallo |
+| Frontend | Vite puede seguir en 5173 | `npm run dev` también habría fallado |
+
+En Windows, cerrar la consola que aloja a Node termina el proceso con código `1` sin imprimir nada. El código `4` de la shell de Vite no significa que el frontend esté caído: su proceso puede haber quedado vivo y seguir sirviendo en `http://localhost:5173`.
+
+Los mensajes `Change detected in ...` y `Restarting ...` son normales: `node --watch-path=src` vigila solo `server/src`, así que reinicia al guardar un archivo del backend y no reacciona a cambios en `node_modules`. Cada reinicio debe terminar con `API disponible en http://localhost:3001/api`.
+
+Comprobación rápida:
+
+```powershell
+# ¿El backend responde y tiene credenciales?
+Invoke-RestMethod http://127.0.0.1:3001/api/health
+
+# ¿Quién escucha en el puerto?
+Get-NetTCPConnection -LocalPort 3001 -State Listen
+```
+
+Si el backend no responde, vuelve a iniciarlo con `npm run dev:server` y revisa el log de esa terminal. En producción se usa `npm start` en `server/`, que arranca sin watcher; si el proceso debe sobrevivir al cierre de la sesión, conviene un gestor de procesos como `pm2`.
 
 ### Pendiente para cerrar la fase
 

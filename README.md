@@ -97,6 +97,8 @@ npm run dev:server
 - API: `http://localhost:3001/api`
 - Salud del backend: `http://localhost:3001/api/health`
 
+El backend se detiene si cierras su terminal; Vite puede seguir respondiendo. Comprueba la salud de la API y, si no responde, vuelve a ejecutar `npm run dev:server`. Los reinicios por cambios en `server/src` los hace `node --watch-path=src` y son normales.
+
 ## Comandos
 
 | Comando | Función |
