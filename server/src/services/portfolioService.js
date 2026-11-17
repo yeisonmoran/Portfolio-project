@@ -26,6 +26,7 @@ function mapProfile(row) {
     githubUrl: row.github_url,
     linkedinUrl: row.linkedin_url,
     cvUrl: row.cv_url,
+    avatarUrl: row.avatar_url,
   }
 }
 
@@ -94,14 +95,14 @@ export async function getPortfolio() {
   const client = requireSupabase()
 
   const [
-    profileResult,
+    profilesResult,
     projectsResult,
     experiencesResult,
     educationResult,
     techStackResult,
     valuePropositionsResult,
   ] = await Promise.all([
-    client.from('profiles').select('*').eq('id', 1).maybeSingle(),
+    client.from('profiles').select('*').order('id', { ascending: true }),
     client
       .from('projects')
       .select('*')
@@ -129,8 +130,11 @@ export async function getPortfolio() {
       .order('id', { ascending: true }),
   ])
 
+  const profiles = (unwrap(profilesResult, 'los perfiles') ?? []).map(mapProfile)
+
   return {
-    profile: mapProfile(unwrap(profileResult, 'el perfil')),
+    profile: profiles[0] ?? null,
+    profiles,
     projects: (unwrap(projectsResult, 'los proyectos') ?? []).map(mapProject),
     experiences: (unwrap(experiencesResult, 'las experiencias') ?? []).map(
       mapExperience,

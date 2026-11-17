@@ -1,11 +1,11 @@
 import { ROUTES } from './navigation.js'
 
 export const SITE_IDENTITY = {
-  name: 'Yeison Lara',
-  initials: 'YL',
+  name: 'Yeison & Bayron',
+  initials: 'YB',
   tagline: 'Soporte TI y desarrollo web',
   description:
-    'Portafolio profesional de Yeison Lara: soporte técnico, infraestructura y desarrollo web con asistente de inteligencia artificial.',
+    'Portafolio profesional de Yeison Lara y Bayron Daniel Saldana: soporte técnico, infraestructura y desarrollo web con asistente de inteligencia artificial.',
 }
 
 export const HEADER_CTA = {

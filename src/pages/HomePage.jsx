@@ -31,19 +31,28 @@ export function HomePage() {
     return <ErrorMessage message={error} onRetry={reload} />
   }
 
-  const profile = portfolio?.profile
+  const profiles =
+    portfolio?.profiles?.length > 0
+      ? portfolio.profiles
+      : portfolio?.profile
+        ? [portfolio.profile]
+        : []
+
   const projects = portfolio?.projects ?? []
   const techStack = portfolio?.techStack ?? []
   const experiences = portfolio?.experiences ?? []
   const education = portfolio?.education ?? []
   const valuePropositions = portfolio?.valuePropositions ?? []
 
-  const fullName = profile?.fullName || 'Tu nombre profesional'
-  const headline =
-    profile?.headline || 'Desarrollo web, APIs e inteligencia artificial'
-  const bio =
-    profile?.bio ||
-    'Este espacio reúne proyectos, tecnologías y la forma en que trabajo. Configura el perfil en Supabase para mostrar tu información real.'
+  const teamTitle =
+    profiles.length > 1
+      ? profiles.map((p) => p.fullName).join(' & ')
+      : profiles[0]?.fullName || 'Portafolio profesional'
+
+  const teamHeadline =
+    profiles.length > 1
+      ? 'Soporte TI, Infraestructura y Desarrollo Web Full Stack'
+      : profiles[0]?.headline || 'Desarrollo web, APIs e inteligencia artificial'
 
   const featuredProjects = projects.filter((project) => project.featured)
   const showcaseProjects = (
@@ -55,16 +64,19 @@ export function HomePage() {
     .slice(0, 3)
 
   const previewTechnologies = techStack.slice(0, 10)
-  const initials = getInitials(fullName)
 
   return (
     <div className="page home-page">
       <section className="home-hero" aria-labelledby="home-title">
         <div className="home-hero__copy">
           <span className="eyebrow">Portafolio profesional</span>
-          <h1 id="home-title">{fullName}</h1>
-          <p className="home-hero__headline">{headline}</p>
-          <p className="home-hero__bio">{bio}</p>
+          <h1 id="home-title">{teamTitle}</h1>
+          <p className="home-hero__headline">{teamHeadline}</p>
+          <p className="home-hero__bio">
+            Equipo de desarrollo y tecnología enfocado en crear aplicaciones web
+            modernas, APIs seguras, soporte técnico e integración con
+            inteligencia artificial.
+          </p>
 
           <div className="home-hero__actions">
             <Link className="button button--primary" to={ROUTES.projects}>
@@ -77,40 +89,28 @@ export function HomePage() {
               Hablemos
             </Link>
           </div>
-
-          <div className="home-hero__links">
-            {profile?.location && <Badge>{profile.location}</Badge>}
-            {profile?.githubUrl && (
-              <a href={profile.githubUrl} target="_blank" rel="noreferrer">
-                GitHub <span aria-hidden="true">↗</span>
-              </a>
-            )}
-            {profile?.linkedinUrl && (
-              <a href={profile.linkedinUrl} target="_blank" rel="noreferrer">
-                LinkedIn <span aria-hidden="true">↗</span>
-              </a>
-            )}
-            {profile?.email && (
-              <a href={`mailto:${profile.email}`}>
-                Correo <span aria-hidden="true">↗</span>
-              </a>
-            )}
-            {profile?.phone && (
-              <a href={`tel:${profile.phone.replace(/[^\d+]/g, '')}`}>
-                Teléfono <span aria-hidden="true">↗</span>
-              </a>
-            )}
-            {profile?.cvUrl && (
-              <a href={profile.cvUrl} target="_blank" rel="noreferrer">
-                Ver CV <span aria-hidden="true">↗</span>
-              </a>
-            )}
-          </div>
         </div>
 
         <div className="home-hero__panel">
-          <div className="home-monogram" aria-hidden="true">
-            {initials || 'P'}
+          <div className="home-avatars-row">
+            {profiles.map((member) => (
+              <div className="home-avatar-badge" key={member.id}>
+                {member.avatarUrl ? (
+                  <img
+                    className="home-monogram home-monogram--img"
+                    src={member.avatarUrl}
+                    alt={member.fullName}
+                  />
+                ) : (
+                  <div className="home-monogram" aria-hidden="true">
+                    {getInitials(member.fullName)}
+                  </div>
+                )}
+                <span className="home-avatar-badge__name">
+                  {member.fullName.split(' ')[0]}
+                </span>
+              </div>
+            ))}
           </div>
 
           <dl className="home-stats">
@@ -137,6 +137,81 @@ export function HomePage() {
           </p>
         </div>
       </section>
+
+      {profiles.length > 0 && (
+        <section className="home-section" aria-labelledby="home-team-title">
+          <div className="home-section__header">
+            <div>
+              <span className="eyebrow">Equipo</span>
+              <h2 id="home-team-title">Perfiles profesionales</h2>
+            </div>
+          </div>
+
+          <div className="home-team-grid">
+            {profiles.map((member) => (
+              <article className="home-member-card" key={member.id}>
+                <div className="home-member-card__top">
+                  {member.avatarUrl ? (
+                    <img
+                      className="home-monogram home-monogram--sm home-monogram--img"
+                      src={member.avatarUrl}
+                      alt={member.fullName}
+                    />
+                  ) : (
+                    <div
+                      className="home-monogram home-monogram--sm"
+                      aria-hidden="true"
+                    >
+                      {getInitials(member.fullName)}
+                    </div>
+                  )}
+                  <div>
+                    <h3 className="home-member-card__name">{member.fullName}</h3>
+                    <p className="home-member-card__headline">
+                      {member.headline}
+                    </p>
+                  </div>
+                </div>
+
+                <p className="home-member-card__bio">{member.bio}</p>
+
+                <div className="home-hero__links">
+                  {member.location && <Badge>{member.location}</Badge>}
+                  {member.githubUrl && (
+                    <a href={member.githubUrl} target="_blank" rel="noreferrer">
+                      GitHub <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                  {member.linkedinUrl && (
+                    <a
+                      href={member.linkedinUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      LinkedIn <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                  {member.email && (
+                    <a href={`mailto:${member.email}`}>
+                      Correo <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                  {member.phone && (
+                    <a href={`tel:${member.phone.replace(/[^\d+]/g, '')}`}>
+                      Teléfono <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                  {member.cvUrl && (
+                    <a href={member.cvUrl} target="_blank" rel="noreferrer">
+                      Ver CV <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="home-section" aria-labelledby="home-projects-title">
         <div className="home-section__header">
@@ -179,7 +254,7 @@ export function HomePage() {
         <div className="home-section__header">
           <div>
             <span className="eyebrow">Stack</span>
-            <h2 id="home-stack-title">Con qué construyo</h2>
+            <h2 id="home-stack-title">Con qué construimos</h2>
           </div>
           <div className="home-section__aside">
             <p>
@@ -230,7 +305,7 @@ export function HomePage() {
           <div className="home-section__header">
             <div>
               <span className="eyebrow">Servicios</span>
-              <h2 id="home-services-title">Cómo puedo ayudarte</h2>
+              <h2 id="home-services-title">Cómo podemos ayudarte</h2>
             </div>
             <div className="home-section__aside">
               <p>
@@ -263,7 +338,7 @@ export function HomePage() {
             ¿Tienes un proyecto o una idea por construir?
           </h2>
           <p>
-            Cuéntame qué necesitas o conversa con el asistente para conocer
+            Cuéntanos qué necesitas o conversa con el asistente para conocer
             mejor el portafolio.
           </p>
         </div>
@@ -272,7 +347,7 @@ export function HomePage() {
             className="button button--primary"
             to={`${ROUTES.value}#contacto`}
           >
-            Cuéntame tu proyecto
+            Cuéntanos tu proyecto
           </Link>
           <Link className="button button--secondary" to={ROUTES.chat}>
             Probar el asistente IA
