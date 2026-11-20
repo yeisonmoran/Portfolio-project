@@ -15,6 +15,7 @@ const TABLES = [
 
 const REQUIRED_COLUMNS = [
   ['profiles', 'phone'],
+  ['profiles', 'avatar_url'],
   ['experiences', 'type'],
   ['tech_stack', 'icon'],
   ['value_propositions', 'category'],

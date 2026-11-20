@@ -125,7 +125,7 @@ No hay framework de tests automatizados. La verificación se documenta en `docs/
 
 ### Inicio
 
-La vista `/` presenta el perfil, un resumen de métricas del portafolio, tres proyectos destacados (o los primeros del catálogo), una muestra del stack, los servicios principales y un CTA. Los proyectos destacados usan `ProjectCard` y enlazan al detalle mediante `?proyecto=<slug>`.
+La vista `/` presenta los perfiles, un resumen de métricas del portafolio, tres proyectos destacados (o los primeros del catálogo), una muestra del stack, los servicios principales y un CTA. Los proyectos destacados usan `ProjectCard` y enlazan al detalle mediante `?proyecto=<slug>`.
 
 ### Proyectos
 
@@ -149,7 +149,7 @@ El esquema actualizado agrega `last_name` y `phone` a `contact_messages`. En bas
 
 ## Datos de muestra
 
-El seed incluye el perfil real de Yeison Lara, 20 proyectos de ejemplo, 3 experiencias, 2 estudios, 20 tecnologías y 13 tarjetas de propuesta de valor. Los proyectos siguen identificados como ejemplos y deben reemplazarse por proyectos reales antes de presentar el portafolio.
+El seed incluye los perfiles reales de Yeison Lara y Bayron Daniel Saldana, 20 proyectos de ejemplo, 3 experiencias, 2 estudios, 20 tecnologías y 13 tarjetas de propuesta de valor. Los proyectos siguen identificados como ejemplos y deben reemplazarse por proyectos reales antes de presentar el portafolio.
 
 ## Documentación
 

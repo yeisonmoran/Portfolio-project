@@ -26,6 +26,7 @@ erDiagram
     text location
     text email
     text phone
+    text avatar_url
   }
   PROJECTS {
     bigint id PK
@@ -80,7 +81,7 @@ erDiagram
 
 | Tabla | Propósito |
 |---|---|
-| `profiles` | Una sola fila con el perfil profesional. |
+| `profiles` | Los perfiles de los integrantes del portafolio (Yeison y Bayron). |
 | `projects` | Los 20 proyectos del portafolio. |
 | `experiences` | Las 3 experiencias del timeline, diferenciadas por tipo. |
 | `education` | Estudios y certificaciones. |
@@ -135,7 +136,7 @@ erDiagram
 - 2 estudios: Tecnólogo en Sistemas de Información (UNIAJC, en curso) y Bachiller Académico (IE Normal Superior la Inmaculada).
 - 20 tecnologías, cada una con su icono en `public/tech/`.
 - 13 tarjetas de propuesta de valor: 4 servicios, 3 problemas, 3 beneficios y 3 principios.
-- El perfil real de Yeison Lara con nombre, titular, biografía, ubicación, correo y teléfono.
+- Los perfiles reales de Yeison Lara y Bayron Daniel Saldana, con titular, biografía, ubicación, correo, teléfono y enlaces.
 
 Los proyectos siguen siendo datos de muestra hasta que se reemplacen por proyectos reales.
 
@@ -147,7 +148,7 @@ Después de configurar `server/.env` y ejecutar el SQL:
 npm --prefix server run db:check
 ```
 
-El script `server/scripts/check-db.mjs` consulta las nueve tablas, comprueba las columnas agregadas por las migraciones (`profiles.phone`, `experiences.type`, `tech_stack.icon`, `value_propositions.category`, `contact_messages.last_name` y `contact_messages.phone`) y verifica que existan proyectos. Si falta una tabla, una columna o el seed, muestra el error y recuerda ejecutar `schema.sql` y `seed.sql`.
+El script `server/scripts/check-db.mjs` consulta las nueve tablas, comprueba las columnas agregadas por las migraciones (`profiles.phone`, `profiles.avatar_url`, `experiences.type`, `tech_stack.icon`, `value_propositions.category`, `contact_messages.last_name` y `contact_messages.phone`) y verifica que existan proyectos. Si falta una tabla, una columna o el seed, muestra el error y recuerda ejecutar `schema.sql` y `seed.sql`.
 
 ## Capa gratuita
 

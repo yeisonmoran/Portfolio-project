@@ -278,10 +278,12 @@ Se cargó `/proyectos` en un iframe y se dispararon eventos reales sobre React:
 | Modelo `gemini-3.8-flash` | `503 UNAVAILABLE` temporal por saturación |
 | CORS para `localhost` y `127.0.0.1` | Configurado |
 | `npm run lint` / `npm run build` | Correctos |
-| Perfil real en el seed | Yeison Lara, experiencia y formación actualizadas |
+| Perfiles reales en el seed | Yeison Lara y Bayron Daniel Saldana |
 | `schema.sql` y `seed.sql` ejecutados | Correcto: 9 tablas con contenido |
-| `db:check` con el seed cargado | 1 perfil, 20 proyectos, 3 experiencias, 2 estudios, 20 tecnologías, 13 propuestas |
-| `profiles.phone` en la API | `+57 321 503 3494` |
+| `db:check` con el seed cargado | 2 perfiles, 20 proyectos, 3 experiencias, 2 estudios, 20 tecnologías, 13 propuestas |
+| `profiles.phone` en la API | `+57 321 503 3494` y `3152567072` |
+| `profiles.avatar_url` | Columna verificada por `db:check`; ambos avatares en `null` |
+| Perfiles en Inicio y en la API | Dos tarjetas y `profiles` con dos elementos |
 | Categorías de propuesta de valor | 4 servicios, 3 problemas, 3 beneficios, 3 principios |
 | `GET /api/portfolio` con datos reales | Perfil, timeline, stack y propuestas correctos |
 | Inicio con datos reales | Nombre, titular, teléfono, métricas y 3 destacados |

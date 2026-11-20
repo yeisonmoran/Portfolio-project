@@ -389,3 +389,19 @@
 - Confirmar si las experiencias de By Marnin Mokeup y del proyecto personal son reales, junto con los enlaces de GitHub y LinkedIn.
 - Reemplazar los 20 proyectos de ejemplo por proyectos reales.
 - Configurar `CLIENT_ORIGIN` y `VITE_API_URL` para producción.
+
+## 2026-11-20 — Segundo perfil y avatar en el esquema
+
+### Cambios
+
+- `profiles` deja de ser una fila única: `schema.sql` elimina el `check (id = 1)` y agrega una migración para bases existentes.
+- Nueva columna `profiles.avatar_url`, con migración idempotente.
+- `seed.sql` carga los perfiles de Yeison Lara y Bayron Daniel Saldana, con teléfono, GitHub y LinkedIn; antes el seed no incluía el teléfono de Yeison.
+- `db:check` verifica `profiles.avatar_url`.
+- Documentación de base de datos y API actualizada para el arreglo `profiles` y los avatares.
+
+### Verificación
+
+- `npm --prefix server run db:check`: 2 perfiles, `profiles.avatar_url` presente y el resto de conteos intactos.
+- Inicio muestra dos tarjetas de integrante y la API devuelve `profiles` con dos elementos.
+- Los avatares están en `null`, así que la interfaz muestra las iniciales.

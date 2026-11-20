@@ -1,5 +1,5 @@
 -- Datos de muestra para desarrollo.
--- Reemplazar el perfil, los proyectos y las experiencias por información real
+-- Reemplazar los perfiles, los proyectos y las experiencias por información real
 
 truncate table
   public.projects,
@@ -9,10 +9,11 @@ truncate table
   public.value_propositions
 restart identity;
 
-delete from public.profiles where id = 1;
+delete from public.profiles;
 
 insert into public.profiles (
-  id, full_name, headline, bio, location, email, github_url, linkedin_url, cv_url
+  id, full_name, headline, bio, location, email, phone,
+  github_url, linkedin_url, cv_url, avatar_url
 ) values (
   1,
   'Yeison Lara',
@@ -20,8 +21,23 @@ insert into public.profiles (
   'Tecnólogo en Sistemas de Información (último semestre) con experiencia en soporte técnico presencial y remoto, resolución de incidentes L1/L2, gestión de usuarios en Active Directory y Microsoft 365, y atención estructurada por GLPI. También desarrollo aplicaciones web con React, Express y PostgreSQL.',
   'Cali, Colombia',
   'yeison.lara.ti@gmail.com',
+  '+57 321 503 3494',
   'https://github.com/yeisonmoran',
   'https://www.linkedin.com/in/yemoran12/',
+  null,
+  null
+),
+(
+  2,
+  'Bayron Daniel Saldana',
+  'Desarrollador Web | Estudiante de Tecnología en Sistemas',
+  'Estudiante de 6.º semestre de Tecnología en Sistemas enfocado en desarrollo frontend y backend con React, Node.js, Express y bases de datos relacionales.',
+  'Cali, Colombia',
+  'baysaldaya@gmail.com',
+  '3152567072',
+  'https://github.com/Bayron150',
+  'https://www.linkedin.com/in/bayron-saldaña-499705406/',
+  null,
   null
 );
 
