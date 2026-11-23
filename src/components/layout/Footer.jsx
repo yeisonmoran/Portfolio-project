@@ -41,24 +41,11 @@ export function Footer({ brand, items = [], technologies = [] }) {
             </ul>
           </nav>
 
-          <div className="site-footer__stack">
-            <h2 className="site-footer__title">Construido con</h2>
-            <ul className="footer-tech-list">
-              {technologies.map((technology) => (
-                <li className="footer-tech" key={technology}>
-                  {technology}
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
 
         <div className="site-footer__bottom">
           <p>
             © {currentYear} {brand.name}. Todos los derechos reservados.
-          </p>
-          <p className="site-footer__note">
-            Diseñado y desarrollado con React.
           </p>
         </div>
       </div>
