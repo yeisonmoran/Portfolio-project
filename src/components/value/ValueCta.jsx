@@ -9,7 +9,7 @@ export function ValueCta() {
           ¿Tienes un problema técnico o una idea por construir?
         </h2>
         <p>
-          Cuéntame qué necesitas. Podemos convertirlo en una solución de
+          Cuéntanos qué necesitas. Podemos convertirlo en una solución de
           soporte, una aplicación o una primera versión funcional.
         </p>
       </div>

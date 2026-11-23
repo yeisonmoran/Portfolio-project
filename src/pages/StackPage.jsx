@@ -62,14 +62,14 @@ export function StackPage() {
       <SectionHeading
         eyebrow="Stack y estudios"
         title="Tecnologías, formación y trayectoria"
-        description="Herramientas con las que trabajo, formación académica y las tres etapas que explican cómo llegué hasta aquí."
+        description="Herramientas del equipo, formación académica y la trayectoria que explica cómo llegamos hasta aquí."
       />
 
       <section className="stack-section" aria-labelledby="stack-title">
         <div className="stack-section__header">
           <div>
             <span className="eyebrow">Tecnologías</span>
-            <h2 id="stack-title">Herramientas que utilizo</h2>
+            <h2 id="stack-title">Herramientas que utilizamos</h2>
           </div>
           <p>
             Organizadas por área para mostrar el soporte, la interfaz, la API y

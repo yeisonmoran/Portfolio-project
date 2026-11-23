@@ -55,7 +55,7 @@ Supabase
   → páginas y componentes por props
 ```
 
-`PortfolioProvider` hace una sola petición al iniciar la aplicación y comparte perfil, proyectos, experiencias, estudios, stack y propuesta de valor. Las páginas consumen `usePortfolio()`.
+`PortfolioProvider` hace una sola petición al iniciar la aplicación y comparte los perfiles, proyectos, experiencias, estudios, stack y propuesta de valor. Las páginas consumen `usePortfolio()`.
 
 ## Flujo del explorador de proyectos
 
@@ -122,7 +122,9 @@ La validación se hace en el cliente y se repite en el backend.
 - `PortfolioContext`: datos remotos compartidos por varias vistas. Evita repetir la misma petición.
 - `ChatContext`: mensajes, estado de envío y errores del chat. Se mantiene al navegar entre vistas.
 
-No se usa contexto para los filtros de proyectos: ese estado es local a `ProjectsPage` y se encapsula en `useProjectFilters`.
+La guía archivo por archivo, el glosario y la tabla de “si borras esta línea” están en [`08-guia-del-codigo.md`](08-guia-del-codigo.md).
+
+No se usa contexto para los filtros de proyectos: ese estado es local a `ProjectsPage` (`useState` para categoría, tecnología y página). Las funciones puras de `src/data/projects.js` hacen el filtrado y la paginación.
 
 ## Decisiones
 

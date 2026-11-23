@@ -27,7 +27,7 @@ export function ValuePropositionPage() {
       <SectionHeading
         eyebrow="Propuesta de valor"
         title="Soporte TI y soluciones web para problemas reales"
-        description="Combino soporte técnico, interfaces, APIs e inteligencia artificial para resolver necesidades concretas y mantener la operación en marcha."
+        description="Combinamos soporte técnico, interfaces, APIs e inteligencia artificial para resolver necesidades concretas y mantener la operación en marcha."
       />
 
       <ValueSpotlight />
@@ -53,7 +53,7 @@ export function ValuePropositionPage() {
             <ValueSection
               id="servicios"
               eyebrow="Servicios"
-              title="Qué puedo hacer por ti"
+              title="Qué podemos hacer por ti"
               description="Soluciones pensadas desde la necesidad del negocio, no solo desde la tecnología."
               items={services}
               tone="service"
@@ -64,7 +64,7 @@ export function ValuePropositionPage() {
             <ValueSection
               id="problemas"
               eyebrow="Problemas"
-              title="Qué puedo ayudarte a resolver"
+              title="Qué podemos ayudarte a resolver"
               description="Puntos donde una solución técnica bien diseñada suele marcar la diferencia."
               items={problems}
               tone="problem"
@@ -97,8 +97,8 @@ export function ValuePropositionPage() {
           <span className="eyebrow">Contacto</span>
           <h2 id="value-contact-title">Hablemos de tu proyecto</h2>
           <p className="contact-intro__lead">
-            Cuéntame qué necesitas y qué problema quieres resolver. Con esa
-            información puedo proponerte un alcance inicial.
+            Cuéntanos qué necesitas y qué problema quieres resolver. Con esa
+            información podemos proponerte un alcance inicial.
           </p>
 
           {principles.length > 0 && (

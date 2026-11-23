@@ -370,6 +370,7 @@
 - `server/package.json` usa `node --watch-path=src`, así el backend no se reinicia por cambios en `node_modules`.
 - El teléfono del perfil se completó en Supabase (`+57 321 503 3494`); el seed ya lo incluye.
 - `AGENTS.md` y `docs/06-pruebas.md` reflejan el estado verificado de la fase.
+- Se documentó el ciclo de vida de los servidores de desarrollo: cómo distinguir un cierre de terminal de un fallo real y por qué `node --watch-path=src` reinicia el backend.
 
 ### Verificación
 
@@ -387,4 +388,53 @@
 - Probar contacto y chat desde la interfaz y confirmar la persistencia al recargar.
 - Confirmar si las experiencias de By Marnin Mokeup y del proyecto personal son reales, junto con los enlaces de GitHub y LinkedIn.
 - Reemplazar los 20 proyectos de ejemplo por proyectos reales.
+- Configurar `CLIENT_ORIGIN` y `VITE_API_URL` para producción.
+
+## 2026-11-20 — Segundo perfil y avatar en el esquema
+
+### Cambios
+
+- `profiles` deja de ser una fila única: `schema.sql` elimina el `check (id = 1)` y agrega una migración para bases existentes.
+- Nueva columna `profiles.avatar_url`, con migración idempotente.
+- `seed.sql` carga los perfiles de Yeison Lara y Bayron Daniel Saldana, con teléfono, GitHub y LinkedIn; antes el seed no incluía el teléfono de Yeison.
+- `db:check` verifica `profiles.avatar_url`.
+- Documentación de base de datos y API actualizada para el arreglo `profiles` y los avatares.
+
+### Verificación
+
+- `npm --prefix server run db:check`: 2 perfiles, `profiles.avatar_url` presente y el resto de conteos intactos.
+- Inicio muestra dos tarjetas de integrante y la API devuelve `profiles` con dos elementos.
+- Los avatares están en `null`, así que la interfaz muestra las iniciales.
+
+## 2026-11-23 — Auditoría, legibilidad y verificación de interfaz
+
+### Cambios
+
+- Se revisó el aporte de la rama `feat/perfil-bayron` y se integró con el esquema multipérfil y `avatar_url`.
+- Se agregaron comentarios breves y simplificaciones seguras en `HomePage`, `ChatProvider`, `PortfolioProvider`, `apiClient`, `projects.js`, `ProjectDetailPanel`, `chatSession`, `useContactForm`, `chatPrompt`, `portfolioService` y `check-db`.
+- `HomePage` extrae `getProfiles` y `MemberAvatar`: un solo componente muestra la foto o las iniciales y se reutiliza en el hero y en las tarjetas del equipo.
+- Textos de interfaz ajustados a plural en Stack, Propuesta de valor y Contacto; las descripciones de `value_propositions` que vienen de la base se dejaron intactas.
+- `index.html` actualizado a “Yeison & Bayron” en título y descripción.
+- Nuevo `docs/08-guia-del-codigo.md`: mapa de archivos, flujo de un dato, glosario, tabla de líneas críticas y preguntas típicas del profesor.
+- `seed.sql` actualizado para reproducir las 4 experiencias y los 4 estudios que ya existen en Supabase, incluida la experiencia de Suprapack y las dos filas de UNIAJC.
+- Avatares reales de los dos perfiles cargados en Supabase Storage; el seed los deja en `null` para no depender de archivos externos en una instalación nueva.
+- Se corrigieron finales de línea faltantes en `site.js`, `HomePage.jsx`, `chatPrompt.js` y `portfolioService.js`.
+
+### Verificación
+
+- `npm run lint` y `npm run build`: correctos.
+- `npm --prefix server run db:check`: 2 perfiles, 20 proyectos, 4 experiencias, 4 estudios, 20 tecnologías, 13 propuestas, 0 contactos y las siete columnas de migración.
+- Navegador headless (Brave/CDP) con backend y Supabase reales:
+  - Inicio: título `Yeison & Bayron | Soporte TI y desarrollo web`, H1 con los dos nombres, 2 tarjetas y 2 avatares.
+  - 390 px: `scrollWidth = 390`; menú móvil con `aria-expanded` de `false` a `true` y cierre con `Escape`.
+  - Chat: pregunta real, indicador de escritura y respuesta de Gemini; tras recargar se conservan los 2 mensajes.
+  - Contacto: confirmación visible, formulario limpio y fila creada en `contact_messages`.
+- La sesión de chat y la fila de contacto de prueba se eliminaron al terminar.
+
+### Pendiente
+
+- Reemplazar los 20 proyectos de ejemplo por proyectos reales.
+- Decidir si `experiences` y `education` se asocian a cada integrante con `profile_id`; hoy el timeline es compartido y hay dos filas de UNIAJC.
+- Revisar visualmente el modo oscuro.
+- Probar el borrado del historial desde la interfaz, el cambio de ruta con el chat activo y los errores 429, timeout y 502.
 - Configurar `CLIENT_ORIGIN` y `VITE_API_URL` para producción.

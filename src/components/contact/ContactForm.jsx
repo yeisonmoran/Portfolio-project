@@ -19,9 +19,9 @@ export function ContactForm() {
     <section className="contact-panel" aria-labelledby="contact-form-title">
       <header className="contact-panel__header">
         <span className="eyebrow">Contacto</span>
-        <h2 id="contact-form-title">Cuéntame tu proyecto</h2>
+        <h2 id="contact-form-title">Cuéntanos tu proyecto</h2>
         <p>
-          Completa los campos para que pueda entender qué necesitas. Todos son
+          Completa los campos para que podamos entender qué necesitas. Todos son
           obligatorios.
         </p>
       </header>
@@ -130,7 +130,7 @@ export function ContactForm() {
 
         <div className="contact-form__footer">
           <p className="contact-form__privacy">
-            Usaré estos datos únicamente para responder a tu mensaje.
+            Usaremos estos datos únicamente para responder a tu mensaje.
           </p>
           <Button type="submit" disabled={isSubmitting}>
             {isSubmitting ? 'Enviando…' : 'Enviar mensaje'}

@@ -1,3 +1,4 @@
+// Regla del proyecto: diez tarjetas por página.
 export const PROJECTS_PER_PAGE = 10
 
 export const PROJECT_CATEGORY_META = {
@@ -17,6 +18,8 @@ export const PROJECT_CATEGORY_META = {
 
 export const PROJECT_CATEGORY_ORDER = ['frontend', 'backend', 'fullstack']
 
+// Une las tecnologías de todos los proyectos, elimina repetidas con Set
+// y las ordena alfabéticamente en español.
 export function getProjectTechnologies(projects) {
   const technologies = projects.flatMap(
     (project) => project.technologies ?? [],
@@ -27,6 +30,8 @@ export function getProjectTechnologies(projects) {
   )
 }
 
+// Devuelve solo los proyectos que cumplen AMBOS filtros.
+// "all" significa "sin filtrar".
 export function filterProjects(
   projects,
   { category = 'all', technology = 'all' } = {},
@@ -42,6 +47,8 @@ export function filterProjects(
   })
 }
 
+// Calcula la página válida y devuelve solo los elementos de esa página.
+// Si se pide una página fuera de rango, se ajusta a la primera o a la última.
 export function paginateItems(items, page, pageSize = PROJECTS_PER_PAGE) {
   const totalPages = Math.max(1, Math.ceil(items.length / pageSize))
   const safePage = Math.min(Math.max(1, page), totalPages)

@@ -21,8 +21,8 @@ npm run dev:server
 | `/api/portfolio` sin Supabase | `503`, `DATABASE_NOT_CONFIGURED` |
 | Rutas principales definidas | Correcto |
 | Página 404 | Correcto |
-| Navbar responsive | Pendiente de revisión visual |
-| Modo claro/oscuro automático | Pendiente de revisión visual |
+| Navbar responsive | Correcto en 390 px (fase 8) |
+| Modo claro/oscuro automático | Tokens implementados; falta revisión visual del modo oscuro |
 
 ## Fase 2 — Layout visual
 
@@ -30,11 +30,11 @@ npm run dev:server
 |---|---|
 | Header sticky con blur y borde degradado | Implementado |
 | Navbar de escritorio con enlaces activos y CTA | Implementado |
-| Menú móvil con `aria-expanded` | Implementado, pendiente prueba manual |
-| Cierre del menú al navegar y con `Escape` | Implementado, pendiente prueba manual |
-| Footer de tres columnas que pasa a una en móvil | Implementado, pendiente prueba manual |
+| Menú móvil con `aria-expanded` | Correcto: abre, cambia a `true` y cierra (fase 8) |
+| Cierre del menú al navegar y con `Escape` | Correcto: `Escape` devuelve `aria-expanded` a `false` (fase 8) |
+| Footer de tres columnas que pasa a una en móvil | Correcto en 390 px (fase 8) |
 | Enlace “Saltar al contenido” | Implementado |
-| Contraste de botones y textos en modo oscuro | Tokens revisados, pendiente revisión visual |
+| Contraste de botones y textos en modo oscuro | Tokens revisados; falta revisión visual del modo oscuro |
 | Oxlint sin errores ni advertencias | Correcto |
 | Build de producción | Correcto |
 
@@ -46,12 +46,12 @@ npm run dev:server
 | Agrupación por frontend, backend y herramientas | Implementado |
 | Sección independiente de herramientas de IA | Implementado |
 | Tarjeta de estudios con periodo, estado y descripción | Implementado |
-| Timeline con tres experiencias y tipos diferenciados | Implementado |
+| Timeline con experiencias y tipos diferenciados | Implementado; hoy tiene 4 experiencias y 4 estudios |
 | Leyenda de tipos laboral, personal y académico | Implementado |
 | Números de etapa generados con el índice de `map()` | Implementado |
 | Logros opcionales renderizados con un segundo `map()` | Implementado |
-| Diseño responsive de tarjetas y timeline | Pendiente de revisión visual |
-| Carga desde Supabase con el esquema actualizado | Pendiente de configurar Supabase |
+| Diseño responsive de tarjetas y timeline | Correcto en 390 px (fase 8) |
+| Carga desde Supabase con el esquema actualizado | Correcto (fase 8) |
 | Oxlint sin errores ni advertencias | Correcto |
 | Build de producción | Correcto |
 
@@ -73,8 +73,8 @@ npm run dev:server
 | Solo el UUID anónimo se guarda en `localStorage` | Implementado |
 | Sugerencias de preguntas cuando no hay mensajes | Implementado |
 | Desplazamiento automático al último mensaje | Implementado |
-| Diseño responsive del chat y del panel lateral | Pendiente de revisión visual |
-| Persistencia real con Supabase y respuestas reales de Gemini | Pendiente de configurar `server/.env` |
+| Diseño responsive del chat y del panel lateral | Correcto en 390 px (fase 8) |
+| Persistencia real con Supabase y respuestas reales de Gemini | Correcto: envío, respuesta y recarga verificados en la interfaz (fase 8) |
 | Oxlint sin errores ni advertencias | Correcto |
 | Build de producción | Correcto |
 
@@ -110,8 +110,8 @@ npm run dev:server
 | Confirmación después de un `201` y limpieza del formulario | Implementado |
 | Un error del backend conserva los datos escritos | Implementado |
 | Express repite la validación antes de insertar | Implementado |
-| Inserción real en `contact_messages` | Pendiente de configurar Supabase |
-| Diseño responsive del formulario y las tarjetas | Pendiente de revisión visual |
+| Inserción real en `contact_messages` | Correcto: API `201` y envío desde la interfaz (fase 8) |
+| Diseño responsive del formulario y las tarjetas | Correcto en 390 px (fase 8) |
 | Oxlint sin errores ni advertencias | Correcto |
 | Build de producción | Correcto |
 
@@ -150,7 +150,7 @@ npm run dev:server
 | Grillas de una columna en móvil | Implementado |
 | Oxlint sin errores ni advertencias | Correcto |
 | Build de producción | Correcto |
-| Datos reales desde Supabase y revisión visual | Pendiente de configurar Supabase |
+| Datos reales desde Supabase y revisión visual | Correcto (fase 8) |
 
 ### Prueba de agrupación ejecutada
 
@@ -232,7 +232,7 @@ Sin `.env`, las peticiones de portafolio, chat y contacto deben devolver `DATABA
 | Vista móvil real de 390 px sin desbordamiento | `documentScrollWidth: 375`, `offenders: []` |
 | Oxlint sin errores ni advertencias | Correcto |
 | Build de producción | Correcto |
-| Prueba con los 20 proyectos reales de Supabase | Pendiente de credenciales |
+| Prueba con los 20 proyectos reales de Supabase | Correcto (fase 8) |
 
 ### Prueba de funciones puras ejecutada
 
@@ -278,64 +278,118 @@ Se cargó `/proyectos` en un iframe y se dispararon eventos reales sobre React:
 | Modelo `gemini-3.8-flash` | `503 UNAVAILABLE` temporal por saturación |
 | CORS para `localhost` y `127.0.0.1` | Configurado |
 | `npm run lint` / `npm run build` | Correctos |
-| Perfil real en el seed | Yeison Lara, experiencia y formación actualizadas |
+| Perfiles reales en el seed | Yeison Lara y Bayron Daniel Saldana |
 | `schema.sql` y `seed.sql` ejecutados | Correcto: 9 tablas con contenido |
-| `db:check` con el seed cargado | 1 perfil, 20 proyectos, 3 experiencias, 2 estudios, 20 tecnologías, 13 propuestas |
-| `profiles.phone` en la API | `+57 321 503 3494` |
+| `db:check` con el seed cargado | 2 perfiles, 20 proyectos, 4 experiencias, 4 estudios, 20 tecnologías, 13 propuestas |
+| `profiles.phone` en la API | `+57 321 503 3494` y `3152567072` |
+| `profiles.avatar_url` | Columna verificada; dos URLs reales en Supabase Storage y 2 fotos en Inicio |
+| Perfiles en Inicio y en la API | Dos tarjetas, dos avatares y `profiles` con dos elementos |
 | Categorías de propuesta de valor | 4 servicios, 3 problemas, 3 beneficios, 3 principios |
-| `GET /api/portfolio` con datos reales | Perfil, timeline, stack y propuestas correctos |
-| Inicio con datos reales | Nombre, titular, teléfono, métricas y 3 destacados |
+| `GET /api/portfolio` con datos reales | Perfiles, timeline, stack y propuestas correctos |
+| Inicio con datos reales | Dos nombres, titulares, teléfonos, métricas y 3 destacados |
 | Proyectos con datos reales | 10 por página, contador 20 de 20 y detalle por `?proyecto=<slug>` |
-| Stack con datos reales | 20 tecnologías, 5 etapas en el timeline y 2 estudios |
+| Stack con datos reales | 20 tecnologías, 8 etapas en el timeline (4 experiencias + 4 estudios) y 4 estudios |
 | Propuesta de valor con datos reales | Servicio de soporte TI y stack completo |
 | Chat con Gemini y contexto real | Responde con la experiencia en Agrícola Himalaya |
 | Revisión a 390 px (CDP) | `scrollWidth = 390` sin desbordes en las cinco vistas |
+| Caída del backend en desarrollo | Sin stack trace: el proceso se terminó al cerrarse su terminal |
+
+### Prueba de interfaz ejecutada (2026-11-23)
+
+Se usó un navegador Chromium headless (Brave) controlado por CDP contra `http://localhost:5173`, con el backend y Supabase reales.
+
+| Prueba | Resultado |
+|---|---|
+| Título de la pestaña | `Yeison & Bayron \| Soporte TI y desarrollo web` |
+| Inicio con dos perfiles | H1 `Yeison Lara & Bayron Daniel Saldana`, 2 tarjetas y 2 avatares |
+| Error de conexión en Inicio | No aparece |
+| Ancho de 390 px | `scrollWidth = 390`, `clientWidth = 390` |
+| Menú móvil | `aria-expanded` pasa de `false` a `true`; con `Escape` vuelve a `false` |
+| Envío de chat | Pregunta real, indicador de escritura y respuesta de Gemini (`OK`) |
+| Persistencia del chat | Tras recargar se conservan los 2 mensajes: usuario y asistente |
+| Errores de consola o red | Ninguno durante las pruebas |
+| Contacto desde la interfaz | Confirmación visible, formulario limpio y fila creada en `contact_messages` |
+| Limpieza posterior | La fila de prueba y la sesión de chat de prueba se eliminaron |
+| Saturación de Gemini | Un intento recibió `503` temporal; el reintento respondió correctamente |
+
+### Ciclo de vida de los servidores de desarrollo
+
+Los dos servidores se ejecutan en terminales separadas y no se reinician solos si su terminal se cierra. Esa es la causa más común de que la API “desaparezca” mientras el frontend sigue respondiendo.
+
+Cómo distinguir un cierre de terminal de un fallo real:
+
+| Señal | Cierre de terminal | Fallo de la aplicación |
+|---|---|---|
+| Log del backend | Termina en `API disponible...` sin líneas adicionales | Stack trace, `Error`, `EADDRINUSE` o timeout |
+| Puerto 3001 | Queda libre | Puede seguir ocupado o a medias |
+| Eventos de Windows | Sin registros de `node` | Puede registrar el fallo |
+| Frontend | Vite puede seguir en 5173 | `npm run dev` también habría fallado |
+
+En Windows, cerrar la consola que aloja a Node termina el proceso con código `1` sin imprimir nada. El código `4` de la shell de Vite no significa que el frontend esté caído: su proceso puede haber quedado vivo y seguir sirviendo en `http://localhost:5173`.
+
+Los mensajes `Change detected in ...` y `Restarting ...` son normales: `node --watch-path=src` vigila solo `server/src`, así que reinicia al guardar un archivo del backend y no reacciona a cambios en `node_modules`. Cada reinicio debe terminar con `API disponible en http://localhost:3001/api`.
+
+Comprobación rápida:
+
+```powershell
+# ¿El backend responde y tiene credenciales?
+Invoke-RestMethod http://127.0.0.1:3001/api/health
+
+# ¿Quién escucha en el puerto?
+Get-NetTCPConnection -LocalPort 3001 -State Listen
+```
+
+Si el backend no responde, vuelve a iniciarlo con `npm run dev:server` y revisa el log de esa terminal. En producción se usa `npm start` en `server/`, que arranca sin watcher; si el proceso debe sobrevivir al cierre de la sesión, conviene un gestor de procesos como `pm2`.
 
 ### Pendiente para cerrar la fase
 
-- Probar el formulario de contacto desde la interfaz y confirmar la fila en Supabase.
-- Probar el chat desde la interfaz, recargar y confirmar que el historial persiste.
-- Revisar el menú móvil de forma manual (`aria-expanded`, cierre con `Escape`).
 - Configurar `CLIENT_ORIGIN` y `VITE_API_URL` para producción.
+- Revisar visualmente el modo oscuro.
+- Decidir si `experiences` y `education` se asocian a cada integrante con `profile_id`.
 
-## Pruebas futuras
+## Pruebas de regresión
 
-### Propuesta de valor — pendientes con credenciales
+Estas pruebas se conservan para repetirlas después de cada cambio. `✓` significa que ya se ejecutó; lo demás sigue pendiente.
 
-- `GET /api/portfolio` devuelve `category` en cada elemento de `valuePropositions`.
-- Se muestran 3 servicios, 3 problemas, 3 beneficios y 3 principios desde Supabase.
-- El stack se carga desde `tech_stack` y los logos de `public/tech/` se ven correctamente.
-- Los enlaces internos funcionan con el header sticky.
-- La vista se revisa en escritorio, tableta y 375 px.
+### Propuesta de valor
 
-### Proyectos — pendientes con credenciales
+- ✓ `GET /api/portfolio` devuelve `category` en cada elemento de `valuePropositions`.
+- ✓ Se muestran 4 servicios, 3 problemas, 3 beneficios y 3 principios desde Supabase.
+- ✓ El stack se carga desde `tech_stack` y los logos de `public/tech/` se ven.
+- ✓ Los enlaces internos funcionan con el header sticky.
+- ✓ La vista se revisó en escritorio y 390 px.
 
-- `GET /api/portfolio` devuelve los 20 proyectos reales.
-- La primera página muestra 10 y la segunda los otros 10.
-- Los filtros funcionan con las categorías y tecnologías reales.
-- El detalle abre el proyecto correcto y los enlaces de demo o repositorio son válidos.
-- `npm --prefix server run db:check` confirma las nueve tablas y los conteos.
+### Proyectos
 
-### Chat — pendientes de la interfaz
+- ✓ `GET /api/portfolio` devuelve los 20 proyectos.
+- ✓ La primera página muestra 10 y la segunda los otros 10.
+- ✓ Los filtros funcionan con las categorías y tecnologías reales.
+- ✓ El detalle abre el proyecto correcto.
+- ✓ `npm --prefix server run db:check` confirma las nueve tablas y los conteos.
+- Pendiente: validar que los enlaces de demo o repositorio de cada proyecto sean reales.
 
-- Verificar desde la UI que el historial se carga al entrar.
-- Recargar la página y confirmar que la conversación persiste.
-- Borrar el historial desde la UI y comprobar la desaparición de la sesión.
-- Conservar la conversación al cambiar de vista y volver al chat.
-- Probar timeout, error 429 y fallo de red además de los errores ya cubiertos.
+### Chat
 
-### Contacto — pendientes de la interfaz
+- ✓ El historial se carga al entrar.
+- ✓ Recargar la página conserva la conversación.
+- ✓ Enviar un mensaje produce una respuesta real de Gemini.
+- Pendiente: borrar el historial desde la UI y comprobar la desaparición de la sesión.
+- Pendiente: cambiar de vista y volver al chat para confirmar que el estado sigue vivo.
+- Pendiente: probar manualmente timeout, error 429 y fallo de red.
 
-- La confirmación aparece solo después de una respuesta `201`.
-- `last_name` y `phone` llegan a la base con los valores escritos.
-- Un fallo de Supabase devuelve `502` y el formulario conserva los datos.
-- La tabla se puede revisar en el panel de Supabase con estado `new`.
-- Revisar el formulario en escritorio, tableta y móvil.
+### Contacto
+
+- ✓ La confirmación aparece solo después de un `201`.
+- ✓ `last_name` y `phone` llegan a la base con los valores escritos.
+- ✓ La fila se revisó en Supabase con estado `new` y se eliminó después de la prueba.
+- ✓ El formulario se revisó a 390 px.
+- Pendiente: simular un fallo de Supabase y confirmar el `502` sin perder lo escrito.
 
 ### Accesibilidad
 
-- Navegación completa con teclado.
-- `aria-current` en la ruta activa.
-- Etiquetas y mensajes de error asociados a los campos.
-- Contraste suficiente en modo claro y oscuro.
-- Respeto a `prefers-reduced-motion`.
+- ✓ El menú móvil expone `aria-expanded` y cierra con `Escape`.
+- ✓ Las etiquetas y los errores están asociados a los campos.
+- Pendiente: recorrido completo con teclado.
+- Pendiente: `aria-current` en la ruta activa.
+- Pendiente: contraste en modo oscuro.
+- Pendiente: respeto a `prefers-reduced-motion`.

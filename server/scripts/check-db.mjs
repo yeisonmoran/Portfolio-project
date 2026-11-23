@@ -1,3 +1,6 @@
+// Script de verificación manual: comprueba que Supabase tenga las nueve
+// tablas, las columnas agregadas por migraciones y al menos un proyecto.
+// Se ejecuta con: npm --prefix server run db:check
 import { env } from '../src/config/env.js'
 import { supabase } from '../src/db/supabase.js'
 
@@ -13,8 +16,11 @@ const TABLES = [
   'chat_messages',
 ]
 
+// Columnas que se agregaron después de la primera versión del esquema.
+// Si falta una, el proyecto fue creado con un schema.sql viejo.
 const REQUIRED_COLUMNS = [
   ['profiles', 'phone'],
+  ['profiles', 'avatar_url'],
   ['experiences', 'type'],
   ['tech_stack', 'icon'],
   ['value_propositions', 'category'],
@@ -46,6 +52,8 @@ console.log(`Supabase: ${env.supabaseUrl}`)
 const counts = new Map()
 let hasErrors = false
 
+// Recorre las tablas y pide el conteo exacto. limit(1) evita descargar
+// todas las filas cuando solo se necesita saber cuántas hay.
 for (const table of TABLES) {
   const { count, error } = await supabase
     .from(table)
@@ -62,6 +70,7 @@ for (const table of TABLES) {
   console.log(`✓ ${table}: ${count ?? 0} filas`)
 }
 
+// Si la tabla no existe, ya se reportó arriba: se omite la columna.
 for (const [table, column] of REQUIRED_COLUMNS) {
   if (!counts.has(table)) continue
 

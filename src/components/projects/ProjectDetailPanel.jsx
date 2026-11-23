@@ -2,6 +2,8 @@ import { useEffect, useRef } from 'react'
 import { PROJECT_CATEGORY_META } from '../../data/projects.js'
 import { Badge } from '../ui/Badge.jsx'
 
+// Elementos que pueden recibir foco con Tab. Se usan para que el foco no
+// se escape del panel mientras está abierto.
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
@@ -13,19 +15,26 @@ export function ProjectDetailPanel({ project, onClose }) {
   const highlights = project.highlights ?? []
 
   useEffect(() => {
+    // Guardamos qué elemento tenía el foco y cómo estaba el scroll antes
+    // de abrir el panel, para restaurarlos al cerrarlo.
     const previouslyFocused = document.activeElement
     const previousOverflow = document.body.style.overflow
 
+    // Bloquea el scroll de la página de fondo y enfoca el botón de cierre.
     document.body.style.overflow = 'hidden'
     closeButtonRef.current?.focus()
 
     function handleKeyDown(event) {
+      // Escape cierra el panel.
       if (event.key === 'Escape') {
         onClose()
         return
       }
 
       if (event.key !== 'Tab') return
+
+      // Trampa de foco: al llegar al último elemento, Tab vuelve al primero
+      // (y Shift + Tab hace lo contrario).
 
       const focusableElements =
         panelRef.current?.querySelectorAll(FOCUSABLE_SELECTOR)
@@ -46,6 +55,7 @@ export function ProjectDetailPanel({ project, onClose }) {
 
     document.addEventListener('keydown', handleKeyDown)
 
+    // Limpieza: quita el listener, devuelve el scroll y el foco.
     return () => {
       document.removeEventListener('keydown', handleKeyDown)
       document.body.style.overflow = previousOverflow
@@ -57,6 +67,7 @@ export function ProjectDetailPanel({ project, onClose }) {
   }, [onClose])
 
   return (
+    // Clic en el fondo oscuro (no dentro del panel) cierra el detalle.
     <div
       className="project-drawer"
       onMouseDown={(event) => {

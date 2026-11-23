@@ -10,6 +10,8 @@ import { ValueCard } from '../components/value/ValueCard.jsx'
 import { ROUTES } from '../data/navigation.js'
 import { usePortfolio } from '../hooks/usePortfolio.js'
 
+// Toma la primera letra de cada palabra y devuelve máximo dos.
+// "Bayron Daniel Saldana" -> "BD". Se usa cuando no hay foto.
 function getInitials(name) {
   return name
     .split(/\s+/)
@@ -20,9 +22,44 @@ function getInitials(name) {
     .toUpperCase()
 }
 
+// La API devuelve "profiles" (todos) y "profile" (el primero, por
+// compatibilidad). Si por alguna razón falta "profiles", usamos "profile".
+function getProfiles(portfolio) {
+  if (portfolio?.profiles?.length > 0) return portfolio.profiles
+  return portfolio?.profile ? [portfolio.profile] : []
+}
+
+// Avatar reutilizable para el hero y para las tarjetas del equipo.
+// Si el perfil tiene avatarUrl muestra la foto; si no, las iniciales.
+function MemberAvatar({ member, small = false }) {
+  const sizeClass = small ? ' home-monogram--sm' : ''
+  const baseClass = `home-monogram${sizeClass}`
+
+  if (member.avatarUrl) {
+    return (
+      <img
+        className={`${baseClass} home-monogram--img`}
+        src={member.avatarUrl}
+        alt={member.fullName}
+        width={small ? 44 : 64}
+        height={small ? 44 : 64}
+        loading="lazy"
+      />
+    )
+  }
+
+  return (
+    <div className={baseClass} aria-hidden="true">
+      {getInitials(member.fullName)}
+    </div>
+  )
+}
+
 export function HomePage() {
   const { portfolio, status, error, reload } = usePortfolio()
 
+  // Mientras la API responde se muestra un loader y, si falla, un mensaje
+  // con botón para reintentar. Así la página nunca queda en blanco.
   if (status === 'loading') {
     return <Loader label="Cargando presentación..." />
   }
@@ -31,19 +68,15 @@ export function HomePage() {
     return <ErrorMessage message={error} onRetry={reload} />
   }
 
-  const profiles =
-    portfolio?.profiles?.length > 0
-      ? portfolio.profiles
-      : portfolio?.profile
-        ? [portfolio.profile]
-        : []
-
+  const profiles = getProfiles(portfolio)
   const projects = portfolio?.projects ?? []
   const techStack = portfolio?.techStack ?? []
   const experiences = portfolio?.experiences ?? []
   const education = portfolio?.education ?? []
   const valuePropositions = portfolio?.valuePropositions ?? []
 
+  // Con dos o más integrantes el título los une con "&". Si solo hay uno,
+  // se usa su nombre y su titular.
   const teamTitle =
     profiles.length > 1
       ? profiles.map((p) => p.fullName).join(' & ')
@@ -54,19 +87,25 @@ export function HomePage() {
       ? 'Soporte TI, Infraestructura y Desarrollo Web Full Stack'
       : profiles[0]?.headline || 'Desarrollo web, APIs e inteligencia artificial'
 
+  // Se muestran los proyectos marcados como destacados. Si ninguno lo está,
+  // se usan los primeros del catálogo para no dejar la sección vacía.
   const featuredProjects = projects.filter((project) => project.featured)
   const showcaseProjects = (
     featuredProjects.length > 0 ? featuredProjects : projects
   ).slice(0, 3)
 
+  // Solo los servicios (no problemas, beneficios ni principios) y máximo 3.
   const services = valuePropositions
     .filter((item) => item.category === 'service')
     .slice(0, 3)
 
+  // En Inicio se muestra una muestra corta del stack; la vista completa
+  // está en /stack.
   const previewTechnologies = techStack.slice(0, 10)
 
   return (
     <div className="page home-page">
+      {/* 1. Hero: nombres, titular, botones y métricas del portafolio. */}
       <section className="home-hero" aria-labelledby="home-title">
         <div className="home-hero__copy">
           <span className="eyebrow">Portafolio profesional</span>
@@ -92,6 +131,7 @@ export function HomePage() {
         </div>
 
         <div className="home-hero__panel">
+          {/* Un avatar por integrante, con el primer nombre debajo. */}
           <div className="home-avatars-row">
             {profiles.map((member) => (
               <div className="home-avatar-badge" key={member.id}>
@@ -135,6 +175,7 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* Tarjetas del equipo: una por cada fila de la tabla profiles. */}
       {profiles.length > 0 && (
         <section className="home-section" aria-labelledby="home-team-title">
           <div className="home-section__header">
@@ -148,20 +189,7 @@ export function HomePage() {
             {profiles.map((member) => (
               <article className="home-member-card" key={member.id}>
                 <div className="home-member-card__top">
-                  {member.avatarUrl ? (
-                    <img
-                      className="home-monogram home-monogram--sm home-monogram--img"
-                      src={member.avatarUrl}
-                      alt={member.fullName}
-                    />
-                  ) : (
-                    <div
-                      className="home-monogram home-monogram--sm"
-                      aria-hidden="true"
-                    >
-                      {getInitials(member.fullName)}
-                    </div>
-                  )}
+                  <MemberAvatar member={member} small />
                   <div>
                     <h3 className="home-member-card__name">{member.fullName}</h3>
                     <p className="home-member-card__headline">
@@ -210,6 +238,7 @@ export function HomePage() {
         </section>
       )}
 
+      {/* 2. Proyectos destacados: se reutiliza ProjectCard. */}
       <section className="home-section" aria-labelledby="home-projects-title">
         <div className="home-section__header">
           <div>
@@ -247,6 +276,7 @@ export function HomePage() {
         )}
       </section>
 
+      {/* 3. Muestra del stack: nombre e icono de cada tecnología. */}
       <section className="home-section" aria-labelledby="home-stack-title">
         <div className="home-section__header">
           <div>
@@ -294,6 +324,7 @@ export function HomePage() {
         )}
       </section>
 
+      {/* 4. Servicios: solo aparece si hay tarjetas de categoría "service". */}
       {services.length > 0 && (
         <section
           className="home-section"
@@ -328,6 +359,7 @@ export function HomePage() {
         </section>
       )}
 
+      {/* 5. CTA final: contacto y chat. */}
       <section className="home-cta" aria-labelledby="home-cta-title">
         <div>
           <span className="eyebrow">Siguiente paso</span>

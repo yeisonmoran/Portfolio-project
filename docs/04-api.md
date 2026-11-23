@@ -32,6 +32,7 @@ Devuelve todo el contenido del portafolio en una sola respuesta.
 ```json
 {
   "profile": {
+    "id": 1,
     "fullName": "Yeison Lara",
     "headline": "Técnico en Soporte TI | Mesa de Ayuda | Infraestructura Tecnológica",
     "bio": "Tecnólogo en Sistemas de Información (último semestre) con experiencia en soporte técnico presencial y remoto...",
@@ -40,8 +41,23 @@ Devuelve todo el contenido del portafolio en una sola respuesta.
     "phone": "+57 321 503 3494",
     "githubUrl": "https://github.com/yeisonmoran",
     "linkedinUrl": "https://www.linkedin.com/in/yemoran12/",
-    "cvUrl": null
+    "cvUrl": null,
+    "avatarUrl": null
   },
+  "profiles": [
+    {
+      "id": 1,
+      "fullName": "Yeison Lara",
+      "headline": "Técnico en Soporte TI | Mesa de Ayuda | Infraestructura Tecnológica",
+      "avatarUrl": null
+    },
+    {
+      "id": 2,
+      "fullName": "Bayron Daniel Saldana",
+      "headline": "Desarrollador Web | Estudiante de Tecnología en Sistemas",
+      "avatarUrl": null
+    }
+  ],
   "projects": [],
   "experiences": [],
   "education": [],
@@ -50,7 +66,7 @@ Devuelve todo el contenido del portafolio en una sola respuesta.
 }
 ```
 
-El perfil incluye `location`, `phone` y `cvUrl` además de los enlaces profesionales. Cada elemento de `experiences` incluye `type` (`work`, `personal` o `education`) para diferenciar las etapas del timeline. Cada elemento de `techStack` incluye `icon` con la ruta del SVG, por ejemplo `/tech/react.svg`. Cada elemento de `valuePropositions` incluye `category` (`service`, `problem`, `benefit` o `principle`) para agrupar los servicios, problemas, beneficios y principios de la vista.
+`profile` conserva el primer perfil para compatibilidad; `profiles` incluye a todos los integrantes ordenados por `id`. Cada perfil incluye `location`, `phone`, `cvUrl` y `avatarUrl` además de los enlaces profesionales. Cada elemento de `experiences` incluye `type` (`work`, `personal` o `education`) para diferenciar las etapas del timeline. Cada elemento de `techStack` incluye `icon` con la ruta del SVG, por ejemplo `/tech/react.svg`. Cada elemento de `valuePropositions` incluye `category` (`service`, `problem`, `benefit` o `principle`) para agrupar los servicios, problemas, beneficios y principios de la vista.
 
 Si Supabase no está configurado, responde `503` con el código `DATABASE_NOT_CONFIGURED`.
 
