@@ -97,18 +97,15 @@ export function HomePage() {
               <div className="home-avatar-badge" key={member.id}>
                 {member.avatarUrl ? (
                   <img
-                    className="home-monogram home-monogram--img"
                     src={member.avatarUrl}
-                    alt={member.fullName}
+                    alt={`Foto de ${member.fullName}`}
+                    className="home-avatar__img"
                   />
                 ) : (
-                  <div className="home-monogram" aria-hidden="true">
-                    {getInitials(member.fullName)}
-                  </div>
+                  <span className="home-avatar__initials">
+                    {member.initials}
+                  </span>
                 )}
-                <span className="home-avatar-badge__name">
-                  {member.fullName.split(' ')[0]}
-                </span>
               </div>
             ))}
           </div>

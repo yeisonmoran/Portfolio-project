@@ -1,5 +1,4 @@
--- Datos de muestra para desarrollo.
--- Reemplazar el perfil, los proyectos y las experiencias por información real
+-- Datos del portafolio profesional (equipo: Yeison Lara & Bayron Daniel Saldana).
 
 truncate table
   public.projects,
@@ -9,20 +8,36 @@ truncate table
   public.value_propositions
 restart identity;
 
-delete from public.profiles where id = 1;
+delete from public.profiles where id in (1, 2);
 
 insert into public.profiles (
-  id, full_name, headline, bio, location, email, github_url, linkedin_url, cv_url
-) values (
+  id, full_name, headline, bio, location, email, phone, github_url, linkedin_url, cv_url, avatar_url
+) values
+(
   1,
   'Yeison Lara',
   'Técnico en Soporte TI | Mesa de Ayuda | Infraestructura Tecnológica',
   'Tecnólogo en Sistemas de Información (último semestre) con experiencia en soporte técnico presencial y remoto, resolución de incidentes L1/L2, gestión de usuarios en Active Directory y Microsoft 365, y atención estructurada por GLPI. También desarrollo aplicaciones web con React, Express y PostgreSQL.',
   'Cali, Colombia',
   'yeison.lara.ti@gmail.com',
+  '+57 321 503 3494',
   'https://github.com/yeisonmoran',
   'https://www.linkedin.com/in/yemoran12/',
-  null
+  null,
+  'https://ncstjmowrpqloulwlsxv.supabase.co/storage/v1/object/public/avatars/WhatsApp%20Image%202026-11-23%20at%2014.28.14(1).jpeg'
+),
+(
+  2,
+  'Bayron Daniel Saldana',
+  'Desarrollador Web | Estudiante de Tecnología en Sistemas',
+  'Estudiante de 6.º semestre de Tecnología en Sistemas enfocado en desarrollo frontend y backend con React, Node.js, Express y bases de datos relacionales. Experiencia en servicio al cliente, mesa de ayuda, soporte técnico, resolución de incidentes L1 y certificado en configuración de Routers.',
+  'Cali, Colombia',
+  'baysaldaya@gmail.com',
+  '+57 3152567072',
+  'https://github.com/Bayron150',
+  'https://www.linkedin.com/in/bayron-saldaña-499705406/',
+  null,
+  'https://ncstjmowrpqloulwlsxv.supabase.co/storage/v1/object/public/avatars/WhatsApp%20Image%202026-04-28%20at%2018.43.17.jpeg'
 );
 
 insert into public.projects (
@@ -249,42 +264,73 @@ insert into public.experiences (
   1
 ),
 (
-  'work',
-  '2025 / 2026',
-  'Desarrollador Junior',
-  'By Marnin Mokeup',
-  'Diseño e implementación de una aplicación web para la gestión de ventas de la tienda de cosméticos By Marnin.',
-  array['Componentes reutilizables con React', 'API REST con Express', 'Base de datos con MySQL', 'Documentación del proceso'],
-  2
-),
-(
   'personal',
   '2024 / 2025',
   'Desarrollador Backend',
   'Proyecto personal',
   'Desarrollo de una API con Node.js y MySQL para una cadena de pastelería.',
   array['API con Node.js', 'Uso de IA como apoyo al desarrollo', 'Documentación'],
+  2
+),
+(
+  'work',
+  'Marzo 2025 - Marzo 2026',
+  'Practicante de Sistemas',
+  'Suprapack S.A.S',
+  'Soporte técnico presencial y remoto para usuarios internos y externos, con gestión de incidentes Nivel 1 y 2, administración de identidades, creación de usuarios y registros, mantenimiento de equipos y herramientas de oficina.',
+  array[
+    'Atención y cierre de +50 tickets mensuales en GLPI, cumpliendo los tiempos de respuesta L1/L2.',
+    'Gestión de altas, bajas y permisos de usuarios en Active Directory y Microsoft 365 (Outlook, Teams).',
+    'Soporte presencial y remoto a más de 50 usuarios externos e internos, equipos, periféricos y software operativo.',
+    'Resolución de incidencias de red local, direcciones IP, DNS y canalización de impresoras en red.',
+    'Mantenimiento preventivo y correctivo de hardware/software e inventario de infraestructura.'
+  ],
   3
+),
+(
+  'work',
+  '2025 / 2026',
+  'Desarrollador Junior',
+  'By Marnin Mokeup',
+  'Diseño e implementación de una aplicación web para la gestión de ventas de la tienda de cosméticos By Marnin.',
+  array['Componentes reutilizables con React', 'API REST con Express', 'Base de datos con MySQL', 'Documentación del proceso'],
+  4
 );
 
 insert into public.education (
   institution, degree, period, status, description, sort_order
 ) values
 (
-  'Universidad Antonio José Camacho (UNIAJC)',
-  'Tecnólogo en Sistemas de Información',
-  'Actualidad',
-  'in_progress',
-  'Último semestre (7°). Cali, Colombia.',
-  1
-),
-(
   'IE Normal Superior la Inmaculada',
   'Bachiller Académico',
   '2020',
   'completed',
   'Barbacoas, Nariño, Colombia.',
+  1
+),
+(
+  'Instituto Ser Internacional Diamante',
+  'Bachillerato Académico',
+  '2022',
+  'completed',
+  'Santiago de Cali, Valle del Cauca, Colombia.',
   2
+),
+(
+  'Universidad Antonio José Camacho (UNIAJC)',
+  'Tecnólogo en Sistemas de Información',
+  'Actualidad',
+  'in_progress',
+  'Último semestre (7°). Cali, Colombia.',
+  3
+),
+(
+  'Universidad Antonio José Camacho (UNIAJC)',
+  'Tecnólogo en Sistemas de la Información',
+  'Actualidad',
+  'in_progress',
+  'Semestre (6.°). Cali, Colombia.',
+  4
 );
 
 insert into public.tech_stack (name, category, description, icon, sort_order) values
