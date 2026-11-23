@@ -135,10 +135,17 @@ export function HomePage() {
           <div className="home-avatars-row">
             {profiles.map((member) => (
               <div className="home-avatar-badge" key={member.id}>
-                <MemberAvatar member={member} />
-                <span className="home-avatar-badge__name">
-                  {member.fullName.split(' ')[0]}
-                </span>
+                {member.avatarUrl ? (
+                  <img
+                    src={member.avatarUrl}
+                    alt={`Foto de ${member.fullName}`}
+                    className="home-avatar__img"
+                  />
+                ) : (
+                  <span className="home-avatar__initials">
+                    {member.initials}
+                  </span>
+                )}
               </div>
             ))}
           </div>

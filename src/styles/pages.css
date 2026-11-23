@@ -2184,11 +2184,42 @@
   text-decoration: underline;
 }
 
-.home-avatars-row { border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 24px; background: var(--color-surface); }
-
 .home-team-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
 
-.home-avatars-row { display: flex; gap: 16px;}
+.home-avatars-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+
+.home-avatar-badge {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  min-height: 130px;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--color-accent, #7c3aed);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+  background: var(--color-surface);
+}
+
+.home-avatar__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  display: block;
+}
+
+.home-avatar__initials {
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+}
 
 .home-projects,
 .home-services {

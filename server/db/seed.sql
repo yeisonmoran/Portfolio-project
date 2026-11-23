@@ -1,5 +1,4 @@
--- Datos de muestra para desarrollo.
--- Reemplazar los perfiles, los proyectos y las experiencias por información real
+-- Datos del portafolio profesional (equipo: Yeison Lara & Bayron Daniel Saldana).
 
 truncate table
   public.projects,
@@ -9,12 +8,12 @@ truncate table
   public.value_propositions
 restart identity;
 
-delete from public.profiles;
+delete from public.profiles where id in (1, 2);
 
 insert into public.profiles (
-  id, full_name, headline, bio, location, email, phone,
-  github_url, linkedin_url, cv_url, avatar_url
-) values (
+  id, full_name, headline, bio, location, email, phone, github_url, linkedin_url, cv_url, avatar_url
+) values
+(
   1,
   'Yeison Lara',
   'Técnico en Soporte TI | Mesa de Ayuda | Infraestructura Tecnológica',
@@ -25,20 +24,20 @@ insert into public.profiles (
   'https://github.com/yeisonmoran',
   'https://www.linkedin.com/in/yemoran12/',
   null,
-  null
+  'https://ncstjmowrpqloulwlsxv.supabase.co/storage/v1/object/public/avatars/WhatsApp%20Image%202026-11-23%20at%2014.28.14(1).jpeg'
 ),
 (
   2,
   'Bayron Daniel Saldana',
   'Desarrollador Web | Estudiante de Tecnología en Sistemas',
-  'Estudiante de 6.º semestre de Tecnología en Sistemas enfocado en desarrollo frontend y backend con React, Node.js, Express y bases de datos relacionales.',
+  'Estudiante de 6.º semestre de Tecnología en Sistemas enfocado en desarrollo frontend y backend con React, Node.js, Express y bases de datos relacionales. Experiencia en servicio al cliente, mesa de ayuda, soporte técnico, resolución de incidentes L1 y certificado en configuración de Routers.',
   'Cali, Colombia',
   'baysaldaya@gmail.com',
-  '3152567072',
+  '+57 3152567072',
   'https://github.com/Bayron150',
   'https://www.linkedin.com/in/bayron-saldaña-499705406/',
   null,
-  null
+  'https://ncstjmowrpqloulwlsxv.supabase.co/storage/v1/object/public/avatars/WhatsApp%20Image%202026-04-28%20at%2018.43.17.jpeg'
 );
 
 insert into public.projects (
@@ -276,11 +275,11 @@ insert into public.experiences (
 (
   'work',
   'Marzo 2025 - Marzo 2026',
-  'Practicante sistemas',
+  'Practicante de Sistemas',
   'Suprapack S.A.S',
-  'Sopórte técnico presencial y remoto para usarios internos y externos, con gestión de incidentes Nivel 1 y 2, administración de indentidades, creacion de usuarios, y registros, mantenimiento de equipos y herramientas de oficina.',
+  'Soporte técnico presencial y remoto para usuarios internos y externos, con gestión de incidentes Nivel 1 y 2, administración de identidades, creación de usuarios y registros, mantenimiento de equipos y herramientas de oficina.',
   array[
-    'Atención y cierre de +50 tickets mensuales en GLPI, cumplimiento los tiempos de respuesta L1/L2.',
+    'Atención y cierre de +50 tickets mensuales en GLPI, cumpliendo los tiempos de respuesta L1/L2.',
     'Gestión de altas, bajas y permisos de usuarios en Active Directory y Microsoft 365 (Outlook, Teams).',
     'Soporte presencial y remoto a más de 50 usuarios externos e internos, equipos, periféricos y software operativo.',
     'Resolución de incidencias de red local, direcciones IP, DNS y canalización de impresoras en red.',
@@ -310,11 +309,11 @@ insert into public.education (
   1
 ),
 (
-  'Institutto Ser Internacional Diamante',
+  'Instituto Ser Internacional Diamante',
   'Bachillerato Académico',
   '2022',
   'completed',
-  'Santiago de Cali, Valle del cauca, Colombia.',
+  'Santiago de Cali, Valle del Cauca, Colombia.',
   2
 ),
 (
