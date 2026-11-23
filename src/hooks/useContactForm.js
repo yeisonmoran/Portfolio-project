@@ -8,14 +8,21 @@ import {
   validateContactForm,
 } from '../utils/contactValidation.js'
 
+// Estado y acciones del formulario de contacto. El componente ContactForm
+// solo dibuja los campos; toda la lógica vive aquí.
 export function useContactForm() {
   const [values, setValues] = useState(CONTACT_INITIAL_VALUES)
   const [errors, setErrors] = useState({})
+  // "touched" recuerda qué campos ya se visitaron para no mostrar errores
+  // antes de que el usuario escriba.
   const [touched, setTouched] = useState({})
   const [status, setStatus] = useState('idle')
   const [serverError, setServerError] = useState('')
+  // useRef evita un doble envío si se hace clic dos veces rápido.
   const submittingRef = useRef(false)
 
+  // Se ejecuta en cada tecla. Actualiza el valor y, si el campo ya fue
+  // tocado, vuelve a validarlo.
   const handleChange = (event) => {
     const { name, value } = event.target
 
@@ -39,6 +46,7 @@ export function useContactForm() {
     })
   }
 
+  // Se ejecuta al salir del campo: lo marca como tocado y lo valida.
   const handleBlur = (event) => {
     const { name, value } = event.target
 
@@ -52,7 +60,9 @@ export function useContactForm() {
     }))
   }
 
+  // Se ejecuta al enviar el formulario.
   const handleSubmit = async (event) => {
+    // Evita que el navegador recargue la página.
     event.preventDefault()
 
     if (submittingRef.current) return
@@ -67,6 +77,7 @@ export function useContactForm() {
     setServerError('')
     setStatus('idle')
 
+    // Si hay errores, enfoca el primer campo inválido y no llama a la API.
     if (hasErrors) {
       const firstInvalidField = CONTACT_FIELDS.find(
         (field) => nextErrors[field],
@@ -87,11 +98,13 @@ export function useContactForm() {
         description: values.description.trim(),
       })
 
+      // Solo se limpia el formulario si el backend respondió 201.
       setValues(CONTACT_INITIAL_VALUES)
       setErrors({})
       setTouched({})
       setStatus('success')
     } catch (error) {
+      // Si falla, los datos escritos se conservan para reintentar.
       setServerError(
         error.message || 'No se pudo enviar el mensaje. Intenta de nuevo.',
       )

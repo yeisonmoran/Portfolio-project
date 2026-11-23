@@ -5,14 +5,14 @@ export function ValueSpotlight() {
       aria-labelledby="value-spotlight-title"
     >
       <div className="value-spotlight__copy">
-        <span className="eyebrow">Cómo aporto</span>
+        <span className="eyebrow">Cómo aportamos</span>
         <h2 id="value-spotlight-title">
           De la necesidad a una solución mantenible
         </h2>
         <p>
-          Trabajo desde el problema: entiendo el flujo, defino el alcance y
-          construyo una solución con soporte, interfaz, API, validaciones y una
-          base de datos coherente.
+          Trabajamos desde el problema: entendemos el flujo, definimos el
+          alcance y construimos una solución con soporte, interfaz, API,
+          validaciones y una base de datos coherente.
         </p>
         <div className="value-spotlight__actions">
           <a className="button button--primary" href="#servicios">

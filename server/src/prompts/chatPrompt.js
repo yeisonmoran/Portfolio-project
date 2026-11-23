@@ -1,5 +1,11 @@
+// Este archivo solo arma el texto que se le envía a Gemini.
+// No llama a Gemini ni a Supabase: recibe el portafolio ya cargado.
+// Cada función convierte una lista de objetos en líneas de texto.
+
 function formatProfiles(profiles = [], fallbackProfile = null) {
-  const list = profiles.length > 0 ? profiles : fallbackProfile ? [fallbackProfile] : []
+  // Si llega el arreglo nuevo, se usa; si no, se intenta el perfil antiguo.
+  // filter(Boolean) elimina el null cuando tampoco hay perfil de respaldo.
+  const list = profiles.length > 0 ? profiles : [fallbackProfile].filter(Boolean)
 
   if (list.length === 0) return 'No hay perfiles registrados.'
 
@@ -14,7 +20,10 @@ function formatProfiles(profiles = [], fallbackProfile = null) {
         .filter(Boolean)
         .join(' | ')
 
-      return `- ${member.fullName} — ${member.headline} (${member.location ?? 'Ubicación no registrada'}). Bio: ${member.bio}${contact ? `. Contacto: ${contact}` : ''}`
+      const location = member.location ?? 'Ubicación no registrada'
+      const contactLine = contact ? `. Contacto: ${contact}` : ''
+
+      return `- ${member.fullName} — ${member.headline} (${location}). Bio: ${member.bio}${contactLine}`
     })
     .join('\n')
 }
@@ -92,10 +101,15 @@ function formatValuePropositions(valuePropositions = []) {
     .join('\n')
 }
 
+// Construye el "system prompt": las instrucciones fijas del asistente más
+// el contenido real del portafolio. Se recalcula en cada mensaje para que
+// el chat siempre use los datos actuales de Supabase.
 export function buildSystemPrompt(portfolio) {
   const profiles = portfolio?.profiles ?? []
+
+  // Solo se usan nombres reales; se descartan vacíos y placeholders "[...]".
   const names = profiles
-    .map((p) => p.fullName?.trim())
+    .map((profile) => profile.fullName?.trim())
     .filter((name) => name && !name.includes('['))
 
   const identity =
@@ -132,4 +146,5 @@ ${formatTechStack(portfolio?.techStack)}
 
 PROPUESTA DE VALOR
 ${formatValuePropositions(portfolio?.valuePropositions)}`
+
 }

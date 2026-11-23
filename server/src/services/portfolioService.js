@@ -1,5 +1,7 @@
 import { requireSupabase } from '../db/supabase.js'
 
+// Supabase devuelve { data, error }. Esta función convierte un error de
+// consulta en un error HTTP 502 para que el controlador lo responda.
 function unwrap(result, resource) {
   if (result.error) {
     const error = new Error(`No se pudo cargar ${resource} desde Supabase.`)
@@ -12,6 +14,8 @@ function unwrap(result, resource) {
   return result.data
 }
 
+// Las columnas de PostgreSQL usan snake_case (full_name) y el frontend
+// usa camelCase (fullName). Estas funciones hacen la traducción.
 function mapProfile(row) {
   if (!row) return null
 
@@ -91,9 +95,13 @@ function mapValueProposition(row) {
   }
 }
 
+// Carga todo el contenido del portafolio en paralelo y lo devuelve con
+// nombres en camelCase listos para el frontend.
 export async function getPortfolio() {
   const client = requireSupabase()
 
+  // Promise.all lanza las seis consultas al mismo tiempo. Es más rápido
+  // que esperar una por una.
   const [
     profilesResult,
     projectsResult,
@@ -133,6 +141,8 @@ export async function getPortfolio() {
   const profiles = (unwrap(profilesResult, 'los perfiles') ?? []).map(mapProfile)
 
   return {
+    // "profile" se conserva para no romper código antiguo que esperaba un
+    // solo perfil; "profiles" es el arreglo con todos los integrantes.
     profile: profiles[0] ?? null,
     profiles,
     projects: (unwrap(projectsResult, 'los proyectos') ?? []).map(mapProject),
