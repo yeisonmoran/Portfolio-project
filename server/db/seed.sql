@@ -265,42 +265,73 @@ insert into public.experiences (
   1
 ),
 (
-  'work',
-  '2025 / 2026',
-  'Desarrollador Junior',
-  'By Marnin Mokeup',
-  'Diseño e implementación de una aplicación web para la gestión de ventas de la tienda de cosméticos By Marnin.',
-  array['Componentes reutilizables con React', 'API REST con Express', 'Base de datos con MySQL', 'Documentación del proceso'],
-  2
-),
-(
   'personal',
   '2024 / 2025',
   'Desarrollador Backend',
   'Proyecto personal',
   'Desarrollo de una API con Node.js y MySQL para una cadena de pastelería.',
   array['API con Node.js', 'Uso de IA como apoyo al desarrollo', 'Documentación'],
+  2
+),
+(
+  'work',
+  'Marzo 2025 - Marzo 2026',
+  'Practicante sistemas',
+  'Suprapack S.A.S',
+  'Sopórte técnico presencial y remoto para usarios internos y externos, con gestión de incidentes Nivel 1 y 2, administración de indentidades, creacion de usuarios, y registros, mantenimiento de equipos y herramientas de oficina.',
+  array[
+    'Atención y cierre de +50 tickets mensuales en GLPI, cumplimiento los tiempos de respuesta L1/L2.',
+    'Gestión de altas, bajas y permisos de usuarios en Active Directory y Microsoft 365 (Outlook, Teams).',
+    'Soporte presencial y remoto a más de 50 usuarios externos e internos, equipos, periféricos y software operativo.',
+    'Resolución de incidencias de red local, direcciones IP, DNS y canalización de impresoras en red.',
+    'Mantenimiento preventivo y correctivo de hardware/software e inventario de infraestructura.'
+  ],
   3
+),
+(
+  'work',
+  '2025 / 2026',
+  'Desarrollador Junior',
+  'By Marnin Mokeup',
+  'Diseño e implementación de una aplicación web para la gestión de ventas de la tienda de cosméticos By Marnin.',
+  array['Componentes reutilizables con React', 'API REST con Express', 'Base de datos con MySQL', 'Documentación del proceso'],
+  4
 );
 
 insert into public.education (
   institution, degree, period, status, description, sort_order
 ) values
 (
-  'Universidad Antonio José Camacho (UNIAJC)',
-  'Tecnólogo en Sistemas de Información',
-  'Actualidad',
-  'in_progress',
-  'Último semestre (7°). Cali, Colombia.',
-  1
-),
-(
   'IE Normal Superior la Inmaculada',
   'Bachiller Académico',
   '2020',
   'completed',
   'Barbacoas, Nariño, Colombia.',
+  1
+),
+(
+  'Institutto Ser Internacional Diamante',
+  'Bachillerato Académico',
+  '2022',
+  'completed',
+  'Santiago de Cali, Valle del cauca, Colombia.',
   2
+),
+(
+  'Universidad Antonio José Camacho (UNIAJC)',
+  'Tecnólogo en Sistemas de Información',
+  'Actualidad',
+  'in_progress',
+  'Último semestre (7°). Cali, Colombia.',
+  3
+),
+(
+  'Universidad Antonio José Camacho (UNIAJC)',
+  'Tecnólogo en Sistemas de la Información',
+  'Actualidad',
+  'in_progress',
+  'Semestre (6.°). Cali, Colombia.',
+  4
 );
 
 insert into public.tech_stack (name, category, description, icon, sort_order) values
