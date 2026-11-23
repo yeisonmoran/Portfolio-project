@@ -2,12 +2,12 @@
 
 ## Orden sugerido de la demo
 
-1. **Inicio:** presentar el perfil y explicar que los datos vienen de Supabase.
+1. **Inicio:** presentar a los dos integrantes, sus avatares y explicar que los datos vienen de Supabase.
 2. **Proyectos:** mostrar los 20 registros, los dos filtros, las 10 tarjetas por página y el sidebar de detalle.
-3. **Stack y estudios:** explicar las categorías y la formación.
+3. **Stack y estudios:** explicar las categorías, las 4 experiencias, los 4 estudios y el timeline de tres tipos.
 4. **Chat IA:** hacer una pregunta sobre un proyecto y mostrar que el historial se conserva.
 5. **Propuesta de valor:** recorrer servicios, problemas, tecnologías, beneficios y CTA; después provocar un error de validación en el formulario y enviar datos válidos.
-6. **Documentación:** abrir `docs/` y mostrar la bitácora, el esquema SQL y la matriz de pruebas.
+6. **Documentación:** abrir `docs/` y mostrar la bitácora, el esquema SQL, la matriz de pruebas y la guía del código (`08-guia-del-codigo.md`).
 
 ## Relación con los requisitos
 
@@ -26,12 +26,13 @@
 | 11. 10 por página | `PROJECTS_PER_PAGE` y `paginateItems` en `src/data/projects.js`; `Pagination` en la vista. |
 | 12. Dos filtros | Categoría y tecnología en `ProjectFilters`, combinados con `filterProjects`. |
 | 13. Sidebar de detalles | `ProjectDetailPanel` con `role="dialog"`, foco inicial, trampa de foco, `Escape` y URL `?proyecto=<slug>`. |
-| 14. Timeline de 3 experiencias | `ExperienceTimeline` en Stack y estudios, con tipos laboral, personal y académico. |
+| 14. Timeline de 3 experiencias | `ExperienceTimeline` en Stack: hoy muestra 4 experiencias más los 4 estudios (8 etapas) y distingue los tipos laboral, personal y académico. |
 | Stack tecnológico y estudios | `StackPage`, `TechnologyCard`, `StudyCard` y los SVG de `public/tech/`. |
 | 15. API de IA | `geminiService` en el backend. |
 | 16. Historial del chat | `chat_sessions` y `chat_messages` en Supabase. |
 | 17. Formulario validado | `ContactForm`, `FormField`, `useContactForm`, `contactValidation` y `POST /api/contact`. |
 | 18. Propuesta de valor | `ValuePropositionPage`, `ValueSection`, `ValueCard`, `ValueTechSection` y `ValueCta`. |
+| Dos perfiles | `profiles` con Yeison Lara y Bayron Daniel Saldana; `HomePage` los muestra con avatar o iniciales. |
 
 ## Puntos técnicos para explicar
 
@@ -55,21 +56,21 @@
 - **Qué hace `onSubmit`:** recibe el evento, ejecuta `preventDefault()`, valida los cinco campos, enfoca el primero inválido y solo entonces llama a `POST /api/contact`.
 - **Por qué se usa `noValidate`:** desactiva los globos nativos del navegador para mostrar mensajes propios, accesibles y consistentes con el diseño.
 - **Qué pasa si falla el envío:** el estado pasa a error, se muestra el mensaje del backend y los datos permanecen en el formulario para reintentar.
+- **Qué hacer si preguntan por el código:** abrir `docs/08-guia-del-codigo.md`; tiene el mapa de archivos, el glosario, el flujo de un dato y la tabla “si borras esta línea, pasa esto”.
 - **Por qué no hay streaming inicialmente:** primero se valida el flujo completo, el guardado y los errores; después se optimiza la experiencia.
 
 ## Aclaraciones antes de presentar
 
-- Reemplazar los datos de ejemplo por el perfil y los proyectos reales.
-- Ejecutar el `schema.sql` y el `seed.sql` actualizados para que `value_propositions` tenga las categorías y los 12 elementos de muestra.
-- Ejecutar `npm --prefix server run db:check` y confirmar que las nueve tablas existen y que hay 20 proyectos.
-- Revisar Inicio y Proyectos en escritorio, tableta y 375 px antes de la demo.
+- Los 20 proyectos siguen siendo datos de ejemplo. Decirlo con claridad si el profesor pregunta por alguno.
+- Los datos reales de los dos perfiles, las 4 experiencias, los 4 estudios, las 20 tecnologías y las 13 propuestas de valor ya están cargados en Supabase.
+- Ejecutar `npm --prefix server run db:check` y confirmar: 2 perfiles, 20 proyectos, 4 experiencias, 4 estudios, 20 tecnologías y 13 propuestas.
+- Revisar Inicio, Proyectos, Stack, Chat y Propuesta de valor en escritorio y a 390 px antes de la demo.
 - Probar los filtros, la paginación y el cierre del panel lateral con `Escape`.
-- Probar la vista de propuesta de valor en escritorio y móvil antes de la demo.
-- Ejecutar el `schema.sql` actualizado para que `contact_messages` tenga `last_name` y `phone`.
 - Probar un envío real del formulario y confirmar la fila en Supabase antes de la demo.
-- Completar el nombre de la empresa de prácticas y de la institución académica si se desea mostrar información más específica.
 - Verificar que Supabase no esté pausado.
 - Comprobar que `GEMINI_API_KEY` esté configurada y que `/api/health` muestre `gemini: configured`.
 - Tener el backend y el frontend activos en terminales separadas.
 - No mostrar claves en pantalla ni en el repositorio.
 - Tener preparada una pregunta de ejemplo para el chat.
+- Si preguntan de quién es cada etapa del timeline: `experiences` y `education` no tienen `profile_id`, así que el timeline es compartido y aparecen dos filas de UNIAJC (7.° y 6.°). Es una limitación conocida, no un error de la demo.
+- Varias descripciones de `value_propositions` están en primera persona porque vienen de la base; la interfaz habla en plural. Se puede mencionar como mejora pendiente.

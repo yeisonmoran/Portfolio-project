@@ -83,7 +83,7 @@ erDiagram
 |---|---|
 | `profiles` | Los perfiles de los integrantes del portafolio (Yeison y Bayron). |
 | `projects` | Los 20 proyectos del portafolio. |
-| `experiences` | Las 3 experiencias del timeline, diferenciadas por tipo. |
+| `experiences` | Las 4 experiencias del timeline, diferenciadas por tipo. |
 | `education` | Estudios y certificaciones. |
 | `tech_stack` | Tecnologías agrupadas por categoría, con icono SVG. |
 | `value_propositions` | Servicios, problemas, beneficios y principios de la propuesta de valor, agrupados por categoría. |
@@ -98,7 +98,7 @@ erDiagram
 - `experiences.type` solo admite `work`, `personal` o `education`. Permite separar experiencia laboral, proyectos personales y formación académica en el timeline.
 - `tech_stack.icon` guarda la ruta de un SVG local, por ejemplo `/tech/react.svg`.
 - `value_propositions.category` solo admite `service`, `problem`, `benefit` o `principle`. Permite reutilizar una sola tabla para las secciones de la propuesta de valor sin duplicar contenido.
-- Las filas creadas antes de la fase 6 reciben `principle` durante la migración; el seed actualizado reemplaza los datos de muestra por 12 elementos clasificados.
+- Las filas creadas antes de la fase 6 reciben `principle` durante la migración; el seed actualizado reemplaza los datos de muestra por 13 elementos clasificados.
 - `chat_messages.role` solo admite `user` o `assistant`.
 - `contact_messages.status` permite `new`, `read` y `archived`.
 - `contact_messages.last_name` y `contact_messages.phone` son obligatorios en el esquema nuevo. En bases creadas antes de la fase 5 se agregan como columnas nullable para no romper las filas existentes; Express sigue exigiendo ambos valores antes de insertar.
@@ -132,13 +132,17 @@ erDiagram
 `seed.sql` carga:
 
 - 20 proyectos, identificados como “Proyecto de ejemplo”.
-- 3 experiencias: práctica de soporte TI en Agrícola Himalaya, desarrollo junior y proyecto personal.
-- 2 estudios: Tecnólogo en Sistemas de Información (UNIAJC, en curso) y Bachiller Académico (IE Normal Superior la Inmaculada).
+- 4 experiencias: Agrícola Himalaya, Suprapack, By Marnin Mokeup y un proyecto personal.
+- 4 estudios: dos de bachillerato y dos de UNIAJC (7.° y 6.° semestre).
 - 20 tecnologías, cada una con su icono en `public/tech/`.
 - 13 tarjetas de propuesta de valor: 4 servicios, 3 problemas, 3 beneficios y 3 principios.
 - Los perfiles reales de Yeison Lara y Bayron Daniel Saldana, con titular, biografía, ubicación, correo, teléfono y enlaces.
 
+El seed deja `profiles.avatar_url` en `null` para que una instalación nueva funcione sin depender de archivos externos. En la base actual, las dos fotos están cargadas en Supabase Storage y la API las devuelve como `avatarUrl`.
+
 Los proyectos siguen siendo datos de muestra hasta que se reemplacen por proyectos reales.
+
+`experiences` y `education` no tienen `profile_id`: el timeline es compartido. Si se quiere indicar a qué integrante pertenece cada etapa, hay que agregar esa columna, asignar los valores y mostrar el nombre en la interfaz.
 
 ## Verificación del esquema
 

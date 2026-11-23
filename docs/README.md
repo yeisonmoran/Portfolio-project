@@ -11,6 +11,7 @@ Esta carpeta registra el proceso de desarrollo y las decisiones técnicas del po
 | `05-ia.md` | Diseño del asistente y seguridad de la API. |
 | `06-pruebas.md` | Comandos y matriz de pruebas manuales. |
 | `07-guion-sustentacion.md` | Recorrido de demo y relación con los requisitos. |
+| `08-guia-del-codigo.md` | Mapa de archivos, glosario, flujos y qué pasa si se borra una línea. |
 
 ## Estado
 
@@ -18,8 +19,10 @@ Esta carpeta registra el proceso de desarrollo y las decisiones técnicas del po
 - Fase 1: estructura, documentación, esquema SQL, backend mínimo y frontend base.
 - Fase 2: layout visual compartido con Header, Navbar, Footer y MainLayout responsive.
 - Fase 3: vista de stack, estudios y timeline de tres tipos de experiencia.
-- Fase 4: chat con IA, historial en Supabase y errores controlados; falta verificar con credenciales reales.
-- Fase 5: formulario de contacto validado en React y Express, `POST /api/contact` y columnas `last_name` y `phone`; falta probar la inserción real y la revisión visual.
-- Fase 6: vista de propuesta de valor con servicios, problemas, tecnologías, beneficios, CTA y principios; usa `value_propositions.category` y componentes reutilizables.
+- Fase 4: chat con IA, historial en Supabase y errores controlados; verificado con Gemini real.
+- Fase 5: formulario de contacto validado en React y Express, `POST /api/contact` y columnas `last_name` y `phone`; inserción real verificada.
+- Fase 6: vista de propuesta de valor con servicios, problemas, tecnologías, beneficios, CTA y principios.
 - Fase 7: Inicio con hero y contenido del portafolio, explorador de proyectos con dos filtros, paginación y panel lateral; además, `db:check` para verificar Supabase.
-- Próxima fase: configurar credenciales reales, ejecutar el esquema/seed y verificar contacto, chat y datos definitivos.
+- Fase 8: dos perfiles reales, avatares en Supabase Storage, 4 experiencias, 4 estudios y verificación de la interfaz completa (chat persistente, contacto y menú móvil).
+- Fase 9 (guía): `08-guia-del-codigo.md` explica el código para la sustentación.
+- Próximo paso: reemplazar los 20 proyectos de ejemplo, decidir si las experiencias/estudios se asocian a cada integrante y configurar `CLIENT_ORIGIN` y `VITE_API_URL` para producción.

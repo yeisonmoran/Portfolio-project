@@ -97,7 +97,7 @@ npm run dev:server
 - API: `http://localhost:3001/api`
 - Salud del backend: `http://localhost:3001/api/health`
 
-El backend se detiene si cierras su terminal; Vite puede seguir respondiendo. Comprueba la salud de la API y, si no responde, vuelve a ejecutar `npm run dev:server`. Los reinicios por cambios en `server/src` los hace `node --watch-path=src` y son normales.
+El backend se detiene si cierras su terminal; Vite puede seguir respondiendo. Si la interfaz muestra “No se pudo conectar con el servidor”, vuelve a ejecutar `npm run dev:server`. Los reinicios por cambios en `server/src` los hace `node --watch-path=src` y son normales.
 
 ## Comandos
 
@@ -149,10 +149,15 @@ El esquema actualizado agrega `last_name` y `phone` a `contact_messages`. En bas
 
 ## Datos de muestra
 
-El seed incluye los perfiles reales de Yeison Lara y Bayron Daniel Saldana, 20 proyectos de ejemplo, 3 experiencias, 2 estudios, 20 tecnologías y 13 tarjetas de propuesta de valor. Los proyectos siguen identificados como ejemplos y deben reemplazarse por proyectos reales antes de presentar el portafolio.
+El seed incluye los dos perfiles reales de Yeison Lara y Bayron Daniel Saldana, 20 proyectos de ejemplo, 4 experiencias, 4 estudios, 20 tecnologías y 13 tarjetas de propuesta de valor. Los proyectos siguen identificados como ejemplos y deben reemplazarse por proyectos reales antes de presentar el portafolio.
+
+En la base actual, los dos perfiles tienen avatar en Supabase Storage. El seed deja `avatar_url` en `null` para que una instalación nueva no dependa de esos archivos: si falta la foto, la interfaz muestra las iniciales.
+
+`experiences` y `education` no tienen `profile_id`: el timeline es compartido entre los dos integrantes y por eso aparecen dos filas de UNIAJC (7.° y 6.°). Asociarlas a cada perfil es una mejora pendiente.
 
 ## Documentación
 
+- [Guía del código para principiantes](docs/08-guia-del-codigo.md)
 - [Arquitectura](docs/02-arquitectura.md)
 - [Base de datos](docs/03-base-de-datos.md)
 - [API](docs/04-api.md)
