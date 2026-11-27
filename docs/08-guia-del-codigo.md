@@ -68,7 +68,7 @@ Los archivos de contexto están separados de los componentes para que el recarga
 | Archivo | Qué hace |
 |---|---|
 | `src/data/navigation.js` | Rutas y etiquetas del menú. |
-| `src/data/site.js` | Nombre, iniciales, lema y tecnologías del footer. |
+| `src/data/site.js` | Nombre, iniciales, lema y CTA del header. |
 | `src/data/projects.js` | Filtros, paginación y `PROJECTS_PER_PAGE = 10`. |
 | `src/data/stack.js` | Categorías y tipos de experiencia. |
 | `src/data/value.js` | Agrupa la propuesta de valor por categoría. |

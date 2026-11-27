@@ -131,7 +131,7 @@ export function HomePage() {
         </div>
 
         <div className="home-hero__panel">
-          {/* Un avatar por integrante, con el primer nombre debajo. */}
+          {/* Un avatar por integrante; si no hay foto, se muestran sus iniciales. */}
           <div className="home-avatars-row">
             {profiles.map((member) => (
               <div className="home-avatar-badge" key={member.id}>
@@ -143,7 +143,7 @@ export function HomePage() {
                   />
                 ) : (
                   <span className="home-avatar__initials">
-                    {member.initials}
+                    {member.initials || getInitials(member.fullName)}
                   </span>
                 )}
               </div>

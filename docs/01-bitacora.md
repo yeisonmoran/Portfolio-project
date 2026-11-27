@@ -412,13 +412,15 @@
 
 - Se revisó el aporte de la rama `feat/perfil-bayron` y se integró con el esquema multipérfil y `avatar_url`.
 - Se agregaron comentarios breves y simplificaciones seguras en `HomePage`, `ChatProvider`, `PortfolioProvider`, `apiClient`, `projects.js`, `ProjectDetailPanel`, `chatSession`, `useContactForm`, `chatPrompt`, `portfolioService` y `check-db`.
-- `HomePage` extrae `getProfiles` y `MemberAvatar`: un solo componente muestra la foto o las iniciales y se reutiliza en el hero y en las tarjetas del equipo.
+- `HomePage` extrae `getProfiles` y `MemberAvatar`: las tarjetas del equipo reutilizan el componente y el hero usa el mismo helper `getInitials` cuando falta la foto.
 - Textos de interfaz ajustados a plural en Stack, Propuesta de valor y Contacto; las descripciones de `value_propositions` que vienen de la base se dejaron intactas.
 - `index.html` actualizado a “Yeison & Bayron” en título y descripción.
 - Nuevo `docs/08-guia-del-codigo.md`: mapa de archivos, flujo de un dato, glosario, tabla de líneas críticas y preguntas típicas del profesor.
 - `seed.sql` actualizado para reproducir las 4 experiencias y los 4 estudios que ya existen en Supabase, incluida la experiencia de Suprapack y las dos filas de UNIAJC.
-- Avatares reales de los dos perfiles cargados en Supabase Storage; el seed los deja en `null` para no depender de archivos externos en una instalación nueva.
-- Se corrigieron finales de línea faltantes en `site.js`, `HomePage.jsx`, `chatPrompt.js` y `portfolioService.js`.
+- Avatares reales de los dos perfiles cargados en Supabase Storage. Tras integrar el PR #2, el seed incluye sus URLs y corrige las palabras del timeline; si falta una foto, la interfaz muestra las iniciales.
+- Se integró el PR #2 (`feat/perfil-bayron`) con rebase sobre `main`. El hero usa el nuevo bloque cuadrado de avatares y conserva `getInitials` como respaldo cuando `avatar_url` está vacío.
+- Se retiró del footer la sección “Construido con”, su prop `technologies`, la constante `FOOTER_TECHNOLOGIES` y el CSS que quedó sin uso; así el lint ya no reporta parámetros sin utilizar.
+- Se corrigieron finales de línea faltantes en `site.js`, `HomePage.jsx`, `chatPrompt.js`, `portfolioService.js` y `seed.sql`.
 
 ### Verificación
 
@@ -426,6 +428,8 @@
 - `npm --prefix server run db:check`: 2 perfiles, 20 proyectos, 4 experiencias, 4 estudios, 20 tecnologías, 13 propuestas, 0 contactos y las siete columnas de migración.
 - Navegador headless (Brave/CDP) con backend y Supabase reales:
   - Inicio: título `Yeison & Bayron | Soporte TI y desarrollo web`, H1 con los dos nombres, 2 tarjetas y 2 avatares.
+  - Hero tras el PR #2: 2 imágenes cargadas (`HTTP 200`, `naturalWidth` 720 y 1280), 170×170 en escritorio y 131×131 a 390 px.
+  - Footer sin “Construido con”: correcto, con el aviso de copyright.
   - 390 px: `scrollWidth = 390`; menú móvil con `aria-expanded` de `false` a `true` y cierre con `Escape`.
   - Chat: pregunta real, indicador de escritura y respuesta de Gemini; tras recargar se conservan los 2 mensajes.
   - Contacto: confirmación visible, formulario limpio y fila creada en `contact_messages`.

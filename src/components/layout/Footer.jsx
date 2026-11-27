@@ -3,7 +3,7 @@ import { ROUTES } from '../../data/navigation.js'
 
 const currentYear = new Date().getFullYear()
 
-export function Footer({ brand, items = [], technologies = [] }) {
+export function Footer({ brand, items = [] }) {
   return (
     <footer className="site-footer">
       <div className="container">

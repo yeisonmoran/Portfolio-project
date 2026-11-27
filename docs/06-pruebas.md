@@ -311,6 +311,10 @@ Se usó un navegador Chromium headless (Brave) controlado por CDP contra `http:/
 | Contacto desde la interfaz | Confirmación visible, formulario limpio y fila creada en `contact_messages` |
 | Limpieza posterior | La fila de prueba y la sesión de chat de prueba se eliminaron |
 | Saturación de Gemini | Un intento recibió `503` temporal; el reintento respondió correctamente |
+| Rebase sobre `origin/main` (PR #2) | Sin conflictos; el commit local se reaplicó y quedó 1 adelante |
+| Avatares del hero tras el PR #2 | 2 imágenes `HTTP 200`; 170×170 en escritorio y 131×131 a 390 px |
+| Respaldo sin foto | El hero usa `getInitials` si `avatar_url` está vacío |
+| Footer sin “Construido con” | Correcto; `npm run lint` sin advertencias |
 
 ### Ciclo de vida de los servidores de desarrollo
 

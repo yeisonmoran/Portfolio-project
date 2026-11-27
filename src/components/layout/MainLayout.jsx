@@ -1,11 +1,7 @@
 import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { NAV_ITEMS } from '../../data/navigation.js'
-import {
-  FOOTER_TECHNOLOGIES,
-  HEADER_CTA,
-  SITE_IDENTITY,
-} from '../../data/site.js'
+import { HEADER_CTA, SITE_IDENTITY } from '../../data/site.js'
 import { Footer } from './Footer.jsx'
 import { Header } from './Header.jsx'
 
@@ -27,11 +23,7 @@ export function MainLayout() {
           <Outlet />
         </div>
       </main>
-      <Footer
-        brand={SITE_IDENTITY}
-        items={NAV_ITEMS}
-        technologies={FOOTER_TECHNOLOGIES}
-      />
+      <Footer brand={SITE_IDENTITY} items={NAV_ITEMS} />
     </div>
   )
 }

@@ -151,7 +151,7 @@ El esquema actualizado agrega `last_name` y `phone` a `contact_messages`. En bas
 
 El seed incluye los dos perfiles reales de Yeison Lara y Bayron Daniel Saldana, 20 proyectos de ejemplo, 4 experiencias, 4 estudios, 20 tecnologías y 13 tarjetas de propuesta de valor. Los proyectos siguen identificados como ejemplos y deben reemplazarse por proyectos reales antes de presentar el portafolio.
 
-En la base actual, los dos perfiles tienen avatar en Supabase Storage. El seed deja `avatar_url` en `null` para que una instalación nueva no dependa de esos archivos: si falta la foto, la interfaz muestra las iniciales.
+En la base actual, los dos perfiles tienen avatar en Supabase Storage y el seed incluye esas URLs. Si un perfil no tuviera foto, la interfaz muestra sus iniciales. En un proyecto de Supabase nuevo hay que subir las imágenes o dejar `avatar_url` en `null`.
 
 `experiences` y `education` no tienen `profile_id`: el timeline es compartido entre los dos integrantes y por eso aparecen dos filas de UNIAJC (7.° y 6.°). Asociarlas a cada perfil es una mejora pendiente.
 

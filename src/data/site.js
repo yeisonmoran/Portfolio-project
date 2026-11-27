@@ -12,5 +12,3 @@ export const HEADER_CTA = {
   label: 'Hablemos',
   to: ROUTES.value,
 }
-
-export const FOOTER_TECHNOLOGIES = ['React', 'Express', 'Supabase']

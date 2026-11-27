@@ -138,7 +138,7 @@ erDiagram
 - 13 tarjetas de propuesta de valor: 4 servicios, 3 problemas, 3 beneficios y 3 principios.
 - Los perfiles reales de Yeison Lara y Bayron Daniel Saldana, con titular, biografía, ubicación, correo, teléfono y enlaces.
 
-El seed deja `profiles.avatar_url` en `null` para que una instalación nueva funcione sin depender de archivos externos. En la base actual, las dos fotos están cargadas en Supabase Storage y la API las devuelve como `avatarUrl`.
+El seed incluye las URLs de las dos fotos alojadas en Supabase Storage. Si un perfil no tiene `avatar_url` o la imagen no carga, la interfaz muestra sus iniciales. En un proyecto de Supabase nuevo hay que subir las imágenes al bucket o dejar `avatar_url` en `null`.
 
 Los proyectos siguen siendo datos de muestra hasta que se reemplacen por proyectos reales.
 
