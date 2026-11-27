@@ -67,8 +67,8 @@ npm run dev:server
 | Manejo de errores de red, timeout y errores del backend | Implementado |
 | Reintento de un mensaje fallido | Implementado |
 | Historial cargado con `GET /api/chat/:sessionId` | Implementado |
-| Historial conservado al navegar entre rutas | Implementado |
-| Borrado de historial con confirmación y `DELETE` | Implementado |
+| Historial conservado al navegar entre rutas | Correcto: Chat → Proyectos → Chat conservó los 2 mensajes (2026-11-26) |
+| Borrado de historial con confirmación y `DELETE` | Correcto: la confirmación vació el historial y la sesión desapareció de Supabase (2026-11-26) |
 | `useState`, `useEffect` y `useContext` en el módulo | Implementado |
 | Solo el UUID anónimo se guarda en `localStorage` | Implementado |
 | Sugerencias de preguntas cuando no hay mensajes | Implementado |
@@ -316,6 +316,28 @@ Se usó un navegador Chromium headless (Brave) controlado por CDP contra `http:/
 | Respaldo sin foto | El hero usa `getInitials` si `avatar_url` está vacío |
 | Footer sin “Construido con” | Correcto; `npm run lint` sin advertencias |
 
+### Auditoría final (2026-11-26)
+
+Se repitió la verificación completa contra el backend y Supabase reales, con un navegador Chromium headless (Brave) controlado por CDP.
+
+| Prueba | Resultado |
+|---|---|
+| `npm run lint` y `npm run build` | Sin errores ni advertencias |
+| `db:check` | 2 perfiles, 20 proyectos, 4 experiencias, 4 estudios, 20 tecnologías, 13 propuestas, 0 contactos y 2 sesiones/5 mensajes de chat |
+| `/api/health` | `database: configured`, `gemini: configured` |
+| Contrato de `/api/portfolio` | 20 slugs únicos; 10 fullstack, 8 frontend y 2 backend; propuesta 4/3/3/3; experiencias 3 laborales y 1 personal |
+| Proyectos: paginación | Página 1 y página 2 con 10 tarjetas cada una |
+| Proyectos: filtros | Frontend = 8; combinado Frontend + React = 6; “Limpiar filtros” vuelve a 20 y a la página 1 |
+| Detalle del proyecto | URL `?proyecto=<slug>`, `role="dialog"`, foco inicial en cerrar, `Escape` cierra, restaura el foco y quita el parámetro; el enlace directo abre el proyecto correcto |
+| Stack | 20 tecnologías, 4 estudios y 8 etapas (3 laborales, 1 personal, 4 académicas) con las 3 entradas de la leyenda |
+| Propuesta de valor | 4 servicios, 3 problemas, 3 beneficios, 3 principios y 20 tecnologías |
+| Formulario vacío | 5 errores, foco en `contact-name`, `aria-invalid` en los 5 campos y ninguna petición a `/api/contact` |
+| 390 px | `scrollWidth = clientWidth` en Inicio, Proyectos, Stack, Chat y Propuesta de valor; el menú móvil abre y cierra con `Escape` |
+| Chat: cambio de ruta | Una sesión temporal con 2 mensajes se mantuvo al navegar Chat → Proyectos → Chat |
+| Chat: borrado desde la interfaz | La confirmación vació el historial y la sesión temporal desapareció de Supabase; la limpieza dejó los conteos originales |
+| Contacto y chat por API | Contacto inválido `400`, válido `201` y fila eliminada; chat `201` con respuesta real, `GET` con 2 mensajes, `DELETE 204` y borrado verificado |
+| Errores de consola o red | Ninguno durante la auditoría |
+
 ### Ciclo de vida de los servidores de desarrollo
 
 Los dos servidores se ejecutan en terminales separadas y no se reinician solos si su terminal se cierra. Esa es la causa más común de que la API “desaparezca” mientras el frontend sigue respondiendo.
@@ -377,8 +399,8 @@ Estas pruebas se conservan para repetirlas después de cada cambio. `✓` signif
 - ✓ El historial se carga al entrar.
 - ✓ Recargar la página conserva la conversación.
 - ✓ Enviar un mensaje produce una respuesta real de Gemini.
-- Pendiente: borrar el historial desde la UI y comprobar la desaparición de la sesión.
-- Pendiente: cambiar de vista y volver al chat para confirmar que el estado sigue vivo.
+- ✓ Borrar el historial desde la UI: la sesión temporal desapareció de Supabase.
+- ✓ Cambiar de vista y volver al chat: el estado y los mensajes siguen vivos.
 - Pendiente: probar manualmente timeout, error 429 y fallo de red.
 
 ### Contacto

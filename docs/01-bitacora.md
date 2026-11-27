@@ -440,5 +440,27 @@
 - Reemplazar los 20 proyectos de ejemplo por proyectos reales.
 - Decidir si `experiences` y `education` se asocian a cada integrante con `profile_id`; hoy el timeline es compartido y hay dos filas de UNIAJC.
 - Revisar visualmente el modo oscuro.
-- Probar el borrado del historial desde la interfaz, el cambio de ruta con el chat activo y los errores 429, timeout y 502.
+- Probar los errores 429, timeout y 502.
 - Configurar `CLIENT_ORIGIN` y `VITE_API_URL` para producción.
+
+## 2026-11-26 — Auditoría final contra requisitos
+
+### Verificación
+
+- `npm run lint` y `npm run build` sin errores; `db:check` confirmó 2 perfiles, 20 proyectos, 4 experiencias, 4 estudios, 20 tecnologías, 13 propuestas, `contact_messages` en 0 y el chat en 2 sesiones/5 mensajes.
+- API real: `database` y `gemini` configurados; 20 slugs únicos; 10 proyectos fullstack, 8 frontend y 2 backend; propuesta 4/3/3/3; experiencias 3 laborales y 1 personal.
+- Proyectos: páginas de 10 y 10; filtro Frontend con 8; combinado Frontend + React con 6; “Limpiar filtros” vuelve a 20 y a la página 1.
+- Detalle: abre con `?proyecto=<slug>`, usa `role="dialog"`, enfoca el botón de cierre, `Escape` cierra, restaura el foco a la tarjeta y quita el parámetro; el enlace directo abre el proyecto correcto.
+- Stack: 20 tecnologías, 4 estudios y 8 etapas (3 laborales, 1 personal y 4 académicas) con las 3 entradas de la leyenda. Las dos filas de UNIAJC siguen siendo la limitación conocida.
+- Propuesta de valor: 4 servicios, 3 problemas, 3 beneficios, 3 principios y 20 tecnologías. El envío vacío mostró 5 errores, enfocó `contact-name` y no llamó a `/api/contact`.
+- 390 px: `scrollWidth = clientWidth` en Inicio, Proyectos, Stack, Chat y Propuesta de valor; el menú móvil abre y cierra con `Escape`.
+- Chat: una sesión temporal con 2 mensajes se mantuvo al navegar Chat → Proyectos → Chat y se borró desde la interfaz con confirmación; la sesión desapareció de Supabase y los conteos volvieron a 2/5.
+- Contacto y chat por API: correo inválido `400`, contacto válido `201` y fila eliminada; chat `201` con respuesta real, `GET` con 2 mensajes, `DELETE 204` y borrado verificado.
+- Sin errores de consola ni respuestas fallidas en el navegador.
+
+### Pendiente
+
+- Probar manualmente 429, timeout y 502.
+- Reemplazar los 20 proyectos de ejemplo por proyectos reales.
+- Asociar `experiences` y `education` a cada perfil si se requiere.
+- Revisar el modo oscuro y configurar `CLIENT_ORIGIN`/`VITE_API_URL` para producción.
