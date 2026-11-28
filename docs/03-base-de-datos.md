@@ -137,8 +137,8 @@ erDiagram
 `seed.sql` carga:
 
 - 20 proyectos, identificados como “Proyecto de ejemplo”.
-- 4 experiencias: Agrícola Himalaya y el proyecto personal (Yeison); Suprapack y By Marnin Mokeup (Bayron).
-- 4 estudios: UNIAJC 7.° (Yeison); los dos bachilleratos y UNIAJC 6.° (Bayron).
+- 4 experiencias: Agrícola Himalaya y By Marnin Mokeup como proyecto personal (Yeison); Suprapack y el proyecto personal de la API (Bayron).
+- 4 estudios: IE Normal Superior la Inmaculada y UNIAJC 7.° (Yeison); Instituto Ser Internacional Diamante y UNIAJC 6.° (Bayron).
 - 20 tecnologías, cada una con su icono en `public/tech/`.
 - 13 tarjetas de propuesta de valor: 4 servicios, 3 problemas, 3 beneficios y 3 principios.
 - Los perfiles reales de Yeison Lara y Bayron Daniel Saldana, con titular, biografía, ubicación, correo, teléfono y enlaces.

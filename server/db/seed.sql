@@ -265,7 +265,7 @@ insert into public.experiences (
   1
 ),
 (
-  1,
+  2,
   'personal',
   '2024 / 2025',
   'Desarrollador Backend',
@@ -291,8 +291,8 @@ insert into public.experiences (
   3
 ),
 (
-  2,
-  'work',
+  1,
+  'personal',
   '2025 / 2026',
   'Desarrollador Junior',
   'By Marnin Mokeup',
@@ -305,7 +305,7 @@ insert into public.education (
   profile_id, institution, degree, period, status, description, sort_order
 ) values
 (
-  2,
+  1,
   'IE Normal Superior la Inmaculada',
   'Bachiller Académico',
   '2020',

@@ -325,11 +325,11 @@ Se repitió la verificación completa contra el backend y Supabase reales, con u
 | `npm run lint` y `npm run build` | Sin errores ni advertencias |
 | `db:check` | 2 perfiles, 20 proyectos, 4 experiencias, 4 estudios, 20 tecnologías, 13 propuestas, 0 contactos y 2 sesiones/5 mensajes de chat |
 | `/api/health` | `database: configured`, `gemini: configured` |
-| Contrato de `/api/portfolio` | 20 slugs únicos; 10 fullstack, 8 frontend y 2 backend; propuesta 4/3/3/3; experiencias 3 laborales y 1 personal |
+| Contrato de `/api/portfolio` | 20 slugs únicos; 10 fullstack, 8 frontend y 2 backend; propuesta 4/3/3/3; experiencias 2 laborales y 2 personales (corregido el 2026-11-28) |
 | Proyectos: paginación | Página 1 y página 2 con 10 tarjetas cada una |
 | Proyectos: filtros | Frontend = 8; combinado Frontend + React = 6; “Limpiar filtros” vuelve a 20 y a la página 1 |
 | Detalle del proyecto | URL `?proyecto=<slug>`, `role="dialog"`, foco inicial en cerrar, `Escape` cierra, restaura el foco y quita el parámetro; el enlace directo abre el proyecto correcto |
-| Stack | 20 tecnologías, 4 estudios y 8 etapas (3 laborales, 1 personal, 4 académicas) con las 3 entradas de la leyenda |
+| Stack | 20 tecnologías, 4 estudios y 8 etapas (2 laborales, 2 personales, 4 académicas) con las 3 entradas de la leyenda |
 | Propuesta de valor | 4 servicios, 3 problemas, 3 beneficios, 3 principios y 20 tecnologías |
 | Formulario vacío | 5 errores, foco en `contact-name`, `aria-invalid` en los 5 campos y ninguna petición a `/api/contact` |
 | 390 px | `scrollWidth = clientWidth` en Inicio, Proyectos, Stack, Chat y Propuesta de valor; el menú móvil abre y cierra con `Escape` |
@@ -380,8 +380,9 @@ La migración se validó en un PostgreSQL embebido temporal (PGlite) antes de to
 | Prueba | Resultado |
 |---|---|
 | Migración desde esquema antiguo | 4 experiencias y 4 estudios recibieron `profile_id` correctamente |
-| Yeison Lara | Agrícola Himalaya, proyecto personal y UNIAJC 7.° |
-| Bayron Daniel Saldana | Suprapack, By Marnin, IE Normal Superior la Inmaculada, Instituto Ser Internacional Diamante y UNIAJC 6.° |
+| Yeison Lara | Agrícola Himalaya, By Marnin Mokeup (proyecto personal), IE Normal Superior la Inmaculada y UNIAJC 7.° |
+| Bayron Daniel Saldana | Suprapack, el proyecto personal de la API, Instituto Ser Internacional Diamante y UNIAJC 6.° |
+| Distribución del timeline | 2 experiencias laborales, 2 proyectos personales y 4 etapas académicas |
 | Variante real “Institutto Ser Internacional Diamante” | También recibe `profile_id = 2`; la migración no corrige ni reescribe el texto |
 | Columna obligatoria | `information_schema` reporta `is_nullable = NO` en ambas tablas |
 | Claves foráneas | `experiences_profile_id_fkey` y `education_profile_id_fkey` creadas |
@@ -394,7 +395,7 @@ La migración se validó en un PostgreSQL embebido temporal (PGlite) antes de to
 | `db:check` contra Supabase | Pendiente de ejecutar `schema.sql` en la base real |
 | Badges en `/stack` | Pendiente de la migración en Supabase |
 
-La atribución no modificó ningún texto: solo agregó la relación con `profiles`. Las dos filas de UNIAJC son válidas porque una pertenece a cada integrante.
+La atribución inicial se corrigió con la información del equipo: Yeison también es dueño de IE Normal Superior la Inmaculada y de By Marnin Mokeup (que es un proyecto, no una experiencia laboral), mientras que el proyecto personal de la API pertenece a Bayron. La corrección no modificó ningún texto: agregó la relación con `profiles` y cambió `experiences.type` de By Marnin a `personal`. Las dos filas de UNIAJC son válidas porque una pertenece a cada integrante.
 
 ## Pruebas de regresión
 

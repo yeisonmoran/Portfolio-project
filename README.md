@@ -67,7 +67,7 @@ Reúne las tecnologías, la formación académica y la trayectoria. Las tecnolog
 - Mostrar en cada estudio y en cada etapa el badge con el nombre del integrante al que pertenece (`profile_id`).
 - Mantener la vista estable si la base aún no tiene `profile_id`: en ese caso el badge simplemente no se muestra.
 
-> Atribución: Yeison Lara aparece en Agrícola Himalaya, el proyecto personal y UNIAJC 7.°; Bayron Daniel Saldana en Suprapack, By Marnin, los dos bachilleratos y UNIAJC 6.°. Las dos filas de UNIAJC son válidas porque cada una pertenece a un integrante distinto.
+> Atribución: Yeison Lara aparece en Agrícola Himalaya y en By Marnin Mokeup (proyecto personal), además de IE Normal Superior la Inmaculada y UNIAJC 7.°. Bayron Daniel Saldana aparece en Suprapack y en el proyecto personal de la API, además de Instituto Ser Internacional Diamante y UNIAJC 6.°. Las dos filas de UNIAJC son válidas porque cada una pertenece a un integrante distinto.
 
 ### Chat IA (`/chat`)
 
@@ -359,14 +359,14 @@ El seed incluye los dos perfiles reales de Yeison Lara y Bayron Daniel Saldana, 
 
 En la base actual, los dos perfiles tienen avatar en Supabase Storage y el seed incluye esas URLs. Si un perfil no tuviera foto, la interfaz muestra sus iniciales. En un proyecto de Supabase nuevo hay que subir las imágenes o dejar `avatar_url` en `null`.
 
-La atribución de experiencias y estudios se tomó del historial de Git y coincide con la biografía de cada integrante; no se modificó el contenido original:
+La atribución de experiencias y estudios se contrastó con el historial de Git y con la información del equipo; no se modificó el contenido original:
 
 | Integrante | Experiencias | Estudios |
 |---|---|---|
-| Yeison Lara | Agrícola Himalaya, proyecto personal | UNIAJC 7.° semestre |
-| Bayron Daniel Saldana | Suprapack, By Marnin Mokeup | IE Normal Superior la Inmaculada, Instituto Ser Internacional Diamante, UNIAJC 6.° semestre |
+| Yeison Lara | Agrícola Himalaya; By Marnin Mokeup (proyecto personal) | IE Normal Superior la Inmaculada, UNIAJC 7.° semestre |
+| Bayron Daniel Saldana | Suprapack; proyecto personal de la API | Instituto Ser Internacional Diamante, UNIAJC 6.° semestre |
 
-Las dos filas de UNIAJC son correctas: una pertenece a cada integrante. En una base existente, ejecutar de nuevo `server/db/schema.sql` agrega `profile_id`, rellena estas filas conocidas y exige el valor para las futuras. La migración acepta la variante “Institutto” que existe en la base actual y no reescribe ese texto.
+By Marnin Mokeup se clasificó como `personal` porque es un proyecto, no una experiencia laboral. Las dos filas de UNIAJC son correctas: una pertenece a cada integrante. En una base existente, ejecutar de nuevo `server/db/schema.sql` agrega `profile_id`, asigna estas filas conocidas y exige el valor para las futuras. La migración acepta la variante “Institutto” que existe en la base actual y no reescribe ese texto.
 
 ## Documentación
 

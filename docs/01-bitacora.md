@@ -448,10 +448,10 @@
 ### Verificación
 
 - `npm run lint` y `npm run build` sin errores; `db:check` confirmó 2 perfiles, 20 proyectos, 4 experiencias, 4 estudios, 20 tecnologías, 13 propuestas, `contact_messages` en 0 y el chat en 2 sesiones/5 mensajes.
-- API real: `database` y `gemini` configurados; 20 slugs únicos; 10 proyectos fullstack, 8 frontend y 2 backend; propuesta 4/3/3/3; experiencias 3 laborales y 1 personal.
+- API real: `database` y `gemini` configurados; 20 slugs únicos; 10 proyectos fullstack, 8 frontend y 2 backend; propuesta 4/3/3/3; experiencias 3 laborales y 1 personal (corregido después a 2 y 2).
 - Proyectos: páginas de 10 y 10; filtro Frontend con 8; combinado Frontend + React con 6; “Limpiar filtros” vuelve a 20 y a la página 1.
 - Detalle: abre con `?proyecto=<slug>`, usa `role="dialog"`, enfoca el botón de cierre, `Escape` cierra, restaura el foco a la tarjeta y quita el parámetro; el enlace directo abre el proyecto correcto.
-- Stack: 20 tecnologías, 4 estudios y 8 etapas (3 laborales, 1 personal y 4 académicas) con las 3 entradas de la leyenda. Las dos filas de UNIAJC siguen siendo la limitación conocida. (Resuelto el 2026-11-28: cada fila quedó atribuida a su integrante.)
+- Stack: 20 tecnologías, 4 estudios y 8 etapas (3 laborales, 1 personal y 4 académicas) con las 3 entradas de la leyenda. Las dos filas de UNIAJC siguen siendo la limitación conocida. (Resuelto el 2026-11-28: cada fila quedó atribuida a su integrante; la distribución se corrigió a 2 laborales y 2 personales.)
 - Propuesta de valor: 4 servicios, 3 problemas, 3 beneficios, 3 principios y 20 tecnologías. El envío vacío mostró 5 errores, enfocó `contact-name` y no llamó a `/api/contact`.
 - 390 px: `scrollWidth = clientWidth` en Inicio, Proyectos, Stack, Chat y Propuesta de valor; el menú móvil abre y cierra con `Escape`.
 - Chat: una sesión temporal con 2 mensajes se mantuvo al navegar Chat → Proyectos → Chat y se borró desde la interfaz con confirmación; la sesión desapareció de Supabase y los conteos volvieron a 2/5.
@@ -478,7 +478,9 @@
 
 - Se agregó `profile_id` a `experiences` y `education` como clave foránea obligatoria a `profiles.id`, con índice por perfil.
 - La migración de `schema.sql` es compatible con bases existentes: agrega la columna nullable, rellena las 8 filas conocidas por organización o descripción y después aplica `not null`. El seed incluye valores explícitos.
-- Atribución sin cambiar el contenido: Yeison Lara (Agrícola Himalaya, proyecto personal y UNIAJC 7.°) y Bayron Daniel Saldana (Suprapack, By Marnin, los dos bachilleratos y UNIAJC 6.°).
+- Atribución corregida con la información del equipo: Yeison Lara (Agrícola Himalaya, By Marnin Mokeup como proyecto personal, IE Normal Superior la Inmaculada y UNIAJC 7.°) y Bayron Daniel Saldana (Suprapack, el proyecto personal de la API, Instituto Ser Internacional Diamante y UNIAJC 6.°).
+- La primera atribución se corrigió: IE Normal Superior la Inmaculada y By Marnin Mokeup pasaron a Yeison, el proyecto personal de la API pasó a Bayron y By Marnin cambió de `work` a `personal` porque es un proyecto.
+- El timeline quedó con 2 experiencias laborales, 2 proyectos personales y 4 etapas académicas.
 - `GET /api/portfolio` expone `profileId`; si la base aún no tiene la migración, devuelve `null` y la interfaz sigue funcionando.
 - Se creó `ProfileBadge` y se muestra el dueño en cada estudio y en cada etapa del timeline. El armado del timeline se extrajo a `buildTimeline` en `src/data/stack.js` para eliminar la mezcla duplicada en `StackPage`.
 - El prompt del chat incluye el perfil de cada experiencia y estudio, y una regla para no atribuirlos a la persona equivocada.

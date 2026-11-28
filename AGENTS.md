@@ -27,7 +27,7 @@ Full-stack portfolio: React 19 + Vite 8 frontend at the repo root, Express API i
 - Chat persistence uses `chat_sessions` + `chat_messages`; `POST /api/chat` saves the user message before calling Gemini and saves the assistant reply afterward. The backend sends the last 16 messages and uses a 30-second AI timeout; the frontend `POST` timeout is 45 seconds.
 - Styles: `src/styles/global.css`, `layout.css`, `components.css`, `pages.css`. No Sass, Tailwind, CSS modules, or UI kit.
 - Data contracts and flows are documented in `docs/`. Update `docs/01-bitacora.md` at the end of each phase. `docs/08-guia-del-codigo.md` is the beginner-facing file map, glossary, data-flow walkthrough, and critical-line table.
-- `experiences.profile_id` and `education.profile_id` are required FKs to `profiles`; the Stack view shows the owner badge and the chat prompt uses the name. The live DB still needs `schema.sql` rerun before those badges appear. Do not reassign rows without evidence: Yeison owns Agrícola Himalaya, the personal project and UNIAJC 7.°; Bayron owns Suprapack, By Marnin, both bachilleratos and UNIAJC 6.°.
+- `experiences.profile_id` and `education.profile_id` are required FKs to `profiles`; the Stack view shows the owner badge and the chat prompt uses the name. The live DB still needs `schema.sql` rerun before those badges appear. Do not reassign rows without evidence: Yeison owns Agrícola Himalaya, By Marnin Mokeup (a personal project), IE Normal Superior la Inmaculada and UNIAJC 7.°; Bayron owns Suprapack, the personal API project, Instituto Ser Internacional Diamante and UNIAJC 6.°.
 
 ## Current state
 

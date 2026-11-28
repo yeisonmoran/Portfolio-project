@@ -100,8 +100,9 @@ end
 $$;
 
 -- Atribución por integrante para experiencias y estudios.
--- En bases existentes las columnas se agregan nullable, se rellenan las
--- filas conocidas por su contenido y después se exige el valor.
+-- En bases existentes las columnas se agregan nullable y se asignan las
+-- filas conocidas por su contenido. Las asignaciones no dependen del valor
+-- anterior: así la migración también corrige una atribución previa.
 alter table public.experiences
   add column if not exists profile_id smallint;
 
@@ -110,33 +111,33 @@ alter table public.education
 
 update public.experiences
 set profile_id = 1
-where profile_id is null
-  and (
-    organization = 'Agrícola Himalaya S.A.'
-    or (organization = 'Proyecto personal' and role = 'Desarrollador Backend')
-  );
+where organization in ('Agrícola Himalaya S.A.', 'By Marnin Mokeup');
 
 update public.experiences
 set profile_id = 2
-where profile_id is null
-  and organization in ('Suprapack S.A.S', 'By Marnin Mokeup');
+where organization = 'Suprapack S.A.S'
+  or (organization = 'Proyecto personal' and role = 'Desarrollador Backend');
+
+-- By Marnin Mokeup es un proyecto de Yeison, no una experiencia laboral.
+update public.experiences
+set type = 'personal'
+where organization = 'By Marnin Mokeup'
+  and type <> 'personal';
 
 update public.education
 set profile_id = 1
-where profile_id is null
-  and institution = 'Universidad Antonio José Camacho (UNIAJC)'
-  and (description like '%7°%' or description like '%7.°%');
+where institution = 'IE Normal Superior la Inmaculada'
+  or (
+    institution = 'Universidad Antonio José Camacho (UNIAJC)'
+    and (description like '%7°%' or description like '%7.°%')
+  );
 
 update public.education
 set profile_id = 2
-where profile_id is null
-  and (
-    institution = 'IE Normal Superior la Inmaculada'
-    or institution like '%Ser Internacional Diamante%'
-    or (
-      institution = 'Universidad Antonio José Camacho (UNIAJC)'
-      and (description like '%6°%' or description like '%6.°%')
-    )
+where institution like '%Ser Internacional Diamante%'
+  or (
+    institution = 'Universidad Antonio José Camacho (UNIAJC)'
+    and (description like '%6°%' or description like '%6.°%')
   );
 
 alter table public.experiences
