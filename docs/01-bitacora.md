@@ -464,3 +464,12 @@
 - Reemplazar los 20 proyectos de ejemplo por proyectos reales.
 - Asociar `experiences` y `education` a cada perfil si se requiere.
 - Revisar el modo oscuro y configurar `CLIENT_ORIGIN`/`VITE_API_URL` para producción.
+
+## 2026-11-28 — README ajustado a la rúbrica
+
+- Se reorganizó `README.md` para incluir explícitamente los cuatro puntos solicitados:
+  - descripción de las cinco vistas principales y la página 404;
+  - requerimientos funcionales de cada vista y del formulario de contacto;
+  - características del frontend, backend, base de datos, chat, contacto, seguridad y documentación;
+  - procedimiento numerado de puesta en marcha, verificación y solución de problemas.
+- Se documentaron los comandos, las variables de entorno, los conteos esperados y la limitación conocida del timeline compartido.

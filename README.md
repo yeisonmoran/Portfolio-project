@@ -1,6 +1,6 @@
 # Portafolio profesional con asistente de IA
 
-Aplicación full stack para presentar un portafolio de desarrollo web, explorar proyectos y conversar con un asistente que responde usando el contenido del portafolio.
+Aplicación full stack para presentar el portafolio de Yeison Lara y Bayron Daniel Saldana, explorar proyectos, revisar su trayectoria y conversar con un asistente que responde usando el contenido real del portafolio.
 
 ## Stack
 
@@ -21,16 +21,199 @@ docs/       Documentación del proceso
 
 El frontend nunca consulta Supabase ni Gemini directamente. Express es el intermediario y el único que conoce las claves privadas.
 
-## Requisitos
+## Descripción de las vistas
+
+### Inicio (`/`)
+
+Presenta a los dos integrantes con su foto o sus iniciales, un resumen de las métricas del portafolio, tres proyectos destacados, una muestra del stack, los servicios principales y un CTA final.
+
+**Requerimientos de la vista**
+
+- Mostrar los dos perfiles reales: Yeison Lara y Bayron Daniel Saldana.
+- Cargar los datos desde Supabase a través de `GET /api/portfolio`.
+- Mostrar métricas de proyectos, tecnologías, experiencias y estudios.
+- Reutilizar `ProjectCard` para los proyectos destacados y enlazar al detalle con `?proyecto=<slug>`.
+- Mostrar una muestra del stack, máximo tres servicios y botones hacia Proyectos, Chat y Contacto.
+- Mostrar estados de carga y error con opción de reintentar.
+
+### Proyectos (`/proyectos`)
+
+Muestra el catálogo completo en tarjetas reutilizables. Permite combinar dos filtros, navegar entre páginas y abrir el detalle de cada proyecto en un panel lateral.
+
+**Requerimientos de la vista**
+
+- Mostrar los 20 proyectos registrados en Supabase.
+- Mostrar diez proyectos por página con paginación.
+- Filtrar por categoría (`frontend`, `backend`, `fullstack`) y por tecnología.
+- Combinar ambos filtros y ofrecer “Limpiar filtros”.
+- Mostrar el contador de resultados y un estado vacío cuando no haya coincidencias.
+- Abrir el detalle en un panel con `role="dialog"`, foco inicial, trampa de foco, cierre con `Escape`, botón de cierre y clic fuera.
+- Guardar el proyecto abierto en la URL con `?proyecto=<slug>` para recargar o compartir el enlace.
+- Restaurar el foco a la tarjeta cuando se cierra el panel.
+
+### Stack y estudios (`/stack`)
+
+Reúne las tecnologías, la formación académica y la trayectoria. Las tecnologías se agrupan por área, los estudios se muestran en tarjetas y las experiencias se ordenan en un timeline.
+
+**Requerimientos de la vista**
+
+- Mostrar las 20 tecnologías de `tech_stack`, agrupadas en frontend, backend y soporte/herramientas.
+- Mostrar el panel independiente de herramientas de IA.
+- Usar los logos locales de `public/tech/` y mostrar iniciales si falta un icono.
+- Mostrar los 4 estudios de `education` con periodo, estado e institución.
+- Mostrar un timeline con las 4 experiencias y los 4 estudios, para un total de 8 etapas.
+- Distinguir los tres tipos: experiencia laboral, proyecto personal y formación académica.
+- Numerar las etapas y renderizar los logros cuando existan.
+
+> Limitación conocida: `experiences` y `education` todavía no tienen `profile_id`, así que el timeline es compartido entre los dos integrantes y aparecen dos filas de UNIAJC (7.° y 6.°). No se inventó la atribución.
+
+### Chat IA (`/chat`)
+
+Permite conversar con un asistente que responde con el contenido del portafolio. La conversación se guarda en Supabase y se recupera al volver a la vista.
+
+**Requerimientos de la vista**
+
+- Enviar mensajes con el botón o con Enter; Shift + Enter agrega un salto de línea.
+- Mostrar el mensaje del usuario de forma inmediata y el indicador de “escribiendo”.
+- Llamar a `POST /api/chat`; Express es el único que consulta a Gemini.
+- Cargar el historial con `GET /api/chat/:sessionId` y conservarlo en Supabase.
+- Guardar solo el UUID anónimo de la sesión en `localStorage`.
+- Mantener la conversación al navegar entre rutas.
+- Permitir reintentar un mensaje fallido y limpiar el historial con confirmación.
+- Mostrar sugerencias cuando la conversación está vacía y errores controlados si faltan credenciales o falla la red.
+
+### Propuesta de valor (`/propuesta-de-valor`)
+
+Presenta los servicios, los problemas que resuelve el equipo, las tecnologías, los beneficios, un CTA y el formulario de contacto.
+
+**Requerimientos de la vista**
+
+- Agrupar `value_propositions` por `category`: `service`, `problem`, `benefit` y `principle`.
+- Mostrar 4 servicios, 3 problemas, 3 beneficios y 3 principios.
+- Mostrar las 20 tecnologías de `tech_stack` agrupadas por área.
+- Reutilizar `ValueSection`, `ValueCard` y `ValueTechSection` para no duplicar la presentación.
+- Incluir un CTA y una sección de contacto con los principios de trabajo.
+- Validar el formulario en React y repetir la validación en Express antes de guardar.
+
+#### Formulario de contacto
+
+Solicita nombre, apellidos, correo, teléfono y descripción del proyecto. React valida al salir de cada campo y al enviar; Express repite las mismas reglas antes de insertar en `contact_messages`.
+
+**Requerimientos del formulario**
+
+- Los cinco campos son obligatorios.
+- Nombre y apellidos: solo letras, acentos y `ñ`, máximo 20 caracteres.
+- Correo: formato válido, máximo 160 caracteres.
+- Teléfono: solo dígitos, entre 7 y 15.
+- Descripción: entre 10 y 2000 caracteres.
+- Mostrar los errores junto a cada campo, con `aria-invalid`, `aria-describedby` y `role="alert"`.
+- Enfocar el primer campo inválido y no llamar a la API si hay errores.
+- Mostrar la confirmación solo después de un `201` y conservar los datos si falla el envío.
+
+### Página 404 (`*`)
+
+Cualquier ruta desconocida muestra un mensaje claro y un enlace para volver al inicio.
+
+**Requerimientos de la vista**
+
+- Informar que la ruta no existe o fue movida.
+- Mantener el layout del sitio.
+- Ofrecer un botón “Volver al inicio”.
+
+## Características de las partes del sistema
+
+### Frontend
+
+- React 19 con componentes funcionales y JSX.
+- React Router para las cinco vistas principales y la página 404.
+- `PortfolioProvider` carga `GET /api/portfolio` una sola vez y comparte los datos mediante `usePortfolio`.
+- `ChatProvider` conserva la conversación al cambiar de ruta y expone las acciones con `useChat`.
+- Componentes reutilizables en `src/components/`: tarjetas, filtros, formularios, badges, paginación y feedback.
+- CSS tradicional organizado en `global.css`, `layout.css`, `components.css` y `pages.css`.
+- Diseño responsive y accesible: enlace para saltar al contenido, etiquetas asociadas, foco visible, cierre con `Escape` y menú móvil con `aria-expanded`.
+
+### Backend
+
+- Express 5 en un paquete independiente dentro de `server/`.
+- Rutas, controladores y servicios separados por responsabilidad.
+- CORS limitado a los orígenes configurados en `CLIENT_ORIGIN`.
+- Límite de 100 KB para el cuerpo JSON.
+- Validación de contacto y chat antes de consultar la base o Gemini.
+- Manejo centralizado de errores con códigos como `VALIDATION_ERROR`, `DATABASE_NOT_CONFIGURED`, `AI_TIMEOUT` y `AI_RATE_LIMITED`.
+- Timeout de 30 segundos para Gemini y de 45 segundos para el `POST` del chat en el navegador.
+
+### Base de datos
+
+- Supabase PostgreSQL es la única fuente de contenido.
+- Nueve tablas: `profiles`, `projects`, `experiences`, `education`, `tech_stack`, `value_propositions`, `contact_messages`, `chat_sessions` y `chat_messages`.
+- `server/db/schema.sql` crea el esquema y las migraciones de compatibilidad.
+- `server/db/seed.sql` carga los perfiles, proyectos, experiencias, estudios, tecnologías y propuestas.
+- `npm --prefix server run db:check` verifica las tablas, las columnas agregadas y los conteos.
+- El backend usa la secret key; el navegador nunca consulta Supabase directamente.
+
+### Chat con IA
+
+- Gemini responde con un prompt construido a partir del portafolio.
+- El backend envía los últimos 16 mensajes como contexto.
+- La conversación se guarda en `chat_sessions` y `chat_messages`.
+- La interfaz conserva la sesión con un UUID anónimo en `localStorage`.
+- Los errores de cuota, autenticación, timeout y respuesta vacía se traducen a mensajes controlados.
+
+### Formulario de contacto
+
+- Validación doble: React en el navegador y Express en el servidor.
+- Los mensajes se guardan en `contact_messages` con estado `new`.
+- La confirmación solo aparece después de un `201`.
+- Si falla el envío, los datos permanecen en el formulario para reintentar.
+
+### Seguridad
+
+- `SUPABASE_SECRET_KEY` (o `SUPABASE_SERVICE_ROLE_KEY`) y `GEMINI_API_KEY` viven solo en `server/.env`.
+- Ninguna clave privada usa el prefijo `VITE_`.
+- El frontend solo conoce la URL pública de la API.
+- `server/.env` no se sube al repositorio.
+- No se crean políticas públicas de Supabase porque el cliente nunca accede directamente.
+
+### Documentación
+
+- `docs/01-bitacora.md`: cambios y decisiones por fase.
+- `docs/02-arquitectura.md`: capas y flujo general.
+- `docs/03-base-de-datos.md`: tablas, columnas y datos.
+- `docs/04-api.md`: contrato de los endpoints.
+- `docs/05-ia.md`: flujo del chat y manejo de errores.
+- `docs/06-pruebas.md`: matriz de pruebas y evidencias.
+- `docs/07-guion-sustentacion.md`: relación con los requisitos y guion de la demo.
+- `docs/08-guia-del-codigo.md`: mapa de archivos, glosario y líneas críticas para principiantes.
+
+## API
+
+| Método | Ruta | Estado |
+|---|---|---|
+| `GET` | `/api/health` | Implementado |
+| `GET` | `/api/portfolio` | Implementado |
+| `POST` | `/api/contact` | Implementado |
+| `GET` | `/api/chat/:sessionId` | Implementado |
+| `POST` | `/api/chat` | Implementado |
+| `DELETE` | `/api/chat/:sessionId` | Implementado |
+
+El contrato completo está en `docs/04-api.md`.
+
+## Requisitos del entorno
 
 - Node.js 20.19 o superior
 - npm
-- Proyecto de Supabase
-- API key de Gemini
+- Un proyecto de Supabase
+- Una API key de Gemini
+- Un navegador moderno
 
-## Instalación
+## Procedimiento para colocar en funcionamiento
+
+### 1. Clonar e instalar
 
 ```bash
+git clone https://github.com/yeisonmoran/Portfolio-project.git
+cd Portfolio-project
+
 # Dependencias del frontend
 npm install
 
@@ -38,7 +221,7 @@ npm install
 npm --prefix server install
 ```
 
-Copiar las variables de entorno:
+### 2. Crear los archivos de entorno
 
 ```bash
 # Frontend
@@ -50,11 +233,11 @@ cp server/.env.example server/.env
 
 En Windows, se pueden crear los archivos manualmente con el contenido de los `.env.example`.
 
-### Configurar Supabase
+### 3. Configurar Supabase
 
 1. Crear un proyecto en Supabase.
 2. En el SQL Editor, ejecutar `server/db/schema.sql`.
-3. Ejecutar `server/db/seed.sql` para cargar los datos de muestra.
+3. Ejecutar `server/db/seed.sql` para cargar los datos.
 4. Completar en `server/.env`:
 
 ```text
@@ -64,15 +247,9 @@ SUPABASE_SECRET_KEY=tu-secret-key
 
 Supabase llama **secret key** a la clave privada nueva (`sb_secret_...`). Si el proyecto aún usa el formato anterior, también se acepta `SUPABASE_SERVICE_ROLE_KEY`.
 
-5. Verificar tablas, columnas y conteos:
-
-```bash
-npm --prefix server run db:check
-```
-
 La secret key es privada. No debe llevar el prefijo `VITE_` ni subirse al repositorio.
 
-### Configurar Gemini
+### 4. Configurar Gemini
 
 Completar en `server/.env`:
 
@@ -81,7 +258,32 @@ GEMINI_API_KEY=tu-api-key
 GEMINI_MODEL=gemini-3.6-flash
 ```
 
-## Ejecutar el proyecto
+Sin esta clave, el portafolio y el formulario siguen funcionando, pero el chat muestra un error controlado.
+
+### 5. Verificar la base de datos
+
+```bash
+npm --prefix server run db:check
+```
+
+El resultado esperado es:
+
+```text
+✓ profiles: 2 filas
+✓ projects: 20 filas
+✓ experiences: 4 filas
+✓ education: 4 filas
+✓ tech_stack: 20 filas
+✓ value_propositions: 13 filas
+✓ contact_messages: 0 filas
+✓ chat_sessions: 0 filas
+✓ chat_messages: 0 filas
+✓ Base de datos lista para el portafolio.
+```
+
+Los conteos de `contact_messages` y del chat pueden variar si ya se hicieron envíos o conversaciones reales.
+
+### 6. Ejecutar la aplicación
 
 Abrir dos terminales:
 
@@ -97,7 +299,37 @@ npm run dev:server
 - API: `http://localhost:3001/api`
 - Salud del backend: `http://localhost:3001/api/health`
 
-El backend se detiene si cierras su terminal; Vite puede seguir respondiendo. Si la interfaz muestra “No se pudo conectar con el servidor”, vuelve a ejecutar `npm run dev:server`. Los reinicios por cambios en `server/src` los hace `node --watch-path=src` y son normales.
+El backend se detiene si cierras su terminal; Vite puede seguir respondiendo. Los reinicios por cambios en `server/src` los hace `node --watch-path=src` y son normales.
+
+### 7. Comprobar el funcionamiento
+
+1. Abrir `http://localhost:5173`.
+2. Verificar que Inicio muestre los dos perfiles y las métricas.
+3. Entrar a Proyectos y probar los filtros, la paginación y el detalle.
+4. Revisar Stack y estudios: 20 tecnologías, 4 estudios y 8 etapas.
+5. Abrir el chat y enviar una pregunta.
+6. Enviar el formulario de contacto con datos válidos.
+7. Confirmar que `/api/health` responda:
+
+```json
+{
+  "status": "ok",
+  "database": "configured",
+  "gemini": "configured"
+}
+```
+
+### Si algo falla
+
+| Síntoma | Causa probable | Solución |
+|---|---|---|
+| `/api/health` muestra `database: missing` | Faltan o son incorrectas `SUPABASE_URL` y la secret key | Revisar `server/.env` |
+| Las rutas de datos responden `503 DATABASE_NOT_CONFIGURED` | El backend no tiene credenciales de Supabase | Completar `server/.env` y reiniciar el backend |
+| “No se pudo conectar con el servidor” | El backend está detenido | Ejecutar `npm run dev:server` |
+| `db:check` falla por tablas o columnas | No se ejecutó el esquema actualizado | Ejecutar `server/db/schema.sql` y luego `server/db/seed.sql` |
+| El chat responde con error de IA | Falta `GEMINI_API_KEY` o se agotó la cuota | Revisar la clave y el estado de Gemini |
+| El puerto 3001 está ocupado | Otro proceso usa el puerto | Cambiar `PORT` y ajustar `VITE_API_URL` |
+| El frontend llama a la URL equivocada | `VITE_API_URL` no coincide con la API | Revisar `.env.local` |
 
 ## Comandos
 
@@ -105,47 +337,12 @@ El backend se detiene si cierras su terminal; Vite puede seguir respondiendo. Si
 |---|---|
 | `npm run dev` | Servidor de desarrollo de Vite. |
 | `npm run dev:server` | API Express con recarga automática. |
-| `npm run lint` | Oxlint sobre el repositorio. |
+| `npm run lint` | Oxlint sobre el frontend y el backend. |
 | `npm run build` | Build de producción del frontend. |
 | `npm run preview` | Sirve el build de producción. |
 | `npm --prefix server run db:check` | Verifica tablas, columnas y conteos en Supabase. |
 
 No hay framework de tests automatizados. La verificación se documenta en `docs/06-pruebas.md`.
-
-## API
-
-| Método | Ruta | Estado |
-|---|---|---|
-| `GET` | `/api/health` | Implementado |
-| `GET` | `/api/portfolio` | Implementado |
-| `POST` | `/api/contact` | Implementado |
-| `GET` | `/api/chat/:sessionId` | Implementado |
-| `POST` | `/api/chat` | Implementado |
-| `DELETE` | `/api/chat/:sessionId` | Implementado |
-
-### Inicio
-
-La vista `/` presenta los perfiles, un resumen de métricas del portafolio, tres proyectos destacados (o los primeros del catálogo), una muestra del stack, los servicios principales y un CTA. Los proyectos destacados usan `ProjectCard` y enlazan al detalle mediante `?proyecto=<slug>`.
-
-### Proyectos
-
-La vista `/proyectos` muestra el catálogo en tarjetas reutilizables, con dos filtros combinados (categoría y tecnología), diez proyectos por página y paginación. Al abrir un proyecto se muestra un panel lateral accesible con resumen, descripción, aportes, tecnologías y enlaces de demo o repositorio. El panel se cierra con `Escape`, con el botón de cierre o haciendo clic fuera; el proyecto seleccionado se refleja en la URL para poder compartir el enlace.
-
-### Chat con IA
-
-La vista de chat permite enviar preguntas, muestra las respuestas del asistente, indica cuándo está escribiendo y conserva el historial en Supabase. El navegador solo guarda un UUID anónimo en `localStorage`; el backend valida los mensajes, construye el contexto con el contenido del portafolio y es el único que consulta a Gemini.
-
-Para probarlo hacen falta Supabase y `GEMINI_API_KEY`. Sin esas credenciales, la interfaz muestra errores controlados en lugar de fallar. El contrato completo está en `docs/04-api.md` y el flujo en `docs/05-ia.md`.
-
-### Propuesta de valor
-
-La vista `/propuesta-de-valor` presenta servicios, problemas que resuelve, tecnologías, beneficios, un CTA y el formulario de contacto. Los bloques se alimentan de `value_propositions` mediante `category` (`service`, `problem`, `benefit` y `principle`), mientras las tecnologías vienen de `tech_stack`. `ValueSection` y `ValueCard` reutilizan la misma presentación para las tres listas de tarjetas.
-
-### Formulario de contacto
-
-La vista de propuesta de valor incluye un formulario con nombre, apellidos, correo, teléfono y descripción del proyecto. React valida los campos con `useContactForm`, muestra los errores junto a cada input y enfoca el primero inválido; Express repite las mismas reglas antes de guardar en `contact_messages`. La confirmación aparece solo después de un `201`.
-
-El esquema actualizado agrega `last_name` y `phone` a `contact_messages`. En bases creadas antes de la fase 5, `schema.sql` incluye una migración de compatibilidad.
 
 ## Datos de muestra
 
