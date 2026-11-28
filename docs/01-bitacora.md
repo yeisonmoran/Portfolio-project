@@ -438,7 +438,7 @@
 ### Pendiente
 
 - Reemplazar los 20 proyectos de ejemplo por proyectos reales.
-- Decidir si `experiences` y `education` se asocian a cada integrante con `profile_id`; hoy el timeline es compartido y hay dos filas de UNIAJC.
+- Decidir si `experiences` y `education` se asocian a cada integrante con `profile_id`; hoy el timeline es compartido y hay dos filas de UNIAJC. (Resuelto el 2026-11-28: ver la entrada de atribución por perfil.)
 - Revisar visualmente el modo oscuro.
 - Probar los errores 429, timeout y 502.
 - Configurar `CLIENT_ORIGIN` y `VITE_API_URL` para producción.
@@ -451,7 +451,7 @@
 - API real: `database` y `gemini` configurados; 20 slugs únicos; 10 proyectos fullstack, 8 frontend y 2 backend; propuesta 4/3/3/3; experiencias 3 laborales y 1 personal.
 - Proyectos: páginas de 10 y 10; filtro Frontend con 8; combinado Frontend + React con 6; “Limpiar filtros” vuelve a 20 y a la página 1.
 - Detalle: abre con `?proyecto=<slug>`, usa `role="dialog"`, enfoca el botón de cierre, `Escape` cierra, restaura el foco a la tarjeta y quita el parámetro; el enlace directo abre el proyecto correcto.
-- Stack: 20 tecnologías, 4 estudios y 8 etapas (3 laborales, 1 personal y 4 académicas) con las 3 entradas de la leyenda. Las dos filas de UNIAJC siguen siendo la limitación conocida.
+- Stack: 20 tecnologías, 4 estudios y 8 etapas (3 laborales, 1 personal y 4 académicas) con las 3 entradas de la leyenda. Las dos filas de UNIAJC siguen siendo la limitación conocida. (Resuelto el 2026-11-28: cada fila quedó atribuida a su integrante.)
 - Propuesta de valor: 4 servicios, 3 problemas, 3 beneficios, 3 principios y 20 tecnologías. El envío vacío mostró 5 errores, enfocó `contact-name` y no llamó a `/api/contact`.
 - 390 px: `scrollWidth = clientWidth` en Inicio, Proyectos, Stack, Chat y Propuesta de valor; el menú móvil abre y cierra con `Escape`.
 - Chat: una sesión temporal con 2 mensajes se mantuvo al navegar Chat → Proyectos → Chat y se borró desde la interfaz con confirmación; la sesión desapareció de Supabase y los conteos volvieron a 2/5.
@@ -462,7 +462,7 @@
 
 - Probar manualmente 429, timeout y 502.
 - Reemplazar los 20 proyectos de ejemplo por proyectos reales.
-- Asociar `experiences` y `education` a cada perfil si se requiere.
+- Asociar `experiences` y `education` a cada perfil si se requiere. (Resuelto el 2026-11-28.)
 - Revisar el modo oscuro y configurar `CLIENT_ORIGIN`/`VITE_API_URL` para producción.
 
 ## 2026-11-28 — README ajustado a la rúbrica
@@ -473,3 +473,17 @@
   - características del frontend, backend, base de datos, chat, contacto, seguridad y documentación;
   - procedimiento numerado de puesta en marcha, verificación y solución de problemas.
 - Se documentaron los comandos, las variables de entorno, los conteos esperados y la limitación conocida del timeline compartido.
+
+## 2026-11-28 — Atribución de experiencias y estudios por perfil
+
+- Se agregó `profile_id` a `experiences` y `education` como clave foránea obligatoria a `profiles.id`, con índice por perfil.
+- La migración de `schema.sql` es compatible con bases existentes: agrega la columna nullable, rellena las 8 filas conocidas por organización o descripción y después aplica `not null`. El seed incluye valores explícitos.
+- Atribución sin cambiar el contenido: Yeison Lara (Agrícola Himalaya, proyecto personal y UNIAJC 7.°) y Bayron Daniel Saldana (Suprapack, By Marnin, los dos bachilleratos y UNIAJC 6.°).
+- `GET /api/portfolio` expone `profileId`; si la base aún no tiene la migración, devuelve `null` y la interfaz sigue funcionando.
+- Se creó `ProfileBadge` y se muestra el dueño en cada estudio y en cada etapa del timeline. El armado del timeline se extrajo a `buildTimeline` en `src/data/stack.js` para eliminar la mezcla duplicada en `StackPage`.
+- El prompt del chat incluye el perfil de cada experiencia y estudio, y una regla para no atribuirlos a la persona equivocada.
+- `db:check` exige `experiences.profile_id` y `education.profile_id` y falla si queda alguna fila sin dueño.
+- Verificación: `npm run lint` y `npm run build` correctos. El SQL se ejecutó en un PostgreSQL embebido temporal (PGlite) sobre un esquema antiguo con las 8 filas reales: la migración asignó 4 experiencias y 4 estudios correctamente, `schema.sql` se pudo ejecutar dos veces y el seed reprodujo los conteos (2 perfiles, 20 proyectos, 4 experiencias, 4 estudios, 20 tecnologías y 13 propuestas).
+- La variante real “Institutto Ser Internacional Diamante” también recibe `profile_id = 2`; la migración no reescribe el texto.
+- UI: con un mock que añade `profileId` a los datos reales, los 4 estudios y las 8 etapas muestran el badge correcto a 1280 px y 390 px, sin desbordamiento ni errores de consola. Con el backend real sin migrar, la vista sigue mostrando 8 etapas y 0 badges.
+- Pendiente: ejecutar `server/db/schema.sql` en el SQL Editor de Supabase para que la base real devuelva `profileId`; después, `db:check` y la revisión visual de los badges en `/stack`.

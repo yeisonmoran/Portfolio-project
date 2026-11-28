@@ -18,6 +18,8 @@ Se usa Supabase por su capa gratuita de PostgreSQL, su editor SQL y su panel de 
 ```mermaid
 erDiagram
   CHAT_SESSIONS ||--o{ CHAT_MESSAGES : contiene
+  PROFILES ||--o{ EXPERIENCES : atribuye
+  PROFILES ||--o{ EDUCATION : atribuye
   PROFILES {
     smallint id PK
     text full_name
@@ -38,12 +40,14 @@ erDiagram
   }
   EXPERIENCES {
     bigint id PK
+    smallint profile_id FK
     text period
     text role
     text organization
   }
   EDUCATION {
     bigint id PK
+    smallint profile_id FK
     text institution
     text degree
     text period
@@ -83,8 +87,8 @@ erDiagram
 |---|---|
 | `profiles` | Los perfiles de los integrantes del portafolio (Yeison y Bayron). |
 | `projects` | Los 20 proyectos del portafolio. |
-| `experiences` | Las 4 experiencias del timeline, diferenciadas por tipo. |
-| `education` | Estudios y certificaciones. |
+| `experiences` | Las 4 experiencias del timeline, diferenciadas por tipo y atribuidas a un integrante. |
+| `education` | Los 4 estudios, atribuidos a un integrante. |
 | `tech_stack` | Tecnologías agrupadas por categoría, con icono SVG. |
 | `value_propositions` | Servicios, problemas, beneficios y principios de la propuesta de valor, agrupados por categoría. |
 | `contact_messages` | Mensajes del formulario con nombre, apellidos, correo, teléfono y descripción del proyecto. |
@@ -96,6 +100,7 @@ erDiagram
 - `projects.technologies` y `experiences.achievements` son arreglos de PostgreSQL. Para 20 proyectos es más simple que una tabla de unión; si el catálogo crece, se puede normalizar.
 - `projects.category` solo admite `frontend`, `backend` o `fullstack`.
 - `experiences.type` solo admite `work`, `personal` o `education`. Permite separar experiencia laboral, proyectos personales y formación académica en el timeline.
+- `experiences.profile_id` y `education.profile_id` son claves foráneas obligatorias a `profiles.id`. La API las expone como `profileId`; la vista de Stack muestra el nombre del integrante y el prompt del chat lo usa como contexto. En bases existentes, la migración agrega la columna nullable, rellena las 8 filas conocidas por su organización o descripción y luego aplica `not null`.
 - `tech_stack.icon` guarda la ruta de un SVG local, por ejemplo `/tech/react.svg`.
 - `value_propositions.category` solo admite `service`, `problem`, `benefit` o `principle`. Permite reutilizar una sola tabla para las secciones de la propuesta de valor sin duplicar contenido.
 - Las filas creadas antes de la fase 6 reciben `principle` durante la migración; el seed actualizado reemplaza los datos de muestra por 13 elementos clasificados.
@@ -132,8 +137,8 @@ erDiagram
 `seed.sql` carga:
 
 - 20 proyectos, identificados como “Proyecto de ejemplo”.
-- 4 experiencias: Agrícola Himalaya, Suprapack, By Marnin Mokeup y un proyecto personal.
-- 4 estudios: dos de bachillerato y dos de UNIAJC (7.° y 6.° semestre).
+- 4 experiencias: Agrícola Himalaya y el proyecto personal (Yeison); Suprapack y By Marnin Mokeup (Bayron).
+- 4 estudios: UNIAJC 7.° (Yeison); los dos bachilleratos y UNIAJC 6.° (Bayron).
 - 20 tecnologías, cada una con su icono en `public/tech/`.
 - 13 tarjetas de propuesta de valor: 4 servicios, 3 problemas, 3 beneficios y 3 principios.
 - Los perfiles reales de Yeison Lara y Bayron Daniel Saldana, con titular, biografía, ubicación, correo, teléfono y enlaces.
@@ -142,7 +147,7 @@ El seed incluye las URLs de las dos fotos alojadas en Supabase Storage. Si un pe
 
 Los proyectos siguen siendo datos de muestra hasta que se reemplacen por proyectos reales.
 
-`experiences` y `education` no tienen `profile_id`: el timeline es compartido. Si se quiere indicar a qué integrante pertenece cada etapa, hay que agregar esa columna, asignar los valores y mostrar el nombre en la interfaz.
+La atribución por perfil se dedujo del historial de Git y coincide con la biografía de cada integrante; no se alteró el contenido de las filas. Las dos filas de UNIAJC son válidas porque una pertenece a cada integrante. En una base existente, ejecutar `schema.sql` aplica la migración sin tocar los textos. La coincidencia del segundo bachillerato usa “Ser Internacional Diamante” para aceptar tanto la forma del seed como la variante “Institutto” que existe en la base actual.
 
 ## Verificación del esquema
 
@@ -152,7 +157,7 @@ Después de configurar `server/.env` y ejecutar el SQL:
 npm --prefix server run db:check
 ```
 
-El script `server/scripts/check-db.mjs` consulta las nueve tablas, comprueba las columnas agregadas por las migraciones (`profiles.phone`, `profiles.avatar_url`, `experiences.type`, `tech_stack.icon`, `value_propositions.category`, `contact_messages.last_name` y `contact_messages.phone`) y verifica que existan proyectos. Si falta una tabla, una columna o el seed, muestra el error y recuerda ejecutar `schema.sql` y `seed.sql`.
+El script `server/scripts/check-db.mjs` consulta las nueve tablas, comprueba las columnas agregadas por las migraciones (`profiles.phone`, `profiles.avatar_url`, `experiences.type`, `experiences.profile_id`, `education.profile_id`, `tech_stack.icon`, `value_propositions.category`, `contact_messages.last_name` y `contact_messages.phone`), verifica que ninguna experiencia ni estudio quede sin `profile_id` y confirma que existan proyectos. Si falta una tabla, una columna, la atribución o el seed, muestra el error y recuerda ejecutar `schema.sql` y `seed.sql`.
 
 ## Capa gratuita
 

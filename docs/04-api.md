@@ -66,7 +66,37 @@ Devuelve todo el contenido del portafolio en una sola respuesta.
 }
 ```
 
-`profile` conserva el primer perfil para compatibilidad; `profiles` incluye a todos los integrantes ordenados por `id`. Cada perfil incluye `location`, `phone`, `cvUrl` y `avatarUrl` además de los enlaces profesionales. Cada elemento de `experiences` incluye `type` (`work`, `personal` o `education`) para diferenciar las etapas del timeline. Cada elemento de `techStack` incluye `icon` con la ruta del SVG, por ejemplo `/tech/react.svg`. Cada elemento de `valuePropositions` incluye `category` (`service`, `problem`, `benefit` o `principle`) para agrupar los servicios, problemas, beneficios y principios de la vista.
+`profile` conserva el primer perfil para compatibilidad; `profiles` incluye a todos los integrantes ordenados por `id`. Cada perfil incluye `location`, `phone`, `cvUrl` y `avatarUrl` además de los enlaces profesionales. Cada elemento de `experiences` incluye `type` (`work`, `personal` o `education`) y `profileId` (el integrante al que pertenece); cada elemento de `education` incluye `profileId`. Si la base todavía no tiene la migración de atribución, `profileId` llega como `null` y la interfaz omite el badge. Cada elemento de `techStack` incluye `icon` con la ruta del SVG, por ejemplo `/tech/react.svg`. Cada elemento de `valuePropositions` incluye `category` (`service`, `problem`, `benefit` o `principle`) para agrupar los servicios, problemas, beneficios y principios de la vista.
+
+Ejemplo de una experiencia y un estudio atribuidos:
+
+```json
+{
+  "experiences": [
+    {
+      "id": 1,
+      "profileId": 1,
+      "type": "work",
+      "period": "Mayo 2024 – Mayo 2025",
+      "role": "Practicante de Sistemas",
+      "organization": "Agrícola Himalaya S.A.",
+      "description": "Soporte técnico presencial y remoto...",
+      "achievements": ["Atención y cierre de +50 tickets mensuales en GLPI."]
+    }
+  ],
+  "education": [
+    {
+      "id": 3,
+      "profileId": 1,
+      "institution": "Universidad Antonio José Camacho (UNIAJC)",
+      "degree": "Tecnólogo en Sistemas de Información",
+      "period": "Actualidad",
+      "status": "in_progress",
+      "description": "Último semestre (7°). Cali, Colombia."
+    }
+  ]
+}
+```
 
 Si Supabase no está configurado, responde `503` con el código `DATABASE_NOT_CONFIGURED`.
 
@@ -129,7 +159,7 @@ Respuesta `201`:
 }
 ```
 
-El backend valida los datos, crea la sesión si no existe, guarda el mensaje del usuario antes de llamar a Gemini, carga los últimos 16 mensajes, construye el prompt con el contenido de Supabase y guarda la respuesta del asistente.
+El backend valida los datos, crea la sesión si no existe, guarda el mensaje del usuario antes de llamar a Gemini, carga los últimos 16 mensajes, construye el prompt con el contenido de Supabase y guarda la respuesta del asistente. El prompt incluye el `profileId` de cada experiencia y estudio para que el asistente atribuya cada etapa al integrante correcto.
 
 Si el último mensaje guardado es del usuario y coincide exactamente con el nuevo, el backend reutiliza ese registro en lugar de insertar un duplicado. Así el botón Reintentar no crea dos mensajes del usuario cuando Gemini falló después de guardar el primero.
 

@@ -70,7 +70,7 @@ Los archivos de contexto están separados de los componentes para que el recarga
 | `src/data/navigation.js` | Rutas y etiquetas del menú. |
 | `src/data/site.js` | Nombre, iniciales, lema y CTA del header. |
 | `src/data/projects.js` | Filtros, paginación y `PROJECTS_PER_PAGE = 10`. |
-| `src/data/stack.js` | Categorías y tipos de experiencia. |
+| `src/data/stack.js` | Categorías, tipos de experiencia y `buildTimeline`. |
 | `src/data/value.js` | Agrupa la propuesta de valor por categoría. |
 | `src/utils/contactValidation.js` | Reglas de validación del formulario. |
 | `src/utils/chatSession.js` | UUID anónimo en `localStorage`. |
@@ -81,7 +81,8 @@ Los archivos de contexto están separados de los componentes para que el recarga
 |---|---|
 | `src/pages/HomePage.jsx` | Hero, perfiles, métricas, destacados, stack, servicios y CTA. |
 | `src/pages/ProjectsPage.jsx` | Filtros, paginación y panel de detalle. |
-| `src/pages/StackPage.jsx` | Tecnologías, estudios y timeline. |
+| `src/pages/StackPage.jsx` | Tecnologías, estudios y timeline con badges por perfil. |
+| `src/components/ui/ProfileBadge.jsx` | Nombre del integrante dueño de una etapa o estudio. |
 | `src/pages/ChatPage.jsx` | Interfaz del asistente. |
 | `src/pages/ValuePropositionPage.jsx` | Servicios, problemas, beneficios, principios y contacto. |
 | `src/components/projects/ProjectDetailPanel.jsx` | Panel lateral accesible con foco atrapado. |
@@ -259,6 +260,7 @@ Los 20 proyectos siguen siendo de ejemplo; las experiencias y los estudios son c
 - Avatares reales en Supabase Storage.
 - 20 proyectos, 10 por página, dos filtros y panel de detalle.
 - 4 experiencias, 4 estudios, 20 tecnologías y 13 propuestas de valor.
+- Cada experiencia y estudio tiene `profile_id`; la vista muestra el badge del integrante.
 - Chat con Gemini, historial persistente y borrado.
 - Contacto validado en React y Express, con inserción real.
 - Menú móvil, `Escape`, foco atrapado y revisión a 390 px.
@@ -266,7 +268,7 @@ Los 20 proyectos siguen siendo de ejemplo; las experiencias y los estudios son c
 ### Lo que falta o conviene decidir
 
 1. **Proyectos de ejemplo**: los 20 proyectos siguen marcados como “Proyecto de ejemplo”. Hay que reemplazarlos por proyectos reales.
-2. **Atribución del timeline**: `experiences` y `education` no tienen `profile_id`. El timeline mezcla a los dos integrantes y hay dos filas de UNIAJC (7.° y 6.°). Si el profesor pregunta “¿de quién es cada etapa?”, hoy no se puede responder desde la base. La solución sería agregar `profile_id` y mostrar el nombre.
+2. **Migración de atribución**: el código ya está listo, pero falta ejecutar `server/db/schema.sql` en Supabase para que la base real devuelva `profileId` y aparezcan los badges. Las dos filas de UNIAJC son válidas porque una pertenece a cada integrante.
 3. **Producción**: faltan `CLIENT_ORIGIN` y `VITE_API_URL` con las URLs reales.
 4. **Modo oscuro**: los tokens existen, pero no se hizo una revisión visual completa.
 5. **Texto en primera persona en la base**: varias descripciones de `value_propositions` dicen “Atiendo”, “Construyo”, “Diseño”. La interfaz ya habla en plural; si se quiere coherencia total, hay que reescribir esas descripciones en Supabase.

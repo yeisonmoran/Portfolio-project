@@ -22,6 +22,8 @@ const REQUIRED_COLUMNS = [
   ['profiles', 'phone'],
   ['profiles', 'avatar_url'],
   ['experiences', 'type'],
+  ['experiences', 'profile_id'],
+  ['education', 'profile_id'],
   ['tech_stack', 'icon'],
   ['value_propositions', 'category'],
   ['contact_messages', 'last_name'],
@@ -50,6 +52,7 @@ if (!env.hasSupabase || !supabase) {
 console.log(`Supabase: ${env.supabaseUrl}`)
 
 const counts = new Map()
+const missingColumns = new Set()
 let hasErrors = false
 
 // Recorre las tablas y pide el conteo exacto. limit(1) evita descargar
@@ -78,11 +81,37 @@ for (const [table, column] of REQUIRED_COLUMNS) {
 
   if (error) {
     hasErrors = true
+    missingColumns.add(`${table}.${column}`)
     console.error(`✗ ${table}.${column}: ${error.message}`)
     continue
   }
 
   console.log(`✓ ${table}.${column}`)
+}
+
+// La atribución por integrante debe estar completa. Una fila sin profile_id
+// indica una migración a medias o un contenido insertado sin dueño.
+for (const table of ['experiences', 'education']) {
+  if (!counts.has(table) || missingColumns.has(`${table}.profile_id`)) continue
+
+  const { count, error } = await supabase
+    .from(table)
+    .select('*', { count: 'exact', head: true })
+    .is('profile_id', null)
+
+  if (error) {
+    hasErrors = true
+    console.error(`✗ ${table}.profile_id: ${error.message}`)
+    continue
+  }
+
+  if ((count ?? 0) > 0) {
+    hasErrors = true
+    console.error(`✗ ${table}: ${count} filas sin profile_id`)
+    continue
+  }
+
+  console.log(`✓ ${table}.profile_id asignado en todas las filas`)
 }
 
 if (hasErrors) {

@@ -371,7 +371,30 @@ Si el backend no responde, vuelve a iniciarlo con `npm run dev:server` y revisa 
 
 - Configurar `CLIENT_ORIGIN` y `VITE_API_URL` para producción.
 - Revisar visualmente el modo oscuro.
-- Decidir si `experiences` y `education` se asocian a cada integrante con `profile_id`.
+- Ejecutar `server/db/schema.sql` en Supabase y revisar los badges de atribución en `/stack`.
+
+## Atribución por perfil — 2026-11-28
+
+La migración se validó en un PostgreSQL embebido temporal (PGlite) antes de tocar Supabase. Se partió de un esquema antiguo con las 8 filas reales, sin `profile_id`, y se ejecutó el `schema.sql` actualizado.
+
+| Prueba | Resultado |
+|---|---|
+| Migración desde esquema antiguo | 4 experiencias y 4 estudios recibieron `profile_id` correctamente |
+| Yeison Lara | Agrícola Himalaya, proyecto personal y UNIAJC 7.° |
+| Bayron Daniel Saldana | Suprapack, By Marnin, IE Normal Superior la Inmaculada, Instituto Ser Internacional Diamante y UNIAJC 6.° |
+| Variante real “Institutto Ser Internacional Diamante” | También recibe `profile_id = 2`; la migración no corrige ni reescribe el texto |
+| Columna obligatoria | `information_schema` reporta `is_nullable = NO` en ambas tablas |
+| Claves foráneas | `experiences_profile_id_fkey` y `education_profile_id_fkey` creadas |
+| Idempotencia | `schema.sql` se ejecutó dos veces sin errores |
+| Seed | 2 perfiles, 20 proyectos, 4 experiencias, 4 estudios, 20 tecnologías y 13 propuestas; 0 filas sin perfil |
+| Insert sin `profile_id` | Rechazado por la restricción `not null` |
+| UI con `profileId` simulado sobre los datos reales | 4 estudios y 8 etapas, cada uno con el badge correcto; 390 px sin desbordamiento y sin errores de consola |
+| UI antes de migrar (backend real) | 8 etapas, 4 estudios y 20 tecnologías; 0 badges y sin errores de consola |
+| `npm run lint` y `npm run build` | Sin errores |
+| `db:check` contra Supabase | Pendiente de ejecutar `schema.sql` en la base real |
+| Badges en `/stack` | Pendiente de la migración en Supabase |
+
+La atribución no modificó ningún texto: solo agregó la relación con `profiles`. Las dos filas de UNIAJC son válidas porque una pertenece a cada integrante.
 
 ## Pruebas de regresión
 

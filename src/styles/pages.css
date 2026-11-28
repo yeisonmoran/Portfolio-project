@@ -223,6 +223,13 @@
   gap: 10px;
 }
 
+.study-card__badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .study-card__period {
   color: var(--color-accent-strong);
   font-size: 0.78rem;

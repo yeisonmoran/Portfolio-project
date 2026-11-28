@@ -8,7 +8,11 @@ import {
   Loader,
 } from '../components/ui/Feedback.jsx'
 import { SectionHeading } from '../components/ui/SectionHeading.jsx'
-import { TECH_CATEGORY_META, TECH_CATEGORY_ORDER } from '../data/stack.js'
+import {
+  TECH_CATEGORY_META,
+  TECH_CATEGORY_ORDER,
+  buildTimeline,
+} from '../data/stack.js'
 import { usePortfolio } from '../hooks/usePortfolio.js'
 
 export function StackPage() {
@@ -25,25 +29,11 @@ export function StackPage() {
   const techStack = portfolio?.techStack ?? []
   const education = portfolio?.education ?? []
   const experiences = portfolio?.experiences ?? []
+  const profiles = portfolio?.profiles ?? []
 
-  // La formación vive en su propia tabla; se incorpora al timeline como tipo
-  // "education" para que siempre estén representados los tres tipos.
-  const timelineExperiences = experiences.some(
-    (experience) => experience.type === 'education',
-  )
-    ? experiences
-    : [
-        ...experiences,
-        ...education.map((study) => ({
-          id: `education-${study.id}`,
-          type: 'education',
-          period: study.period,
-          role: study.degree,
-          organization: study.institution,
-          description: study.description ?? '',
-          achievements: [],
-        })),
-      ]
+  // La formación de la tabla education se incorpora al timeline mediante una
+  // función pura para no repetir la mezcla dentro del componente.
+  const timelineExperiences = buildTimeline(experiences, education)
 
   const groups = TECH_CATEGORY_ORDER.map((category) => ({
     key: category,
@@ -141,7 +131,11 @@ export function StackPage() {
         ) : (
           <div className="study-grid">
             {education.map((study) => (
-              <StudyCard key={study.id} study={study} />
+              <StudyCard
+                key={study.id}
+                study={study}
+                profiles={profiles}
+              />
             ))}
           </div>
         )}
@@ -159,7 +153,10 @@ export function StackPage() {
           </p>
         </div>
 
-        <ExperienceTimeline experiences={timelineExperiences} />
+        <ExperienceTimeline
+          experiences={timelineExperiences}
+          profiles={profiles}
+        />
       </section>
     </section>
   )

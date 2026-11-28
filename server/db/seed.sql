@@ -246,9 +246,10 @@ insert into public.projects (
 );
 
 insert into public.experiences (
-  type, period, role, organization, description, achievements, sort_order
+  profile_id, type, period, role, organization, description, achievements, sort_order
 ) values
 (
+  1,
   'work',
   'Mayo 2024 – Mayo 2025',
   'Practicante de Sistemas',
@@ -264,6 +265,7 @@ insert into public.experiences (
   1
 ),
 (
+  1,
   'personal',
   '2024 / 2025',
   'Desarrollador Backend',
@@ -273,6 +275,7 @@ insert into public.experiences (
   2
 ),
 (
+  2,
   'work',
   'Marzo 2025 - Marzo 2026',
   'Practicante de Sistemas',
@@ -288,6 +291,7 @@ insert into public.experiences (
   3
 ),
 (
+  2,
   'work',
   '2025 / 2026',
   'Desarrollador Junior',
@@ -298,9 +302,10 @@ insert into public.experiences (
 );
 
 insert into public.education (
-  institution, degree, period, status, description, sort_order
+  profile_id, institution, degree, period, status, description, sort_order
 ) values
 (
+  2,
   'IE Normal Superior la Inmaculada',
   'Bachiller Académico',
   '2020',
@@ -309,6 +314,7 @@ insert into public.education (
   1
 ),
 (
+  2,
   'Instituto Ser Internacional Diamante',
   'Bachillerato Académico',
   '2022',
@@ -317,6 +323,7 @@ insert into public.education (
   2
 ),
 (
+  1,
   'Universidad Antonio José Camacho (UNIAJC)',
   'Tecnólogo en Sistemas de Información',
   'Actualidad',
@@ -325,6 +332,7 @@ insert into public.education (
   3
 ),
 (
+  2,
   'Universidad Antonio José Camacho (UNIAJC)',
   'Tecnólogo en Sistemas de la Información',
   'Actualidad',

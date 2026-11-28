@@ -55,6 +55,9 @@ function mapProject(row) {
 function mapExperience(row) {
   return {
     id: row.id,
+    // profileId es null en bases creadas antes de la atribución; la interfaz
+    // simplemente omite el badge en ese caso.
+    profileId: row.profile_id ?? null,
     type: row.type,
     period: row.period,
     role: row.role,
@@ -67,6 +70,7 @@ function mapExperience(row) {
 function mapEducation(row) {
   return {
     id: row.id,
+    profileId: row.profile_id ?? null,
     institution: row.institution,
     degree: row.degree,
     period: row.period,

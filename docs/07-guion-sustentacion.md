@@ -72,5 +72,6 @@
 - Tener el backend y el frontend activos en terminales separadas.
 - No mostrar claves en pantalla ni en el repositorio.
 - Tener preparada una pregunta de ejemplo para el chat.
-- Si preguntan de quién es cada etapa del timeline: `experiences` y `education` no tienen `profile_id`, así que el timeline es compartido y aparecen dos filas de UNIAJC (7.° y 6.°). Es una limitación conocida, no un error de la demo.
+- Si la base aún no tiene `profile_id`, ejecutar `server/db/schema.sql` en Supabase antes de la demo y repetir `db:check`.
+- Si preguntan de quién es cada etapa del timeline: cada experiencia y estudio tiene `profile_id`; la vista muestra el badge con el nombre y el asistente también lo usa. Yeison aparece en Agrícola Himalaya, el proyecto personal y UNIAJC 7.°; Bayron en Suprapack, By Marnin, los dos bachilleratos y UNIAJC 6.°. Las dos filas de UNIAJC son válidas porque una pertenece a cada integrante.
 - Varias descripciones de `value_propositions` están en primera persona porque vienen de la base; la interfaz habla en plural. Se puede mencionar como mejora pendiente.

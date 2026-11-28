@@ -3,8 +3,9 @@ import {
   EXPERIENCE_TYPE_ORDER,
 } from '../../data/stack.js'
 import { EmptyState } from '../ui/Feedback.jsx'
+import { ProfileBadge } from '../ui/ProfileBadge.jsx'
 
-export function ExperienceTimeline({ experiences = [] }) {
+export function ExperienceTimeline({ experiences = [], profiles = [] }) {
   if (experiences.length === 0) {
     return (
       <EmptyState
@@ -50,6 +51,10 @@ export function ExperienceTimeline({ experiences = [] }) {
                   <span className="timeline-item__period">
                     {experience.period}
                   </span>
+                  <ProfileBadge
+                    profiles={profiles}
+                    profileId={experience.profileId}
+                  />
                 </div>
 
                 <h3 className="timeline-item__role">{experience.role}</h3>

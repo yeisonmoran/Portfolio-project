@@ -64,8 +64,10 @@ Reúne las tecnologías, la formación académica y la trayectoria. Las tecnolog
 - Mostrar un timeline con las 4 experiencias y los 4 estudios, para un total de 8 etapas.
 - Distinguir los tres tipos: experiencia laboral, proyecto personal y formación académica.
 - Numerar las etapas y renderizar los logros cuando existan.
+- Mostrar en cada estudio y en cada etapa el badge con el nombre del integrante al que pertenece (`profile_id`).
+- Mantener la vista estable si la base aún no tiene `profile_id`: en ese caso el badge simplemente no se muestra.
 
-> Limitación conocida: `experiences` y `education` todavía no tienen `profile_id`, así que el timeline es compartido entre los dos integrantes y aparecen dos filas de UNIAJC (7.° y 6.°). No se inventó la atribución.
+> Atribución: Yeison Lara aparece en Agrícola Himalaya, el proyecto personal y UNIAJC 7.°; Bayron Daniel Saldana en Suprapack, By Marnin, los dos bachilleratos y UNIAJC 6.°. Las dos filas de UNIAJC son válidas porque cada una pertenece a un integrante distinto.
 
 ### Chat IA (`/chat`)
 
@@ -129,6 +131,7 @@ Cualquier ruta desconocida muestra un mensaje claro y un enlace para volver al i
 - `PortfolioProvider` carga `GET /api/portfolio` una sola vez y comparte los datos mediante `usePortfolio`.
 - `ChatProvider` conserva la conversación al cambiar de ruta y expone las acciones con `useChat`.
 - Componentes reutilizables en `src/components/`: tarjetas, filtros, formularios, badges, paginación y feedback.
+- `ProfileBadge` muestra el integrante al que pertenece cada estudio o etapa del timeline; si falta `profileId`, no renderiza nada.
 - CSS tradicional organizado en `global.css`, `layout.css`, `components.css` y `pages.css`.
 - Diseño responsive y accesible: enlace para saltar al contenido, etiquetas asociadas, foco visible, cierre con `Escape` y menú móvil con `aria-expanded`.
 
@@ -146,14 +149,16 @@ Cualquier ruta desconocida muestra un mensaje claro y un enlace para volver al i
 
 - Supabase PostgreSQL es la única fuente de contenido.
 - Nueve tablas: `profiles`, `projects`, `experiences`, `education`, `tech_stack`, `value_propositions`, `contact_messages`, `chat_sessions` y `chat_messages`.
-- `server/db/schema.sql` crea el esquema y las migraciones de compatibilidad.
-- `server/db/seed.sql` carga los perfiles, proyectos, experiencias, estudios, tecnologías y propuestas.
-- `npm --prefix server run db:check` verifica las tablas, las columnas agregadas y los conteos.
+- `experiences.profile_id` y `education.profile_id` son claves foráneas obligatorias a `profiles`; permiten atribuir cada etapa y estudio a un integrante.
+- `server/db/schema.sql` crea el esquema, las columnas de compatibilidad y la migración de atribución.
+- `server/db/seed.sql` carga los perfiles, proyectos, experiencias, estudios, tecnologías y propuestas con el dueño de cada etapa.
+- `npm --prefix server run db:check` verifica las tablas, las columnas agregadas, la atribución completa y los conteos.
 - El backend usa la secret key; el navegador nunca consulta Supabase directamente.
 
 ### Chat con IA
 
 - Gemini responde con un prompt construido a partir del portafolio.
+- El prompt incluye el nombre del integrante al que pertenece cada experiencia y estudio.
 - El backend envía los últimos 16 mensajes como contexto.
 - La conversación se guarda en `chat_sessions` y `chat_messages`.
 - La interfaz conserva la sesión con un UUID anónimo en `localStorage`.
@@ -236,8 +241,8 @@ En Windows, se pueden crear los archivos manualmente con el contenido de los `.e
 ### 3. Configurar Supabase
 
 1. Crear un proyecto en Supabase.
-2. En el SQL Editor, ejecutar `server/db/schema.sql`.
-3. Ejecutar `server/db/seed.sql` para cargar los datos.
+2. En el SQL Editor, ejecutar `server/db/schema.sql`. El script es idempotente y aplica las migraciones pendientes, incluida la atribución por perfil.
+3. En una base nueva, ejecutar `server/db/seed.sql` para cargar los datos. Si la base ya tiene contenido real, no hace falta volver a ejecutar el seed.
 4. Completar en `server/.env`:
 
 ```text
@@ -278,6 +283,10 @@ El resultado esperado es:
 ✓ contact_messages: 0 filas
 ✓ chat_sessions: 0 filas
 ✓ chat_messages: 0 filas
+✓ experiences.profile_id
+✓ education.profile_id
+✓ experiences.profile_id asignado en todas las filas
+✓ education.profile_id asignado en todas las filas
 ✓ Base de datos lista para el portafolio.
 ```
 
@@ -306,7 +315,7 @@ El backend se detiene si cierras su terminal; Vite puede seguir respondiendo. Lo
 1. Abrir `http://localhost:5173`.
 2. Verificar que Inicio muestre los dos perfiles y las métricas.
 3. Entrar a Proyectos y probar los filtros, la paginación y el detalle.
-4. Revisar Stack y estudios: 20 tecnologías, 4 estudios y 8 etapas.
+4. Revisar Stack y estudios: 20 tecnologías, 4 estudios y 8 etapas, cada estudio y etapa con el badge del integrante que corresponde.
 5. Abrir el chat y enviar una pregunta.
 6. Enviar el formulario de contacto con datos válidos.
 7. Confirmar que `/api/health` responda:
@@ -326,7 +335,7 @@ El backend se detiene si cierras su terminal; Vite puede seguir respondiendo. Lo
 | `/api/health` muestra `database: missing` | Faltan o son incorrectas `SUPABASE_URL` y la secret key | Revisar `server/.env` |
 | Las rutas de datos responden `503 DATABASE_NOT_CONFIGURED` | El backend no tiene credenciales de Supabase | Completar `server/.env` y reiniciar el backend |
 | “No se pudo conectar con el servidor” | El backend está detenido | Ejecutar `npm run dev:server` |
-| `db:check` falla por tablas o columnas | No se ejecutó el esquema actualizado | Ejecutar `server/db/schema.sql` y luego `server/db/seed.sql` |
+| `db:check` falla por tablas, columnas o atribución | No se ejecutó el esquema actualizado | Ejecutar `server/db/schema.sql`; en una base nueva, luego `server/db/seed.sql` |
 | El chat responde con error de IA | Falta `GEMINI_API_KEY` o se agotó la cuota | Revisar la clave y el estado de Gemini |
 | El puerto 3001 está ocupado | Otro proceso usa el puerto | Cambiar `PORT` y ajustar `VITE_API_URL` |
 | El frontend llama a la URL equivocada | `VITE_API_URL` no coincide con la API | Revisar `.env.local` |
@@ -350,7 +359,14 @@ El seed incluye los dos perfiles reales de Yeison Lara y Bayron Daniel Saldana, 
 
 En la base actual, los dos perfiles tienen avatar en Supabase Storage y el seed incluye esas URLs. Si un perfil no tuviera foto, la interfaz muestra sus iniciales. En un proyecto de Supabase nuevo hay que subir las imágenes o dejar `avatar_url` en `null`.
 
-`experiences` y `education` no tienen `profile_id`: el timeline es compartido entre los dos integrantes y por eso aparecen dos filas de UNIAJC (7.° y 6.°). Asociarlas a cada perfil es una mejora pendiente.
+La atribución de experiencias y estudios se tomó del historial de Git y coincide con la biografía de cada integrante; no se modificó el contenido original:
+
+| Integrante | Experiencias | Estudios |
+|---|---|---|
+| Yeison Lara | Agrícola Himalaya, proyecto personal | UNIAJC 7.° semestre |
+| Bayron Daniel Saldana | Suprapack, By Marnin Mokeup | IE Normal Superior la Inmaculada, Instituto Ser Internacional Diamante, UNIAJC 6.° semestre |
+
+Las dos filas de UNIAJC son correctas: una pertenece a cada integrante. En una base existente, ejecutar de nuevo `server/db/schema.sql` agrega `profile_id`, rellena estas filas conocidas y exige el valor para las futuras. La migración acepta la variante “Institutto” que existe en la base actual y no reescribe ese texto.
 
 ## Documentación
 
