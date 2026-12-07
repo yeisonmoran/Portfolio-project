@@ -46,7 +46,7 @@ npm run dev:server
 | Agrupación por frontend, backend y herramientas | Implementado |
 | Sección independiente de herramientas de IA | Implementado |
 | Tarjeta de estudios con periodo, estado y descripción | Implementado |
-| Timeline con experiencias y tipos diferenciados | Implementado; hoy tiene 4 experiencias y 4 estudios |
+| Timeline con experiencias y tipos diferenciados | Implementado; hoy tiene 5 experiencias y 4 estudios |
 | Leyenda de tipos laboral, personal y académico | Implementado |
 | Números de etapa generados con el índice de `map()` | Implementado |
 | Logros opcionales renderizados con un segundo `map()` | Implementado |
@@ -408,6 +408,19 @@ La atribución inicial se corrigió con la información del equipo: Yeison tambi
 | Copy de Inicio, Proyectos, Stack, Tecnologías e IA | Describe el trabajo del equipo, no la interfaz ni la arquitectura |
 | Clases CSS sin uso | Se eliminaron `chat-aside`, `chat-info-card`, `chat-steps`, `contact-process`, `home-hero__panel-note`, `chat-composer__hint` y `chat-composer__suggestions-label` |
 | Build de producción | CSS 49.33 kB (antes 51.58 kB) y JS 314.49 kB (antes 318.49 kB); `npm run lint` y `npm run build` sin errores |
+
+## Herramientas de IA y tercera experiencia — 2026-12-07
+
+| Prueba | Resultado |
+|---|---|
+| `tech_stack` de IA | ChatGPT (19), Gemini API (20) y OpenCode (21); se eliminó “Diseño de prompts” |
+| Iconos | `public/tech/chatgpt.svg` y `public/tech/opencode.svg`; se eliminó `prompt.svg` |
+| Experiencias laborales | 3: Servicios freelance, Agrícola Himalaya y Suprapack |
+| Timeline | 9 etapas: 3 laborales, 2 personales y 4 académicas; orden 1–5 para experiencias y formación al final |
+| Atribución | Servicios freelance pertenece a Yeison (`profile_id = 1`); las demás filas conservan su dueño |
+| `db:check` | 2 perfiles, 20 proyectos, 5 experiencias, 4 estudios, 21 tecnologías y 13 propuestas |
+| Aplicación en Supabase | Script temporal insertó ChatGPT, OpenCode y Servicios freelance, actualizó Gemini API y el orden; se eliminó después de verificar |
+| Seed | Reproduce los mismos conteos y el mismo orden para una base nueva |
 
 ## Pruebas de regresión
 

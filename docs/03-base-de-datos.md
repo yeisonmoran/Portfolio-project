@@ -87,7 +87,7 @@ erDiagram
 |---|---|
 | `profiles` | Los perfiles de los integrantes del portafolio (Yeison y Bayron). |
 | `projects` | Los 20 proyectos del portafolio. |
-| `experiences` | Las 4 experiencias del timeline, diferenciadas por tipo y atribuidas a un integrante. |
+| `experiences` | Las 5 experiencias del timeline, diferenciadas por tipo y atribuidas a un integrante. |
 | `education` | Los 4 estudios, atribuidos a un integrante. |
 | `tech_stack` | Tecnologías agrupadas por categoría, con icono SVG. |
 | `value_propositions` | Servicios, problemas, beneficios y principios de la propuesta de valor, agrupados por categoría. |
@@ -100,7 +100,7 @@ erDiagram
 - `projects.technologies` y `experiences.achievements` son arreglos de PostgreSQL. Para 20 proyectos es más simple que una tabla de unión; si el catálogo crece, se puede normalizar.
 - `projects.category` solo admite `frontend`, `backend` o `fullstack`.
 - `experiences.type` solo admite `work`, `personal` o `education`. Permite separar experiencia laboral, proyectos personales y formación académica en el timeline.
-- `experiences.profile_id` y `education.profile_id` son claves foráneas obligatorias a `profiles.id`. La API las expone como `profileId`; la vista de Stack muestra el nombre del integrante y el prompt del chat lo usa como contexto. En bases existentes, la migración agrega la columna nullable, rellena las 8 filas conocidas por su organización o descripción y luego aplica `not null`.
+- `experiences.profile_id` y `education.profile_id` son claves foráneas obligatorias a `profiles.id`. La API las expone como `profileId`; la vista de Stack muestra el nombre del integrante y el prompt del chat lo usa como contexto. En bases existentes, la migración agrega la columna nullable, rellena las 8 filas históricas conocidas por su organización o descripción y luego aplica `not null`; el seed actual agrega la novena fila (Servicios freelance) ya con su dueño.
 - `tech_stack.icon` guarda la ruta de un SVG local, por ejemplo `/tech/react.svg`.
 - `value_propositions.category` solo admite `service`, `problem`, `benefit` o `principle`. Permite reutilizar una sola tabla para las secciones de la propuesta de valor sin duplicar contenido.
 - Las filas creadas antes de la fase 6 reciben `principle` durante la migración; el seed actualizado reemplaza los datos de muestra por 13 elementos clasificados.
@@ -137,9 +137,9 @@ erDiagram
 `seed.sql` carga:
 
 - 20 proyectos, identificados como “Proyecto de ejemplo”.
-- 4 experiencias: Agrícola Himalaya y By Marnin Mokeup como proyecto personal (Yeison); Suprapack y el proyecto personal de la API (Bayron).
+- 5 experiencias: Servicios freelance, Agrícola Himalaya y By Marnin Mokeup como proyecto personal (Yeison); Suprapack y el proyecto personal de la API (Bayron).
 - 4 estudios: IE Normal Superior la Inmaculada y UNIAJC 7.° (Yeison); Instituto Ser Internacional Diamante y UNIAJC 6.° (Bayron).
-- 20 tecnologías, cada una con su icono en `public/tech/`.
+- 21 tecnologías, cada una con su icono en `public/tech/`. Las de IA son ChatGPT, Gemini API y OpenCode.
 - 13 tarjetas de propuesta de valor: 4 servicios, 3 problemas, 3 beneficios y 3 principios.
 - Los perfiles reales de Yeison Lara y Bayron Daniel Saldana, con titular, biografía, ubicación, correo, teléfono y enlaces.
 

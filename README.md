@@ -57,17 +57,17 @@ Reúne las tecnologías, la formación académica y la trayectoria. Las tecnolog
 
 **Requerimientos de la vista**
 
-- Mostrar las 20 tecnologías de `tech_stack`, agrupadas en frontend, backend y soporte/herramientas.
-- Mostrar el panel independiente de herramientas de IA.
+- Mostrar las 21 tecnologías de `tech_stack`, agrupadas en frontend, backend y soporte/herramientas.
+- Mostrar el panel independiente de herramientas de IA con ChatGPT, Gemini API y OpenCode.
 - Usar los logos locales de `public/tech/` y mostrar iniciales si falta un icono.
 - Mostrar los 4 estudios de `education` con periodo, estado e institución.
-- Mostrar un timeline con las 4 experiencias y los 4 estudios, para un total de 8 etapas.
+- Mostrar un timeline con las 5 experiencias y los 4 estudios, para un total de 9 etapas.
 - Distinguir los tres tipos: experiencia laboral, proyecto personal y formación académica.
 - Numerar las etapas y renderizar los logros cuando existan.
 - Mostrar en cada estudio y en cada etapa el badge con el nombre del integrante al que pertenece (`profile_id`).
 - Mantener la vista estable si la base aún no tiene `profile_id`: en ese caso el badge simplemente no se muestra.
 
-> Atribución: Yeison Lara aparece en Agrícola Himalaya y en By Marnin Mokeup (proyecto personal), además de IE Normal Superior la Inmaculada y UNIAJC 7.°. Bayron Daniel Saldana aparece en Suprapack y en el proyecto personal de la API, además de Instituto Ser Internacional Diamante y UNIAJC 6.°. Las dos filas de UNIAJC son válidas porque cada una pertenece a un integrante distinto.
+> Atribución: Yeison Lara aparece en Servicios freelance, Agrícola Himalaya y By Marnin Mokeup (proyecto personal), además de IE Normal Superior la Inmaculada y UNIAJC 7.°. Bayron Daniel Saldana aparece en Suprapack y en el proyecto personal de la API, además de Instituto Ser Internacional Diamante y UNIAJC 6.°. Las dos filas de UNIAJC son válidas porque cada una pertenece a un integrante distinto.
 
 ### Chat IA (`/chat`)
 
@@ -92,7 +92,7 @@ Presenta los servicios, los problemas que resuelve el equipo, las tecnologías, 
 
 - Agrupar `value_propositions` por `category`: `service`, `problem`, `benefit` y `principle`.
 - Mostrar 4 servicios, 3 problemas, 3 beneficios y 3 principios.
-- Mostrar las 20 tecnologías de `tech_stack` agrupadas por área.
+- Mostrar las 21 tecnologías de `tech_stack` agrupadas por área.
 - Reutilizar `ValueSection`, `ValueCard` y `ValueTechSection` para no duplicar la presentación.
 - Incluir un CTA y una sección de contacto con los principios de trabajo.
 - Validar el formulario en React y repetir la validación en Express antes de guardar.
@@ -315,7 +315,7 @@ El backend se detiene si cierras su terminal; Vite puede seguir respondiendo. Lo
 1. Abrir `http://localhost:5173`.
 2. Verificar que Inicio muestre los dos perfiles y las métricas.
 3. Entrar a Proyectos y probar los filtros, la paginación y el detalle.
-4. Revisar Stack y estudios: 20 tecnologías, 4 estudios y 8 etapas, cada estudio y etapa con el badge del integrante que corresponde.
+4. Revisar Stack y estudios: 21 tecnologías, 4 estudios y 9 etapas, cada estudio y etapa con el badge del integrante que corresponde.
 5. Abrir el chat y enviar una pregunta.
 6. Enviar el formulario de contacto con datos válidos.
 7. Confirmar que `/api/health` responda:
@@ -355,7 +355,7 @@ No hay framework de tests automatizados. La verificación se documenta en `docs/
 
 ## Datos de muestra
 
-El seed incluye los dos perfiles reales de Yeison Lara y Bayron Daniel Saldana, 20 proyectos de ejemplo, 4 experiencias, 4 estudios, 20 tecnologías y 13 tarjetas de propuesta de valor. Los proyectos siguen identificados como ejemplos y deben reemplazarse por proyectos reales antes de presentar el portafolio.
+El seed incluye los dos perfiles reales de Yeison Lara y Bayron Daniel Saldana, 20 proyectos de ejemplo, 5 experiencias, 4 estudios, 21 tecnologías y 13 tarjetas de propuesta de valor. Los proyectos siguen identificados como ejemplos y deben reemplazarse por proyectos reales antes de presentar el portafolio.
 
 En la base actual, los dos perfiles tienen avatar en Supabase Storage y el seed incluye esas URLs. Si un perfil no tuviera foto, la interfaz muestra sus iniciales. En un proyecto de Supabase nuevo hay que subir las imágenes o dejar `avatar_url` en `null`.
 
@@ -363,7 +363,7 @@ La atribución de experiencias y estudios se contrastó con el historial de Git 
 
 | Integrante | Experiencias | Estudios |
 |---|---|---|
-| Yeison Lara | Agrícola Himalaya; By Marnin Mokeup (proyecto personal) | IE Normal Superior la Inmaculada, UNIAJC 7.° semestre |
+| Yeison Lara | Servicios freelance; Agrícola Himalaya; By Marnin Mokeup (proyecto personal) | IE Normal Superior la Inmaculada, UNIAJC 7.° semestre |
 | Bayron Daniel Saldana | Suprapack; proyecto personal de la API | Instituto Ser Internacional Diamante, UNIAJC 6.° semestre |
 
 By Marnin Mokeup se clasificó como `personal` porque es un proyecto, no una experiencia laboral. Las dos filas de UNIAJC son correctas: una pertenece a cada integrante. En una base existente, ejecutar de nuevo `server/db/schema.sql` agrega `profile_id`, asigna estas filas conocidas y exige el valor para las futuras. La migración acepta la variante “Institutto” que existe en la base actual y no reescribe ese texto.

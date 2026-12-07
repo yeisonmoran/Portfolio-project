@@ -251,6 +251,20 @@ insert into public.experiences (
 (
   1,
   'work',
+  '2023 / 2024',
+  'Técnico de soporte TI',
+  'Servicios freelance',
+  'Soporte técnico presencial y remoto para pequeños negocios, con mantenimiento de equipos y configuración de redes locales.',
+  array[
+    'Diagnóstico y solución de incidencias de hardware y software.',
+    'Configuración de redes locales, impresoras y puestos de trabajo.',
+    'Atención remota y presencial a usuarios.'
+  ],
+  1
+),
+(
+  1,
+  'work',
   'Mayo 2024 – Mayo 2025',
   'Practicante de Sistemas',
   'Agrícola Himalaya S.A.',
@@ -262,7 +276,7 @@ insert into public.experiences (
     'Resolución de incidencias de red local, direcciones IP, DNS y canalización de impresoras en red.',
     'Mantenimiento preventivo y correctivo de hardware/software e inventario de infraestructura.'
   ],
-  1
+  2
 ),
 (
   2,
@@ -272,7 +286,7 @@ insert into public.experiences (
   'Proyecto personal',
   'Desarrollo de una API con Node.js y MySQL para una cadena de pastelería.',
   array['API con Node.js', 'Uso de IA como apoyo al desarrollo', 'Documentación'],
-  2
+  4
 ),
 (
   2,
@@ -298,7 +312,7 @@ insert into public.experiences (
   'By Marnin Mokeup',
   'Diseño e implementación de una aplicación web para la gestión de ventas de la tienda de cosméticos By Marnin.',
   array['Componentes reutilizables con React', 'API REST con Express', 'Base de datos con MySQL', 'Documentación del proceso'],
-  4
+  5
 );
 
 insert into public.education (
@@ -360,8 +374,9 @@ insert into public.tech_stack (name, category, description, icon, sort_order) va
 ('GitHub', 'tools', 'Repositorios y colaboración.', '/tech/github.svg', 16),
 ('Vite', 'tools', 'Servidor de desarrollo y build del frontend.', '/tech/vite.svg', 17),
 ('Oxlint', 'tools', 'Análisis estático del código JavaScript.', '/tech/oxlint.svg', 18),
-('Gemini API', 'ai', 'Modelo de lenguaje para el asistente del portafolio.', '/tech/gemini.svg', 19),
-('Diseño de prompts', 'ai', 'Instrucciones, contexto y control de respuestas.', '/tech/prompt.svg', 20);
+('ChatGPT', 'ai', 'Apoyo en análisis, documentación y resolución de dudas técnicas.', '/tech/chatgpt.svg', 19),
+('Gemini API', 'ai', 'Modelo de lenguaje para el asistente del portafolio.', '/tech/gemini.svg', 20),
+('OpenCode', 'ai', 'Agente de IA para explorar, editar y revisar el código del proyecto.', '/tech/opencode.svg', 21);
 
 insert into public.value_propositions (category, title, description, icon, sort_order) values
 (

@@ -259,7 +259,7 @@ Los 20 proyectos siguen siendo de ejemplo; las experiencias y los estudios son c
 - Dos perfiles reales: Yeison Lara y Bayron Daniel Saldana.
 - Avatares reales en Supabase Storage.
 - 20 proyectos, 10 por página, dos filtros y panel de detalle.
-- 4 experiencias, 4 estudios, 20 tecnologías y 13 propuestas de valor.
+- 5 experiencias, 4 estudios, 21 tecnologías y 13 propuestas de valor.
 - Cada experiencia y estudio tiene `profile_id`; la vista muestra el badge del integrante.
 - Chat con Gemini, historial persistente y borrado.
 - Contacto validado en React y Express, con inserción real.
@@ -268,7 +268,7 @@ Los 20 proyectos siguen siendo de ejemplo; las experiencias y los estudios son c
 ### Lo que falta o conviene decidir
 
 1. **Proyectos de ejemplo**: los 20 proyectos siguen marcados como “Proyecto de ejemplo”. Hay que reemplazarlos por proyectos reales.
-2. **Migración de atribución**: el código ya está listo, pero falta ejecutar `server/db/schema.sql` en Supabase para que la base real devuelva `profileId` y aparezcan los badges. Las dos filas de UNIAJC son válidas porque una pertenece a cada integrante.
+2. **Atribución**: la migración ya se ejecutó en Supabase y los badges aparecen en la vista real. Las dos filas de UNIAJC son válidas porque una pertenece a cada integrante.
 3. **Producción**: faltan `CLIENT_ORIGIN` y `VITE_API_URL` con las URLs reales.
 4. **Modo oscuro**: los tokens existen, pero no se hizo una revisión visual completa.
 5. **Texto en primera persona en la base**: varias descripciones de `value_propositions` dicen “Atiendo”, “Construyo”, “Diseño”. La interfaz ya habla en plural; si se quiere coherencia total, hay que reescribir esas descripciones en Supabase.
@@ -293,7 +293,7 @@ npm run build
 npm --prefix server run db:check
 ```
 
-`db:check` debe reportar 2 perfiles, 20 proyectos, 4 experiencias, 4 estudios, 20 tecnologías y 13 propuestas.
+`db:check` debe reportar 2 perfiles, 20 proyectos, 5 experiencias, 4 estudios, 21 tecnologías y 13 propuestas.
 
 ## 10. Convenciones del repositorio
 

@@ -13,7 +13,7 @@ export const TECH_CATEGORY_META = {
   },
   ai: {
     label: 'Inteligencia artificial',
-    description: 'Integración de modelos y diseño de instrucciones.',
+    description: 'Herramientas de IA aplicadas al desarrollo y al soporte.',
   },
 }
 

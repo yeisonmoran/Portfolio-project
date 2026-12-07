@@ -499,3 +499,13 @@
 - Se reescribieron descripciones de Inicio, Proyectos, Stack, Tecnologías e IA para hablar del trabajo del equipo en lugar de explicar la interfaz o la arquitectura.
 - Optimización: se eliminaron los estilos de `chat-aside`, `chat-info-card`, `chat-steps`, `contact-process`, `home-hero__panel-note`, `chat-composer__hint` y `chat-composer__suggestions-label`. El CSS de producción bajó de 51.58 kB a 49.33 kB y el JS de 318.49 kB a 314.49 kB.
 - Verificación: `npm run lint` y `npm run build` sin errores.
+
+## 2026-12-07 — Herramientas de IA reales y tercera experiencia
+
+- La categoría `ai` pasó de una sola tarjeta (“Diseño de prompts”) a tres herramientas reales: ChatGPT, Gemini API y OpenCode, con iconos nuevos en `public/tech/` y orden 19–21.
+- Se eliminó “Diseño de prompts” de `tech_stack` y se borró `public/tech/prompt.svg`.
+- Se agregó la experiencia laboral “Servicios freelance” (Técnico de soporte TI, 2023 / 2024) a nombre de Yeison, para que el timeline muestre tres experiencias laborales.
+- El orden quedó: 1 Servicios freelance, 2 Agrícola Himalaya, 3 Suprapack, 4 proyecto personal de la API y 5 By Marnin Mokeup. La formación académica se agrega al final, para un total de 9 etapas.
+- `seed.sql` reproduce los nuevos conteos; la base live se actualizó con un script temporal que se eliminó después de verificar.
+- `db:check` confirmó 2 perfiles, 20 proyectos, 5 experiencias, 4 estudios, 21 tecnologías y 13 propuestas, con todas las filas atribuidas.
+- Se actualizaron `README.md`, `AGENTS.md` y los documentos 03, 06, 07 y 08 con los nuevos conteos y la atribución de Servicios freelance.

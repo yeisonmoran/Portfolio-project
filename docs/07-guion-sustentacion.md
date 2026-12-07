@@ -4,7 +4,7 @@
 
 1. **Inicio:** presentar a los dos integrantes, sus avatares y explicar que los datos vienen de Supabase.
 2. **Proyectos:** mostrar los 20 registros, los dos filtros, las 10 tarjetas por página y el sidebar de detalle.
-3. **Stack y estudios:** explicar las categorías, las 4 experiencias, los 4 estudios y el timeline de tres tipos.
+3. **Stack y estudios:** explicar las categorías, las 5 experiencias, los 4 estudios y el timeline de tres tipos.
 4. **Chat IA:** hacer una pregunta sobre un proyecto y mostrar que el historial se conserva.
 5. **Propuesta de valor:** recorrer servicios, problemas, tecnologías, beneficios y CTA; después provocar un error de validación en el formulario y enviar datos válidos.
 6. **Documentación:** abrir `docs/` y mostrar la bitácora, el esquema SQL, la matriz de pruebas y la guía del código (`08-guia-del-codigo.md`).
@@ -26,7 +26,7 @@
 | 11. 10 por página | `PROJECTS_PER_PAGE` y `paginateItems` en `src/data/projects.js`; `Pagination` en la vista. |
 | 12. Dos filtros | Categoría y tecnología en `ProjectFilters`, combinados con `filterProjects`. |
 | 13. Sidebar de detalles | `ProjectDetailPanel` con `role="dialog"`, foco inicial, trampa de foco, `Escape` y URL `?proyecto=<slug>`. |
-| 14. Timeline de 3 experiencias | `ExperienceTimeline` en Stack: hoy muestra 4 experiencias más los 4 estudios (8 etapas) y distingue los tipos laboral, personal y académico. |
+| 14. Timeline de 3 experiencias | `ExperienceTimeline` en Stack: hoy muestra 5 experiencias más los 4 estudios (9 etapas) y distingue los tipos laboral, personal y académico. |
 | Stack tecnológico y estudios | `StackPage`, `TechnologyCard`, `StudyCard` y los SVG de `public/tech/`. |
 | 15. API de IA | `geminiService` en el backend. |
 | 16. Historial del chat | `chat_sessions` y `chat_messages` en Supabase. |
@@ -62,8 +62,8 @@
 ## Aclaraciones antes de presentar
 
 - Los 20 proyectos siguen siendo datos de ejemplo. Decirlo con claridad si el profesor pregunta por alguno.
-- Los datos reales de los dos perfiles, las 4 experiencias, los 4 estudios, las 20 tecnologías y las 13 propuestas de valor ya están cargados en Supabase.
-- Ejecutar `npm --prefix server run db:check` y confirmar: 2 perfiles, 20 proyectos, 4 experiencias, 4 estudios, 20 tecnologías y 13 propuestas.
+- Los datos reales de los dos perfiles, las 5 experiencias, los 4 estudios, las 21 tecnologías y las 13 propuestas de valor ya están cargados en Supabase.
+- Ejecutar `npm --prefix server run db:check` y confirmar: 2 perfiles, 20 proyectos, 5 experiencias, 4 estudios, 21 tecnologías y 13 propuestas.
 - Revisar Inicio, Proyectos, Stack, Chat y Propuesta de valor en escritorio y a 390 px antes de la demo.
 - Probar los filtros, la paginación y el cierre del panel lateral con `Escape`.
 - Probar un envío real del formulario y confirmar la fila en Supabase antes de la demo.
