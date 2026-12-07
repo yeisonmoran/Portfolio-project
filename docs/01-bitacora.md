@@ -534,7 +534,7 @@
 
 - La vista `/stack` quedó con exactamente tres tarjetas de tecnologías: React, Node.js y PostgreSQL, cada una con su logo local.
 - `src/data/stack.js` define `FEATURED_TECHNOLOGY_NAMES` y `getFeaturedTechnologies`, que busca esas tres filas en `tech_stack` para conservar la descripción y el icono de la base. Si falta una, completa la sección con las demás tecnologías disponibles.
-- `StackPage` ya no agrupa por categorías ni renderiza el panel de herramientas de IA; mantiene solo el timeline con las 3 experiencias laborales.
-- Se eliminaron los estilos `.tech-groups`, `.tech-group` y `.ai-panel`, que quedaron sin uso en esta vista.
-- La base conserva las 21 tecnologías, 5 experiencias y 4 estudios; la vista muestra 3 tarjetas y 3 experiencias.
-- Verificación: `npm run lint` y `npm run build` sin errores. CSS 46.00 kB y JS 311.80 kB.
+- `StackPage` ya no agrupa por categorías, pero conserva el panel independiente de herramientas de IA con ChatGPT, Gemini API y OpenCode, tal como estaba. El timeline mantiene las 3 experiencias laborales.
+- Se eliminaron solo los estilos `.tech-groups` y `.tech-group`, que quedaron sin uso; los estilos `.ai-panel` se conservaron.
+- La base conserva las 21 tecnologías, 5 experiencias y 4 estudios; la vista muestra 3 tarjetas principales, 3 herramientas de IA y 3 experiencias.
+- Verificación: `npm run lint` y `npm run build` sin errores. CSS 46.52 kB y JS 312.38 kB.

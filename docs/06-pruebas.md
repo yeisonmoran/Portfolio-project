@@ -44,7 +44,7 @@ npm run dev:server
 |---|---|
 | Tres tarjetas de tecnologías (React, Node.js y PostgreSQL) con icono, nombre y descripción | Implementado |
 | Selección desde `tech_stack` con `getFeaturedTechnologies` | Implementado |
-| Herramientas de IA en Stack | Fuera de la vista; la base conserva ChatGPT, Gemini API y OpenCode |
+| Sección independiente de herramientas de IA | Implementado con ChatGPT, Gemini API y OpenCode |
 | Timeline con las 3 experiencias laborales | Implementado; sin estudios ni proyectos personales |
 | Leyenda de tipos | Eliminada; todas las etapas son laborales |
 | Números de etapa generados con el índice de `map()` | Implementado |
@@ -454,11 +454,12 @@ La atribución inicial se corrigió con la información del equipo: Yeison tambi
 | Sección de tecnologías | Exactamente tres tarjetas: React, Node.js y PostgreSQL |
 | Imágenes | `/tech/react.svg`, `/tech/node.svg` y `/tech/postgresql.svg` desde `public/tech/` |
 | Selección de datos | `getFeaturedTechnologies` busca los nombres en `tech_stack` y conserva descripción e icono |
+| Herramientas de IA | Panel conservado con ChatGPT, Gemini API y OpenCode |
 | Timeline | Solo las 3 experiencias laborales: Servicios freelance, Agrícola Himalaya y Suprapack |
-| Fuera de la vista | Herramientas de IA, categorías agrupadas, estudios y proyectos personales |
-| Código eliminado | Estilos `.tech-groups`, `.tech-group` y `.ai-panel`, ya sin uso |
+| Fuera de la vista | Categorías agrupadas, estudios y proyectos personales |
+| Código eliminado | Estilos `.tech-groups` y `.tech-group`, ya sin uso |
 | Base de datos | Conserva 21 tecnologías, 5 experiencias y 4 estudios |
-| Build | CSS 46.00 kB y JS 311.80 kB; `npm run lint` y `npm run build` sin errores |
+| Build | CSS 46.52 kB y JS 312.38 kB; `npm run lint` y `npm run build` sin errores |
 
 ## Pruebas de regresión
 
@@ -477,6 +478,7 @@ Estas pruebas se conservan para repetirlas después de cada cambio. `✓` signif
 
 - ✓ `GET /api/portfolio` entrega las 21 tecnologías y la vista toma solo React, Node.js y PostgreSQL.
 - ✓ Las tres tarjetas muestran su logo local y su descripción.
+- ✓ El panel de IA conserva ChatGPT, Gemini API y OpenCode con sus logos.
 - ✓ El timeline conserva las 3 experiencias laborales y ningún estudio.
 - Pendiente: revisión visual de las tres tarjetas en escritorio y 390 px.
 

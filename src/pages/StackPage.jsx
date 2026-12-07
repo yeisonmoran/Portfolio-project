@@ -24,9 +24,13 @@ export function StackPage() {
   const experiences = portfolio?.experiences ?? []
   const profiles = portfolio?.profiles ?? []
 
-  // La vista muestra tres tarjetas principales y solo las experiencias
-  // laborales. Los proyectos personales y la formación quedan fuera.
+  // La vista muestra tres tarjetas principales, las herramientas de IA y
+  // solo las experiencias laborales. Los proyectos personales y la
+  // formación quedan fuera.
   const featuredTechnologies = getFeaturedTechnologies(techStack)
+  const aiTechnologies = techStack.filter(
+    (technology) => technology.category === 'ai',
+  )
   const workExperiences = experiences.filter(
     (experience) => experience.type === 'work',
   )
@@ -36,7 +40,7 @@ export function StackPage() {
       <SectionHeading
         eyebrow="Stack tecnológico"
         title="Tecnologías y experiencia"
-        description="La base técnica del portafolio: frontend, backend y base de datos, junto con la experiencia laboral que la respalda."
+        description="La base técnica del portafolio: frontend, backend, base de datos e inteligencia artificial, junto con la experiencia laboral que la respalda."
       />
 
       <section className="stack-section" aria-labelledby="stack-title">
@@ -61,6 +65,25 @@ export function StackPage() {
           </div>
         )}
       </section>
+
+      {aiTechnologies.length > 0 && (
+        <section className="ai-panel" aria-labelledby="ai-title">
+          <div className="ai-panel__intro">
+            <span className="eyebrow">Inteligencia artificial</span>
+            <h2 id="ai-title">Herramientas de IA utilizadas</h2>
+            <p>
+              Inteligencia artificial aplicada al desarrollo, al soporte y a la
+              experiencia del portafolio.
+            </p>
+          </div>
+
+          <div className="ai-panel__grid">
+            {aiTechnologies.map((technology) => (
+              <TechnologyCard key={technology.id} technology={technology} />
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="stack-section" aria-labelledby="timeline-title">
         <div className="stack-section__header">

@@ -53,12 +53,13 @@ Muestra el catálogo completo en tarjetas reutilizables. Permite combinar dos fi
 
 ### Stack tecnológico (`/stack`)
 
-Reúne tres tarjetas principales de tecnologías y la experiencia laboral en un timeline.
+Reúne tres tarjetas principales de tecnologías, las herramientas de IA y la experiencia laboral en un timeline.
 
 **Requerimientos de la vista**
 
 - Mostrar exactamente tres tarjetas de tecnologías: React, Node.js y PostgreSQL.
 - Seleccionarlas de `tech_stack` con `getFeaturedTechnologies`, conservando la descripción de la base.
+- Mantener el panel independiente de herramientas de IA con ChatGPT, Gemini API y OpenCode.
 - Usar los logos locales de `public/tech/` y mostrar iniciales si falta un icono.
 - Mostrar un timeline con las 3 experiencias laborales: Servicios freelance, Agrícola Himalaya y Suprapack.
 - Numerar las etapas y renderizar los logros cuando existan.
@@ -315,7 +316,7 @@ El backend se detiene si cierras su terminal; Vite puede seguir respondiendo. Lo
 1. Abrir `http://localhost:5173`.
 2. Verificar que Inicio muestre los dos perfiles y las métricas.
 3. Entrar a Proyectos y probar los filtros, la paginación y el detalle.
-4. Revisar Stack tecnológico: tres tarjetas (React, Node.js y PostgreSQL) con sus logos, 3 experiencias laborales y ninguna sección de estudios.
+4. Revisar Stack tecnológico: tres tarjetas (React, Node.js y PostgreSQL) con sus logos, el panel de IA (ChatGPT, Gemini API y OpenCode), 3 experiencias laborales y ninguna sección de estudios.
 5. Abrir el chat: enviar una pregunta y, en la misma vista, enviar el formulario de contacto con datos válidos.
 6. Confirmar que `/api/health` responda:
 
@@ -354,7 +355,7 @@ No hay framework de tests automatizados. La verificación se documenta en `docs/
 
 ## Datos de muestra
 
-El seed incluye los dos perfiles reales de Yeison Lara y Bayron Daniel Saldana, 20 proyectos de ejemplo, 21 tecnologías y 13 tarjetas de propuesta de valor. La vista Stack muestra solo 3 tarjetas destacadas (React, Node.js y PostgreSQL) de esas 21. También conserva 5 experiencias (3 laborales y 2 proyectos personales) y 4 estudios, pero la vista Stack solo renderiza las 3 experiencias laborales y no muestra estudios. Los proyectos siguen identificados como ejemplos y deben reemplazarse por proyectos reales antes de presentar el portafolio.
+El seed incluye los dos perfiles reales de Yeison Lara y Bayron Daniel Saldana, 20 proyectos de ejemplo, 21 tecnologías y 13 tarjetas de propuesta de valor. La vista Stack muestra solo 3 tarjetas destacadas (React, Node.js y PostgreSQL) de esas 21 y conserva el panel con ChatGPT, Gemini API y OpenCode. También conserva 5 experiencias (3 laborales y 2 proyectos personales) y 4 estudios, pero la vista Stack solo renderiza las 3 experiencias laborales y no muestra estudios. Los proyectos siguen identificados como ejemplos y deben reemplazarse por proyectos reales antes de presentar el portafolio.
 
 En la base actual, los dos perfiles tienen avatar en Supabase Storage y el seed incluye esas URLs. Si un perfil no tuviera foto, la interfaz muestra sus iniciales. En un proyecto de Supabase nuevo hay que subir las imágenes o dejar `avatar_url` en `null`.
 

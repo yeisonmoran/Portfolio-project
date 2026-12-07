@@ -4,7 +4,7 @@
 
 1. **Inicio:** presentar a los dos integrantes, sus avatares y explicar que los datos vienen de Supabase.
 2. **Proyectos:** mostrar los 20 registros, los dos filtros, las 10 tarjetas por página y el sidebar de detalle.
-3. **Stack tecnológico:** explicar las tres tarjetas (React, Node.js y PostgreSQL) y las 3 experiencias laborales.
+3. **Stack tecnológico:** explicar las tres tarjetas (React, Node.js y PostgreSQL), el panel de IA (ChatGPT, Gemini API y OpenCode) y las 3 experiencias laborales.
 4. **Chat de conversación:** hacer una pregunta sobre un proyecto, mostrar que el historial se conserva y enviar el formulario de contacto que está en la misma vista.
 5. **Propuesta de valor:** recorrer servicios, problemas, tecnologías, beneficios, principios y CTA; recordar que el formulario de contacto vive en el chat.
 6. **Documentación:** abrir `docs/` y mostrar la bitácora, el esquema SQL, la matriz de pruebas y la guía del código (`08-guia-del-codigo.md`).
@@ -27,7 +27,7 @@
 | 12. Dos filtros | Categoría y tecnología en `ProjectFilters`, combinados con `filterProjects`. |
 | 13. Sidebar de detalles | `ProjectDetailPanel` con `role="dialog"`, foco inicial, trampa de foco, `Escape` y URL `?proyecto=<slug>`. |
 | 14. Timeline de 3 experiencias | `ExperienceTimeline` en Stack: muestra las 3 experiencias laborales (Servicios freelance, Agrícola Himalaya y Suprapack). Los estudios y proyectos personales no se renderizan. |
-| Stack tecnológico | `StackPage`, `TechnologyCard`, `getFeaturedTechnologies` y los SVG de `public/tech/`; muestra tres tarjetas (React, Node.js y PostgreSQL). |
+| Stack tecnológico | `StackPage`, `TechnologyCard`, `getFeaturedTechnologies` y los SVG de `public/tech/`; muestra tres tarjetas (React, Node.js y PostgreSQL) y el panel de IA. |
 | 15. API de IA | `geminiService` en el backend. |
 | 16. Historial del chat | `chat_sessions` y `chat_messages` en Supabase. |
 | 17. Formulario validado | `ContactForm`, `FormField`, `useContactForm`, `contactValidation` y `POST /api/contact`, dentro de la vista de chat. |
@@ -62,8 +62,8 @@
 ## Aclaraciones antes de presentar
 
 - Los 20 proyectos siguen siendo datos de ejemplo. Decirlo con claridad si el profesor pregunta por alguno.
-- Los datos reales de los dos perfiles, las 3 experiencias laborales, las 21 tecnologías y las 13 propuestas de valor ya están cargados en Supabase. La base conserva estudios y proyectos personales, pero la vista ya no los muestra. De las 21 tecnologías, Stack solo destaca tres tarjetas: React, Node.js y PostgreSQL.
-- Ejecutar `npm --prefix server run db:check` y confirmar: 2 perfiles, 20 proyectos, 5 experiencias, 4 estudios, 21 tecnologías y 13 propuestas. La vista Stack muestra 3 tarjetas de tecnologías, 3 experiencias laborales y ningún estudio.
+- Los datos reales de los dos perfiles, las 3 experiencias laborales, las 21 tecnologías y las 13 propuestas de valor ya están cargados en Supabase. La base conserva estudios y proyectos personales, pero la vista ya no los muestra. De las 21 tecnologías, Stack solo destaca tres tarjetas: React, Node.js y PostgreSQL; las tres de IA (ChatGPT, Gemini API y OpenCode) se mantienen en su panel.
+- Ejecutar `npm --prefix server run db:check` y confirmar: 2 perfiles, 20 proyectos, 5 experiencias, 4 estudios, 21 tecnologías y 13 propuestas. La vista Stack muestra 3 tarjetas de tecnologías, el panel de IA, 3 experiencias laborales y ningún estudio.
 - Revisar Inicio, Proyectos, Stack, Chat y Propuesta de valor en escritorio y a 390 px antes de la demo.
 - Probar los filtros, la paginación y el cierre del panel lateral con `Escape`.
 - Probar un envío real del formulario y confirmar la fila en Supabase antes de la demo.
