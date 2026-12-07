@@ -63,7 +63,7 @@ export function ChatPage() {
       <SectionHeading
         eyebrow="Asistente con IA"
         title="Conversa con el portafolio"
-        description="Pregunta por los proyectos, las tecnologías, la formación o la trayectoria del equipo."
+        description="Pregunta por los proyectos, las tecnologías, la experiencia o la trayectoria del equipo."
       />
 
       <div className="chat-layout">
@@ -170,7 +170,7 @@ export function ChatPage() {
                 </span>
                 <h3>¿Por dónde empezamos?</h3>
                 <p>
-                  Puedo responder sobre los proyectos, el stack, la formación
+                  Puedo responder sobre los proyectos, el stack, la experiencia
                   y las decisiones técnicas de este portafolio. Las respuestas
                   usan únicamente la información del perfil.
                 </p>

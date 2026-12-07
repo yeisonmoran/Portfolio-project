@@ -78,25 +78,6 @@ function formatExperiences(experiences = [], profileNames = new Map()) {
     .join('\n')
 }
 
-function formatEducation(education = [], profileNames = new Map()) {
-  if (education.length === 0) return 'No hay estudios registrados.'
-
-  const statusLabels = {
-    completed: 'completado',
-    in_progress: 'en curso',
-    planned: 'planificado',
-  }
-
-  return education
-    .map((study) => {
-      const status = statusLabels[study.status] ?? study.status
-      const owner = formatOwner(profileNames, study.profileId)
-
-      return `- ${study.degree} — ${study.institution} (${study.period}). Estado: ${status}.${owner} ${study.description ?? ''}`
-    })
-    .join('\n')
-}
-
 function formatTechStack(techStack = []) {
   if (techStack.length === 0) return 'No hay tecnologías registradas.'
 
@@ -151,7 +132,7 @@ Reglas:
 8. Si te preguntan por contacto, usa únicamente los datos públicos de los perfiles.
 9. No solicites ni reveles datos personales sensibles.
 10. Responde en texto plano: no uses Markdown, tablas ni bloques de código.
-11. Cuando una experiencia o un estudio indique "Perfil", atribúyelo a ese integrante y no a la otra persona.
+11. Cuando una experiencia indique "Perfil", atribúyela a ese integrante y no a la otra persona.
 
 INTEGRANTES DEL PORTAFOLIO
 ${formatProfiles(profiles, portfolio?.profile)}
@@ -160,10 +141,12 @@ PROYECTOS
 ${formatProjects(portfolio?.projects)}
 
 EXPERIENCIAS
-${formatExperiences(portfolio?.experiences, profileNames)}
-
-ESTUDIOS
-${formatEducation(portfolio?.education, profileNames)}
+${formatExperiences(
+  (portfolio?.experiences ?? []).filter(
+    (experience) => experience.type === 'work',
+  ),
+  profileNames,
+)}
 
 STACK TECNOLÓGICO
 ${formatTechStack(portfolio?.techStack)}

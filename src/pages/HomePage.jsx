@@ -72,7 +72,6 @@ export function HomePage() {
   const projects = portfolio?.projects ?? []
   const techStack = portfolio?.techStack ?? []
   const experiences = portfolio?.experiences ?? []
-  const education = portfolio?.education ?? []
   const valuePropositions = portfolio?.valuePropositions ?? []
 
   // Con dos o más integrantes el título los une con "&". Si solo hay uno,
@@ -102,6 +101,12 @@ export function HomePage() {
   // En Inicio se muestra una muestra corta del stack; la vista completa
   // está en /stack.
   const previewTechnologies = techStack.slice(0, 10)
+  const workExperiences = experiences.filter(
+    (experience) => experience.type === 'work',
+  )
+  const aiTools = techStack.filter(
+    (technology) => technology.category === 'ai',
+  )
 
   return (
     <div className="page home-page">
@@ -161,11 +166,11 @@ export function HomePage() {
             </div>
             <div>
               <dt>Experiencias</dt>
-              <dd>{experiences.length}</dd>
+              <dd>{workExperiences.length}</dd>
             </div>
             <div>
-              <dt>Estudios</dt>
-              <dd>{education.length}</dd>
+              <dt>Herramientas IA</dt>
+              <dd>{aiTools.length}</dd>
             </div>
           </dl>
         </div>
@@ -282,7 +287,7 @@ export function HomePage() {
               persistencia y la integración de inteligencia artificial.
             </p>
             <Link className="home-section__link" to={ROUTES.stack}>
-              Ver stack y estudios <span aria-hidden="true">→</span>
+              Ver stack tecnológico <span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>

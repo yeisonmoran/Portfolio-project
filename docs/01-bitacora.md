@@ -505,7 +505,18 @@
 - La categoría `ai` pasó de una sola tarjeta (“Diseño de prompts”) a tres herramientas reales: ChatGPT, Gemini API y OpenCode, con iconos nuevos en `public/tech/` y orden 19–21.
 - Se eliminó “Diseño de prompts” de `tech_stack` y se borró `public/tech/prompt.svg`.
 - Se agregó la experiencia laboral “Servicios freelance” (Técnico de soporte TI, 2023 / 2024) a nombre de Yeison, para que el timeline muestre tres experiencias laborales.
-- El orden quedó: 1 Servicios freelance, 2 Agrícola Himalaya, 3 Suprapack, 4 proyecto personal de la API y 5 By Marnin Mokeup. La formación académica se agrega al final, para un total de 9 etapas.
+- El orden quedó: 1 Servicios freelance, 2 Agrícola Himalaya, 3 Suprapack, 4 proyecto personal de la API y 5 By Marnin Mokeup. La formación académica se agregaba al final, para un total de 9 etapas; después la vista se limitó a las 3 experiencias laborales.
 - `seed.sql` reproduce los nuevos conteos; la base live se actualizó con un script temporal que se eliminó después de verificar.
 - `db:check` confirmó 2 perfiles, 20 proyectos, 5 experiencias, 4 estudios, 21 tecnologías y 13 propuestas, con todas las filas atribuidas.
 - Se actualizaron `README.md`, `AGENTS.md` y los documentos 03, 06, 07 y 08 con los nuevos conteos y la atribución de Servicios freelance.
+
+## 2026-12-07 — Stack solo con tecnologías y tres experiencias
+
+- Se eliminó la sección de estudios de `/stack`: la página ahora es solo stack tecnológico, con tecnologías, herramientas de IA y experiencia laboral.
+- El timeline se limita a las 3 experiencias con `type = 'work'`: Servicios freelance, Agrícola Himalaya y Suprapack. Los 2 proyectos personales y los 4 estudios siguen en la base, pero no se renderizan.
+- Se retiraron `StudyCard.jsx`, `buildTimeline`, `EDUCATION_STATUS_LABELS`, la leyenda del timeline y los estilos de estudios y tipos no usados.
+- El menú y el enlace de Inicio pasaron de “Stack y estudios” a “Stack tecnológico”.
+- Inicio reemplazó la métrica “Estudios” por “Herramientas IA” y cuenta solo las 3 experiencias laborales.
+- El contexto del chat ya solo incluye las 3 experiencias laborales; se retiró el bloque de estudios.
+- Verificación: `npm run lint` y `npm run build` sin errores. El CSS bajó a 47.44 kB y el JS a 312.53 kB.
+- `db:check` sigue reportando 5 experiencias y 4 estudios en la base; la interfaz muestra 3 y 0 respectivamente.

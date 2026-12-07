@@ -87,8 +87,8 @@ erDiagram
 |---|---|
 | `profiles` | Los perfiles de los integrantes del portafolio (Yeison y Bayron). |
 | `projects` | Los 20 proyectos del portafolio. |
-| `experiences` | Las 5 experiencias del timeline, diferenciadas por tipo y atribuidas a un integrante. |
-| `education` | Los 4 estudios, atribuidos a un integrante. |
+| `experiences` | Las 5 experiencias almacenadas; la vista Stack solo renderiza las 3 laborales. |
+| `education` | Los 4 estudios almacenados; ya no se renderizan en la interfaz. |
 | `tech_stack` | Tecnologías agrupadas por categoría, con icono SVG. |
 | `value_propositions` | Servicios, problemas, beneficios y principios de la propuesta de valor, agrupados por categoría. |
 | `contact_messages` | Mensajes del formulario con nombre, apellidos, correo, teléfono y descripción del proyecto. |
@@ -99,8 +99,8 @@ erDiagram
 
 - `projects.technologies` y `experiences.achievements` son arreglos de PostgreSQL. Para 20 proyectos es más simple que una tabla de unión; si el catálogo crece, se puede normalizar.
 - `projects.category` solo admite `frontend`, `backend` o `fullstack`.
-- `experiences.type` solo admite `work`, `personal` o `education`. Permite separar experiencia laboral, proyectos personales y formación académica en el timeline.
-- `experiences.profile_id` y `education.profile_id` son claves foráneas obligatorias a `profiles.id`. La API las expone como `profileId`; la vista de Stack muestra el nombre del integrante y el prompt del chat lo usa como contexto. En bases existentes, la migración agrega la columna nullable, rellena las 8 filas históricas conocidas por su organización o descripción y luego aplica `not null`; el seed actual agrega la novena fila (Servicios freelance) ya con su dueño.
+- `experiences.type` solo admite `work`, `personal` o `education`. La vista Stack filtra `work`, así que los proyectos personales y la formación no aparecen en el timeline.
+- `experiences.profile_id` y `education.profile_id` son claves foráneas obligatorias a `profiles.id`. La API las expone como `profileId`; la vista de Stack muestra el nombre del integrante en cada experiencia laboral y el chat recibe solo esas tres etapas. En bases existentes, la migración agrega la columna nullable, rellena las 8 filas históricas conocidas por su organización o descripción y luego aplica `not null`; el seed actual agrega la novena fila (Servicios freelance) ya con su dueño. `education.profile_id` se conserva aunque los estudios ya no se rendericen.
 - `tech_stack.icon` guarda la ruta de un SVG local, por ejemplo `/tech/react.svg`.
 - `value_propositions.category` solo admite `service`, `problem`, `benefit` o `principle`. Permite reutilizar una sola tabla para las secciones de la propuesta de valor sin duplicar contenido.
 - Las filas creadas antes de la fase 6 reciben `principle` durante la migración; el seed actualizado reemplaza los datos de muestra por 13 elementos clasificados.
@@ -137,8 +137,8 @@ erDiagram
 `seed.sql` carga:
 
 - 20 proyectos, identificados como “Proyecto de ejemplo”.
-- 5 experiencias: Servicios freelance, Agrícola Himalaya y By Marnin Mokeup como proyecto personal (Yeison); Suprapack y el proyecto personal de la API (Bayron).
-- 4 estudios: IE Normal Superior la Inmaculada y UNIAJC 7.° (Yeison); Instituto Ser Internacional Diamante y UNIAJC 6.° (Bayron).
+- 5 experiencias almacenadas: Servicios freelance, Agrícola Himalaya y By Marnin Mokeup como proyecto personal (Yeison); Suprapack y el proyecto personal de la API (Bayron). La vista Stack muestra solo Servicios freelance, Agrícola Himalaya y Suprapack.
+- 4 estudios almacenados: IE Normal Superior la Inmaculada y UNIAJC 7.° (Yeison); Instituto Ser Internacional Diamante y UNIAJC 6.° (Bayron). Ya no se renderizan ni se envían al chat.
 - 21 tecnologías, cada una con su icono en `public/tech/`. Las de IA son ChatGPT, Gemini API y OpenCode.
 - 13 tarjetas de propuesta de valor: 4 servicios, 3 problemas, 3 beneficios y 3 principios.
 - Los perfiles reales de Yeison Lara y Bayron Daniel Saldana, con titular, biografía, ubicación, correo, teléfono y enlaces.
@@ -147,7 +147,7 @@ El seed incluye las URLs de las dos fotos alojadas en Supabase Storage. Si un pe
 
 Los proyectos siguen siendo datos de muestra hasta que se reemplacen por proyectos reales.
 
-La atribución por perfil se dedujo del historial de Git y coincide con la biografía de cada integrante; no se alteró el contenido de las filas. Las dos filas de UNIAJC son válidas porque una pertenece a cada integrante. En una base existente, ejecutar `schema.sql` aplica la migración sin tocar los textos. La coincidencia del segundo bachillerato usa “Ser Internacional Diamante” para aceptar tanto la forma del seed como la variante “Institutto” que existe en la base actual.
+La atribución por perfil se dedujo del historial de Git y coincide con la biografía de cada integrante; no se alteró el contenido de las filas. Las dos filas de UNIAJC siguen almacenadas aunque ya no se muestren. En una base existente, ejecutar `schema.sql` aplica la migración sin tocar los textos. La coincidencia del segundo bachillerato usa “Ser Internacional Diamante” para aceptar tanto la forma del seed como la variante “Institutto” que existe en la base actual.
 
 ## Verificación del esquema
 

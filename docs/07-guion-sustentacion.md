@@ -4,7 +4,7 @@
 
 1. **Inicio:** presentar a los dos integrantes, sus avatares y explicar que los datos vienen de Supabase.
 2. **Proyectos:** mostrar los 20 registros, los dos filtros, las 10 tarjetas por página y el sidebar de detalle.
-3. **Stack y estudios:** explicar las categorías, las 5 experiencias, los 4 estudios y el timeline de tres tipos.
+3. **Stack tecnológico:** explicar las categorías, las 21 tecnologías, las herramientas de IA y las 3 experiencias laborales.
 4. **Chat IA:** hacer una pregunta sobre un proyecto y mostrar que el historial se conserva.
 5. **Propuesta de valor:** recorrer servicios, problemas, tecnologías, beneficios y CTA; después provocar un error de validación en el formulario y enviar datos válidos.
 6. **Documentación:** abrir `docs/` y mostrar la bitácora, el esquema SQL, la matriz de pruebas y la guía del código (`08-guia-del-codigo.md`).
@@ -26,8 +26,8 @@
 | 11. 10 por página | `PROJECTS_PER_PAGE` y `paginateItems` en `src/data/projects.js`; `Pagination` en la vista. |
 | 12. Dos filtros | Categoría y tecnología en `ProjectFilters`, combinados con `filterProjects`. |
 | 13. Sidebar de detalles | `ProjectDetailPanel` con `role="dialog"`, foco inicial, trampa de foco, `Escape` y URL `?proyecto=<slug>`. |
-| 14. Timeline de 3 experiencias | `ExperienceTimeline` en Stack: hoy muestra 5 experiencias más los 4 estudios (9 etapas) y distingue los tipos laboral, personal y académico. |
-| Stack tecnológico y estudios | `StackPage`, `TechnologyCard`, `StudyCard` y los SVG de `public/tech/`. |
+| 14. Timeline de 3 experiencias | `ExperienceTimeline` en Stack: muestra las 3 experiencias laborales (Servicios freelance, Agrícola Himalaya y Suprapack). Los estudios y proyectos personales no se renderizan. |
+| Stack tecnológico | `StackPage`, `TechnologyCard` y los SVG de `public/tech/`. |
 | 15. API de IA | `geminiService` en el backend. |
 | 16. Historial del chat | `chat_sessions` y `chat_messages` en Supabase. |
 | 17. Formulario validado | `ContactForm`, `FormField`, `useContactForm`, `contactValidation` y `POST /api/contact`. |
@@ -62,8 +62,8 @@
 ## Aclaraciones antes de presentar
 
 - Los 20 proyectos siguen siendo datos de ejemplo. Decirlo con claridad si el profesor pregunta por alguno.
-- Los datos reales de los dos perfiles, las 5 experiencias, los 4 estudios, las 21 tecnologías y las 13 propuestas de valor ya están cargados en Supabase.
-- Ejecutar `npm --prefix server run db:check` y confirmar: 2 perfiles, 20 proyectos, 5 experiencias, 4 estudios, 21 tecnologías y 13 propuestas.
+- Los datos reales de los dos perfiles, las 3 experiencias laborales, las 21 tecnologías y las 13 propuestas de valor ya están cargados en Supabase. La base conserva estudios y proyectos personales, pero la vista ya no los muestra.
+- Ejecutar `npm --prefix server run db:check` y confirmar: 2 perfiles, 20 proyectos, 5 experiencias, 4 estudios, 21 tecnologías y 13 propuestas. La vista Stack muestra 3 experiencias laborales y ningún estudio.
 - Revisar Inicio, Proyectos, Stack, Chat y Propuesta de valor en escritorio y a 390 px antes de la demo.
 - Probar los filtros, la paginación y el cierre del panel lateral con `Escape`.
 - Probar un envío real del formulario y confirmar la fila en Supabase antes de la demo.
@@ -73,5 +73,5 @@
 - No mostrar claves en pantalla ni en el repositorio.
 - Tener preparada una pregunta de ejemplo para el chat.
 - Si la base aún no tiene `profile_id`, ejecutar `server/db/schema.sql` en Supabase antes de la demo y repetir `db:check`.
-- Si preguntan de quién es cada etapa del timeline: cada experiencia y estudio tiene `profile_id`; la vista muestra el badge con el nombre y el asistente también lo usa. Yeison aparece en Agrícola Himalaya, By Marnin Mokeup (proyecto personal), IE Normal Superior la Inmaculada y UNIAJC 7.°; Bayron en Suprapack, el proyecto personal de la API, Instituto Ser Internacional Diamante y UNIAJC 6.°. Las dos filas de UNIAJC son válidas porque una pertenece a cada integrante.
+- Si preguntan de quién es cada etapa del timeline: cada experiencia laboral tiene `profile_id`; la vista muestra el badge con el nombre y el asistente también lo usa. Yeison aparece en Servicios freelance y Agrícola Himalaya; Bayron en Suprapack. Los estudios y proyectos personales siguen en la base, pero no se muestran.
 - Varias descripciones de `value_propositions` están en primera persona porque vienen de la base; la interfaz habla en plural. Se puede mencionar como mejora pendiente.

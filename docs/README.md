@@ -18,11 +18,11 @@ Esta carpeta registra el proceso de desarrollo y las decisiones técnicas del po
 - Fase 0: arquitectura aprobada.
 - Fase 1: estructura, documentación, esquema SQL, backend mínimo y frontend base.
 - Fase 2: layout visual compartido con Header, Navbar, Footer y MainLayout responsive.
-- Fase 3: vista de stack, estudios y timeline de tres tipos de experiencia.
+- Fase 3: vista de stack tecnológico con timeline de experiencia laboral; los estudios se retiraron después.
 - Fase 4: chat con IA, historial en Supabase y errores controlados; verificado con Gemini real.
 - Fase 5: formulario de contacto validado en React y Express, `POST /api/contact` y columnas `last_name` y `phone`; inserción real verificada.
 - Fase 6: vista de propuesta de valor con servicios, problemas, tecnologías, beneficios, CTA y principios.
 - Fase 7: Inicio con hero y contenido del portafolio, explorador de proyectos con dos filtros, paginación y panel lateral; además, `db:check` para verificar Supabase.
-- Fase 8: dos perfiles reales, avatares en Supabase Storage, 5 experiencias, 4 estudios y verificación de la interfaz completa (chat persistente, contacto y menú móvil).
+- Fase 8: dos perfiles reales, avatares en Supabase Storage, 21 tecnologías, 3 experiencias laborales visibles y verificación de la interfaz completa (chat persistente, contacto y menú móvil).
 - Fase 9 (guía): `08-guia-del-codigo.md` explica el código para la sustentación.
 - Próximo paso: reemplazar los 20 proyectos de ejemplo, revisar el modo oscuro y configurar `CLIENT_ORIGIN` y `VITE_API_URL` para producción.

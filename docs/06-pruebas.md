@@ -38,16 +38,15 @@ npm run dev:server
 | Oxlint sin errores ni advertencias | Correcto |
 | Build de producción | Correcto |
 
-## Fase 3 — Stack, estudios y timeline
+## Fase 3 — Stack tecnológico y timeline
 
 | Prueba | Resultado |
 |---|---|
 | Tarjetas de tecnologías con icono, nombre y descripción | Implementado |
 | Agrupación por frontend, backend y herramientas | Implementado |
 | Sección independiente de herramientas de IA | Implementado |
-| Tarjeta de estudios con periodo, estado y descripción | Implementado |
-| Timeline con experiencias y tipos diferenciados | Implementado; hoy tiene 5 experiencias y 4 estudios |
-| Leyenda de tipos laboral, personal y académico | Implementado |
+| Timeline con las 3 experiencias laborales | Implementado; sin estudios ni proyectos personales |
+| Leyenda de tipos | Eliminada; todas las etapas son laborales |
 | Números de etapa generados con el índice de `map()` | Implementado |
 | Logros opcionales renderizados con un segundo `map()` | Implementado |
 | Diseño responsive de tarjetas y timeline | Correcto en 390 px (fase 8) |
@@ -416,11 +415,24 @@ La atribución inicial se corrigió con la información del equipo: Yeison tambi
 | `tech_stack` de IA | ChatGPT (19), Gemini API (20) y OpenCode (21); se eliminó “Diseño de prompts” |
 | Iconos | `public/tech/chatgpt.svg` y `public/tech/opencode.svg`; se eliminó `prompt.svg` |
 | Experiencias laborales | 3: Servicios freelance, Agrícola Himalaya y Suprapack |
-| Timeline | 9 etapas: 3 laborales, 2 personales y 4 académicas; orden 1–5 para experiencias y formación al final |
+| Timeline | En la primera iteración se ordenaron 9 etapas; después se limitó a las 3 experiencias laborales y se retiraron los estudios |
 | Atribución | Servicios freelance pertenece a Yeison (`profile_id = 1`); las demás filas conservan su dueño |
 | `db:check` | 2 perfiles, 20 proyectos, 5 experiencias, 4 estudios, 21 tecnologías y 13 propuestas |
 | Aplicación en Supabase | Script temporal insertó ChatGPT, OpenCode y Servicios freelance, actualizó Gemini API y el orden; se eliminó después de verificar |
 | Seed | Reproduce los mismos conteos y el mismo orden para una base nueva |
+
+## Ajuste de Stack: solo tecnologías y tres experiencias — 2026-12-07
+
+| Prueba | Resultado |
+|---|---|
+| Sección de estudios | Eliminada de `StackPage`; ya no se importa `StudyCard` ni se lee `education` en la vista |
+| Timeline | Solo se pasan las experiencias con `type === 'work'`: Servicios freelance, Agrícola Himalaya y Suprapack |
+| Navegación | El menú y el enlace de Inicio dicen “Stack tecnológico” |
+| Inicio | Métricas: 20 proyectos, 21 tecnologías, 3 experiencias y 3 herramientas de IA; se retiró “Estudios” |
+| Chat | El contexto del asistente incluye solo las 3 experiencias laborales; se retiró el bloque de estudios |
+| Código eliminado | `StudyCard.jsx`, `buildTimeline`, `EDUCATION_STATUS_LABELS`, la leyenda del timeline y los estilos de estudios y tipos no usados |
+| Base de datos | Conserva 5 experiencias y 4 estudios; la interfaz muestra 3 experiencias y 0 estudios |
+| Build | CSS 47.44 kB y JS 312.53 kB; `npm run lint` y `npm run build` sin errores |
 
 ## Pruebas de regresión
 

@@ -1,5 +1,4 @@
 import { ExperienceTimeline } from '../components/stack/ExperienceTimeline.jsx'
-import { StudyCard } from '../components/stack/StudyCard.jsx'
 import { TechnologyCard } from '../components/stack/TechnologyCard.jsx'
 import { Badge } from '../components/ui/Badge.jsx'
 import {
@@ -11,7 +10,6 @@ import { SectionHeading } from '../components/ui/SectionHeading.jsx'
 import {
   TECH_CATEGORY_META,
   TECH_CATEGORY_ORDER,
-  buildTimeline,
 } from '../data/stack.js'
 import { usePortfolio } from '../hooks/usePortfolio.js'
 
@@ -19,7 +17,7 @@ export function StackPage() {
   const { portfolio, status, error, reload } = usePortfolio()
 
   if (status === 'loading') {
-    return <Loader label="Cargando stack y estudios..." />
+    return <Loader label="Cargando stack tecnológico..." />
   }
 
   if (status === 'error') {
@@ -27,13 +25,14 @@ export function StackPage() {
   }
 
   const techStack = portfolio?.techStack ?? []
-  const education = portfolio?.education ?? []
   const experiences = portfolio?.experiences ?? []
   const profiles = portfolio?.profiles ?? []
 
-  // La formación de la tabla education se incorpora al timeline mediante una
-  // función pura para no repetir la mezcla dentro del componente.
-  const timelineExperiences = buildTimeline(experiences, education)
+  // La vista muestra solo las experiencias laborales. Los proyectos
+  // personales y la formación quedan fuera de este stack.
+  const workExperiences = experiences.filter(
+    (experience) => experience.type === 'work',
+  )
 
   const groups = TECH_CATEGORY_ORDER.map((category) => ({
     key: category,
@@ -50,9 +49,9 @@ export function StackPage() {
   return (
     <section className="page stack-page">
       <SectionHeading
-        eyebrow="Stack y estudios"
-        title="Tecnologías, formación y trayectoria"
-        description="Herramientas del equipo, formación académica y la trayectoria que explica cómo llegamos hasta aquí."
+        eyebrow="Stack tecnológico"
+        title="Tecnologías y experiencia"
+        description="Herramientas de soporte, desarrollo, datos e inteligencia artificial, respaldadas por experiencia laboral real."
       />
 
       <section className="stack-section" aria-labelledby="stack-title">
@@ -111,44 +110,17 @@ export function StackPage() {
         </section>
       )}
 
-      <section className="stack-section" aria-labelledby="studies-title">
-        <div className="stack-section__header">
-          <div>
-            <span className="eyebrow">Estudios</span>
-            <h2 id="studies-title">Formación académica</h2>
-          </div>
-          <p>La formación académica de los integrantes del equipo.</p>
-        </div>
-
-        {education.length === 0 ? (
-          <EmptyState title="Muy pronto habrá estudios publicados." />
-        ) : (
-          <div className="study-grid">
-            {education.map((study) => (
-              <StudyCard
-                key={study.id}
-                study={study}
-                profiles={profiles}
-              />
-            ))}
-          </div>
-        )}
-      </section>
-
       <section className="stack-section" aria-labelledby="timeline-title">
         <div className="stack-section__header">
           <div>
-            <span className="eyebrow">Trayectoria</span>
-            <h2 id="timeline-title">Tres tipos de experiencia</h2>
+            <span className="eyebrow">Experiencia</span>
+            <h2 id="timeline-title">Experiencia laboral</h2>
           </div>
-          <p>
-            Experiencia laboral, proyectos propios y formación académica de cada
-            integrante.
-          </p>
+          <p>La experiencia laboral que respalda cada herramienta del stack.</p>
         </div>
 
         <ExperienceTimeline
-          experiences={timelineExperiences}
+          experiences={workExperiences}
           profiles={profiles}
         />
       </section>

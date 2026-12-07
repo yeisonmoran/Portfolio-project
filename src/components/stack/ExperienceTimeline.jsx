@@ -1,7 +1,4 @@
-import {
-  EXPERIENCE_TYPE_META,
-  EXPERIENCE_TYPE_ORDER,
-} from '../../data/stack.js'
+import { EXPERIENCE_TYPE_META } from '../../data/stack.js'
 import { EmptyState } from '../ui/Feedback.jsx'
 import { ProfileBadge } from '../ui/ProfileBadge.jsx'
 
@@ -12,18 +9,6 @@ export function ExperienceTimeline({ experiences = [], profiles = [] }) {
 
   return (
     <div className="timeline-wrapper">
-      <ul className="timeline-legend" aria-label="Tipos de experiencia">
-        {EXPERIENCE_TYPE_ORDER.map((type) => (
-          <li
-            className={`timeline-legend__item timeline-legend__item--${type}`}
-            key={type}
-          >
-            <span className="timeline-legend__dot" aria-hidden="true" />
-            {EXPERIENCE_TYPE_META[type].label}
-          </li>
-        ))}
-      </ul>
-
       <ol className="timeline">
         {experiences.map((experience, index) => {
           const type = EXPERIENCE_TYPE_META[experience.type]
