@@ -434,18 +434,18 @@ La atribución inicial se corrigió con la información del equipo: Yeison tambi
 | Base de datos | Conserva 5 experiencias y 4 estudios; la interfaz muestra 3 experiencias y 0 estudios |
 | Build | CSS 47.44 kB y JS 312.53 kB; `npm run lint` y `npm run build` sin errores |
 
-## Formulario movido a la vista de chat — 2026-12-07
+## Bloque de contacto movido a la vista de chat — 2026-12-07
 
 | Prueba | Resultado |
 |---|---|
 | Navegación | “Chat IA” se reemplazó por “Chat”; la página se identifica como “Chat de conversación” |
-| Vista `/chat` | Contiene la conversación con el asistente, el compositor y el formulario de contacto (`#contacto`) |
-| Vista `/propuesta-de-valor` | Ya no renderiza `ContactForm`; conserva servicios, problemas, tecnologías, beneficios, principios y CTA |
+| Vista `/chat` | Contiene la conversación con el asistente y el bloque completo de contacto (introducción “Hablemos de tu proyecto” + formulario) bajo `#contacto` |
+| Vista `/propuesta-de-valor` | Ya no renderiza `ContactForm` ni el bloque de contacto; conserva servicios, problemas, tecnologías, beneficios, principios y CTA |
 | Principios de trabajo | Se movieron a una sección propia (`ValueSection` con `tone="principle"`) |
 | Enlaces | Inicio, header, `ValueCta` y `ValueSpotlight` apuntan a `/chat#contacto` |
 | Anclas | `MainLayout` hace scroll a la sección cuando la URL trae `hash` |
-| CSS | Se retiraron los estilos del bloque de contacto de la propuesta de valor y se conservaron los del formulario |
-| Build | CSS 46.15 kB y JS 312.02 kB; `npm run lint` y `npm run build` sin errores |
+| CSS | El bloque de contacto se reutiliza en la vista de chat; se retiraron los estilos que quedaron sin uso en la propuesta de valor |
+| Build | CSS 46.78 kB y JS 312.57 kB; `npm run lint` y `npm run build` sin errores |
 
 ## Pruebas de regresión
 

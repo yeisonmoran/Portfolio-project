@@ -87,7 +87,7 @@ ChatPage
   → ChatContext actualiza la interfaz
 ```
 
-El frontend solo guarda un identificador anónimo de sesión (`sessionId`) en `localStorage`. El historial real vive en la tabla `chat_messages`. La misma vista renderiza `ContactForm` debajo de la conversación.
+El frontend solo guarda un identificador anónimo de sesión (`sessionId`) en `localStorage`. El historial real vive en la tabla `chat_messages`. La misma vista renderiza el bloque completo de contacto (introducción y `ContactForm`) debajo de la conversación.
 
 ## Flujo de la propuesta de valor
 

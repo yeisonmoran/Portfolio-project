@@ -62,8 +62,8 @@ export function ChatPage() {
   return (
     <section className="page chat-page">
       <SectionHeading
-        eyebrow="Chat de conversación"
-        title="Conversa con el portafolio"
+        eyebrow="Asistente y contacto"
+        title="Chat de conversación"
         description="Conversa con el asistente sobre los proyectos, las tecnologías y la experiencia del equipo, o cuéntanos tu proyecto en el formulario de contacto."
       />
 
@@ -224,7 +224,22 @@ export function ChatPage() {
         </div>
 
         <div id="contacto" className="chat-contact">
-          <ContactForm />
+          <section
+            className="contact-layout"
+            aria-labelledby="chat-contact-title"
+          >
+            <div className="contact-intro">
+              <span className="eyebrow">Contacto</span>
+              <h2 id="chat-contact-title">Hablemos de tu proyecto</h2>
+              <p className="contact-intro__lead">
+                Cuéntanos qué necesitas y qué problema quieres resolver. Con esa
+                información podemos proponerte un alcance inicial. También puedes
+                usar la conversación de arriba para conocer mejor el portafolio.
+              </p>
+            </div>
+
+            <ContactForm />
+          </section>
         </div>
       </div>
     </section>

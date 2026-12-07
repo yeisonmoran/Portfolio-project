@@ -521,11 +521,11 @@
 - Verificación: `npm run lint` y `npm run build` sin errores. El CSS bajó a 47.44 kB y el JS a 312.53 kB.
 - `db:check` sigue reportando 5 experiencias y 4 estudios en la base; la interfaz muestra 3 y 0 respectivamente.
 
-## 2026-12-07 — Formulario de contacto en la vista de chat
+## 2026-12-07 — Formulario y bloque de contacto en la vista de chat
 
 - La vista `/chat` dejó de llamarse “Chat IA”: el menú ahora dice “Chat” y la página se presenta como “Chat de conversación”.
-- `ContactForm` se movió de `ValuePropositionPage` a `ChatPage`; ahora la conversación y el formulario comparten la misma vista, con el ancla `#contacto`.
-- `ValuePropositionPage` ya no importa ni renderiza el formulario. Los principios de trabajo pasaron a una sección propia (`ValueSection` con `tone="principle"`).
+- El bloque completo de contacto (introducción “Hablemos de tu proyecto” y `ContactForm`) se movió de `ValuePropositionPage` a `ChatPage`; ahora la conversación y el formulario comparten la misma vista, con el ancla `#contacto`.
+- `ValuePropositionPage` ya no importa ni renderiza el formulario ni la introducción de contacto. Los principios de trabajo pasaron a una sección propia (`ValueSection` con `tone="principle"`).
 - Los enlaces del header, Inicio, `ValueCta` y `ValueSpotlight` apuntan a `/chat#contacto`; `MainLayout` hace scroll a la sección cuando la URL trae `hash`.
-- Se retiraron los estilos del bloque de contacto de la propuesta de valor (`contact-layout`, `contact-intro`, `value-list`, `value-card`) y se conservaron los del formulario.
-- Verificación: `npm run lint` y `npm run build` sin errores. CSS 46.15 kB y JS 312.02 kB.
+- Se conservaron los estilos del bloque de contacto y del formulario, ahora dentro de la vista de chat.
+- Verificación: `npm run lint` y `npm run build` sin errores. CSS 46.78 kB y JS 312.57 kB.

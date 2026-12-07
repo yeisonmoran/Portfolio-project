@@ -82,7 +82,7 @@ Permite conversar con un asistente que responde con el contenido del portafolio 
 - Mantener la conversación al navegar entre rutas.
 - Permitir reintentar un mensaje fallido y limpiar el historial con confirmación.
 - Mostrar sugerencias cuando la conversación está vacía y errores controlados si faltan credenciales o falla la red.
-- Incluir el formulario de contacto debajo de la conversación, con el ancla `#contacto` para los enlaces externos.
+- Incluir el bloque completo de contacto (introducción y formulario) debajo de la conversación, con el ancla `#contacto` para los enlaces externos.
 
 #### Formulario de contacto
 

@@ -83,7 +83,7 @@ Los archivos de contexto están separados de los componentes para que el recarga
 | `src/pages/ProjectsPage.jsx` | Filtros, paginación y panel de detalle. |
 | `src/pages/StackPage.jsx` | Tecnologías, herramientas de IA y timeline con badges por perfil. |
 | `src/components/ui/ProfileBadge.jsx` | Nombre del integrante dueño de una etapa laboral. |
-| `src/pages/ChatPage.jsx` | Conversación con el asistente y formulario de contacto. |
+| `src/pages/ChatPage.jsx` | Conversación con el asistente y bloque completo de contacto. |
 | `src/pages/ValuePropositionPage.jsx` | Servicios, problemas, beneficios y principios; sin formulario. |
 | `src/components/projects/ProjectDetailPanel.jsx` | Panel lateral accesible con foco atrapado. |
 | `src/components/chat/ChatComposer.jsx` | Campo de texto, Enter para enviar y contador. |
