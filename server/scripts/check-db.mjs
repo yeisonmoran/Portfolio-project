@@ -38,7 +38,9 @@ function fail(message) {
 function printSetupHelp() {
   console.error('Revisa server/.env y ejecuta el SQL en Supabase:')
   console.error('  1. server/db/schema.sql')
-  console.error('  2. server/db/seed.sql')
+  console.error(
+    '  2. server/db/seed.sql solo en una base nueva: borra y reemplaza los datos existentes.',
+  )
 }
 
 if (!env.hasSupabase || !supabase) {
@@ -116,7 +118,7 @@ for (const table of ['experiences', 'education']) {
 
 if (hasErrors) {
   fail(
-    'La base de datos no tiene el esquema esperado. Ejecuta schema.sql y seed.sql actualizados.',
+    'La base de datos no tiene el esquema esperado. Ejecuta server/db/schema.sql en el SQL Editor de Supabase.',
   )
   printSetupHelp()
   process.exit(1)
