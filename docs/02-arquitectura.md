@@ -74,7 +74,8 @@ PortfolioContext
 ## Flujo del chat
 
 ```text
-ChatComposer
+ChatPage
+  → ChatComposer
   → ChatContext
   → chatService
   → POST /api/chat
@@ -86,7 +87,7 @@ ChatComposer
   → ChatContext actualiza la interfaz
 ```
 
-El frontend solo guarda un identificador anónimo de sesión (`sessionId`) en `localStorage`. El historial real vive en la tabla `chat_messages`.
+El frontend solo guarda un identificador anónimo de sesión (`sessionId`) en `localStorage`. El historial real vive en la tabla `chat_messages`. La misma vista renderiza `ContactForm` debajo de la conversación.
 
 ## Flujo de la propuesta de valor
 
@@ -99,7 +100,6 @@ Supabase (value_propositions + tech_stack)
   → ValueSection + ValueCard
   → ValueTechSection
   → ValueCta
-  → ContactForm
 ```
 
 `value_propositions.category` separa servicios, problemas, beneficios y principios. Las tecnologías se reutilizan del stack general; el footer sigue siendo el componente compartido de `MainLayout`.

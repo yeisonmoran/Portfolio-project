@@ -1,3 +1,6 @@
+import { Link } from 'react-router-dom'
+import { ROUTES } from '../../data/navigation.js'
+
 export function ValueSpotlight() {
   return (
     <section
@@ -18,9 +21,12 @@ export function ValueSpotlight() {
           <a className="button button--primary" href="#servicios">
             Explorar servicios
           </a>
-          <a className="button button--secondary" href="#contacto">
+          <Link
+            className="button button--secondary"
+            to={`${ROUTES.chat}#contacto`}
+          >
             Hablemos
-          </a>
+          </Link>
         </div>
       </div>
 

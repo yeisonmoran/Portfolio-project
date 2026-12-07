@@ -33,7 +33,7 @@ Presenta a los dos integrantes con su foto o sus iniciales, un resumen de las m�
 - Cargar los datos desde Supabase a través de `GET /api/portfolio`.
 - Mostrar métricas de proyectos, tecnologías, experiencias laborales y herramientas de IA.
 - Reutilizar `ProjectCard` para los proyectos destacados y enlazar al detalle con `?proyecto=<slug>`.
-- Mostrar una muestra del stack, máximo tres servicios y botones hacia Proyectos, Chat y Contacto.
+- Mostrar una muestra del stack, máximo tres servicios y botones hacia Proyectos y Chat (con el formulario de contacto).
 - Mostrar estados de carga y error con opción de reintentar.
 
 ### Proyectos (`/proyectos`)
@@ -68,9 +68,9 @@ Reúne las tecnologías, las herramientas de IA y la experiencia laboral. Las te
 
 > Atribución: Yeison Lara aparece en Servicios freelance y Agrícola Himalaya; Bayron Daniel Saldana aparece en Suprapack. El timeline deja fuera los proyectos personales y los estudios, aunque sus filas siguen en la base de datos.
 
-### Chat IA (`/chat`)
+### Chat de conversación (`/chat`)
 
-Permite conversar con un asistente que responde con el contenido del portafolio. La conversación se guarda en Supabase y se recupera al volver a la vista.
+Permite conversar con un asistente que responde con el contenido del portafolio y, en la misma vista, enviar el formulario de contacto. La conversación se guarda en Supabase y se recupera al volver a la vista.
 
 **Requerimientos de la vista**
 
@@ -82,19 +82,7 @@ Permite conversar con un asistente que responde con el contenido del portafolio.
 - Mantener la conversación al navegar entre rutas.
 - Permitir reintentar un mensaje fallido y limpiar el historial con confirmación.
 - Mostrar sugerencias cuando la conversación está vacía y errores controlados si faltan credenciales o falla la red.
-
-### Propuesta de valor (`/propuesta-de-valor`)
-
-Presenta los servicios, los problemas que resuelve el equipo, las tecnologías, los beneficios, un CTA y el formulario de contacto.
-
-**Requerimientos de la vista**
-
-- Agrupar `value_propositions` por `category`: `service`, `problem`, `benefit` y `principle`.
-- Mostrar 4 servicios, 3 problemas, 3 beneficios y 3 principios.
-- Mostrar las 21 tecnologías de `tech_stack` agrupadas por área.
-- Reutilizar `ValueSection`, `ValueCard` y `ValueTechSection` para no duplicar la presentación.
-- Incluir un CTA y una sección de contacto con los principios de trabajo.
-- Validar el formulario en React y repetir la validación en Express antes de guardar.
+- Incluir el formulario de contacto debajo de la conversación, con el ancla `#contacto` para los enlaces externos.
 
 #### Formulario de contacto
 
@@ -110,6 +98,19 @@ Solicita nombre, apellidos, correo, teléfono y descripción del proyecto. React
 - Mostrar los errores junto a cada campo, con `aria-invalid`, `aria-describedby` y `role="alert"`.
 - Enfocar el primer campo inválido y no llamar a la API si hay errores.
 - Mostrar la confirmación solo después de un `201` y conservar los datos si falla el envío.
+
+### Propuesta de valor (`/propuesta-de-valor`)
+
+Presenta los servicios, los problemas que resuelve el equipo, las tecnologías, los beneficios, los principios de trabajo y un CTA.
+
+**Requerimientos de la vista**
+
+- Agrupar `value_propositions` por `category`: `service`, `problem`, `benefit` y `principle`.
+- Mostrar 4 servicios, 3 problemas, 3 beneficios y 3 principios.
+- Mostrar las 21 tecnologías de `tech_stack` agrupadas por área.
+- Reutilizar `ValueSection`, `ValueCard` y `ValueTechSection` para no duplicar la presentación.
+- Incluir un CTA que lleva al formulario de contacto del chat.
+- No incluir el formulario de contacto: vive en la vista de chat.
 
 ### Página 404 (`*`)
 
@@ -154,10 +155,10 @@ Cualquier ruta desconocida muestra un mensaje claro y un enlace para volver al i
 - `npm --prefix server run db:check` verifica las tablas, las columnas agregadas, la atribución completa y los conteos.
 - El backend usa la secret key; el navegador nunca consulta Supabase directamente.
 
-### Chat con IA
+### Chat de conversación
 
 - Gemini responde con un prompt construido a partir del portafolio.
-- El prompt incluye el nombre del integrante al que pertenece cada experiencia y estudio.
+- El prompt incluye el nombre del integrante al que pertenece cada experiencia laboral.
 - El backend envía los últimos 16 mensajes como contexto.
 - La conversación se guarda en `chat_sessions` y `chat_messages`.
 - La interfaz conserva la sesión con un UUID anónimo en `localStorage`.
@@ -315,9 +316,8 @@ El backend se detiene si cierras su terminal; Vite puede seguir respondiendo. Lo
 2. Verificar que Inicio muestre los dos perfiles y las métricas.
 3. Entrar a Proyectos y probar los filtros, la paginación y el detalle.
 4. Revisar Stack tecnológico: 21 tecnologías, 3 experiencias laborales y ninguna sección de estudios.
-5. Abrir el chat y enviar una pregunta.
-6. Enviar el formulario de contacto con datos válidos.
-7. Confirmar que `/api/health` responda:
+5. Abrir el chat: enviar una pregunta y, en la misma vista, enviar el formulario de contacto con datos válidos.
+6. Confirmar que `/api/health` responda:
 
 ```json
 {

@@ -14,6 +14,6 @@ export const NAV_ITEMS = [
   { label: 'Inicio', to: ROUTES.home },
   { label: 'Proyectos', to: ROUTES.projects },
   { label: 'Stack tecnológico', to: ROUTES.stack },
-  { label: 'Chat IA', to: ROUTES.chat },
+  { label: 'Chat', to: ROUTES.chat },
   { label: 'Propuesta de valor', to: ROUTES.value },
 ]

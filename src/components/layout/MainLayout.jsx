@@ -6,11 +6,22 @@ import { Footer } from './Footer.jsx'
 import { Header } from './Header.jsx'
 
 export function MainLayout() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
 
   useEffect(() => {
+    // Si la ruta trae un ancla (por ejemplo /chat#contacto), se lleva el foco
+    // visual a esa sección; si no, se vuelve al inicio de la página.
+    if (hash) {
+      const target = document.getElementById(hash.slice(1))
+
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        return
+      }
+    }
+
     window.scrollTo(0, 0)
-  }, [pathname])
+  }, [pathname, hash])
 
   return (
     <div className="site-shell">

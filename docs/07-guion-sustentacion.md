@@ -5,8 +5,8 @@
 1. **Inicio:** presentar a los dos integrantes, sus avatares y explicar que los datos vienen de Supabase.
 2. **Proyectos:** mostrar los 20 registros, los dos filtros, las 10 tarjetas por página y el sidebar de detalle.
 3. **Stack tecnológico:** explicar las categorías, las 21 tecnologías, las herramientas de IA y las 3 experiencias laborales.
-4. **Chat IA:** hacer una pregunta sobre un proyecto y mostrar que el historial se conserva.
-5. **Propuesta de valor:** recorrer servicios, problemas, tecnologías, beneficios y CTA; después provocar un error de validación en el formulario y enviar datos válidos.
+4. **Chat de conversación:** hacer una pregunta sobre un proyecto, mostrar que el historial se conserva y enviar el formulario de contacto que está en la misma vista.
+5. **Propuesta de valor:** recorrer servicios, problemas, tecnologías, beneficios, principios y CTA; recordar que el formulario de contacto vive en el chat.
 6. **Documentación:** abrir `docs/` y mostrar la bitácora, el esquema SQL, la matriz de pruebas y la guía del código (`08-guia-del-codigo.md`).
 
 ## Relación con los requisitos
@@ -30,7 +30,7 @@
 | Stack tecnológico | `StackPage`, `TechnologyCard` y los SVG de `public/tech/`. |
 | 15. API de IA | `geminiService` en el backend. |
 | 16. Historial del chat | `chat_sessions` y `chat_messages` en Supabase. |
-| 17. Formulario validado | `ContactForm`, `FormField`, `useContactForm`, `contactValidation` y `POST /api/contact`. |
+| 17. Formulario validado | `ContactForm`, `FormField`, `useContactForm`, `contactValidation` y `POST /api/contact`, dentro de la vista de chat. |
 | 18. Propuesta de valor | `ValuePropositionPage`, `ValueSection`, `ValueCard`, `ValueTechSection` y `ValueCta`. |
 | Dos perfiles | `profiles` con Yeison Lara y Bayron Daniel Saldana; `HomePage` los muestra con avatar o iniciales. |
 

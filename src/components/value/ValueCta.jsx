@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { ROUTES } from '../../data/navigation.js'
 
 export function ValueCta() {
   return (
@@ -15,9 +16,12 @@ export function ValueCta() {
       </div>
 
       <div className="value-cta__actions">
-        <a className="button button--primary" href="#contacto">
+        <Link
+          className="button button--primary"
+          to={`${ROUTES.chat}#contacto`}
+        >
           Hablemos de tu proyecto
-        </a>
+        </Link>
         <Link className="button button--secondary" to="/proyectos">
           Ver proyectos
         </Link>

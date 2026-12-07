@@ -128,7 +128,7 @@ export function HomePage() {
             </Link>
             <Link
               className="button button--secondary"
-              to={`${ROUTES.value}#contacto`}
+              to={`${ROUTES.chat}#contacto`}
             >
               Hablemos
             </Link>
@@ -369,12 +369,12 @@ export function HomePage() {
         <div className="home-cta__actions">
           <Link
             className="button button--primary"
-            to={`${ROUTES.value}#contacto`}
+            to={`${ROUTES.chat}#contacto`}
           >
             Cuéntanos tu proyecto
           </Link>
           <Link className="button button--secondary" to={ROUTES.chat}>
-            Probar el asistente IA
+            Abrir la conversación
           </Link>
         </div>
       </section>

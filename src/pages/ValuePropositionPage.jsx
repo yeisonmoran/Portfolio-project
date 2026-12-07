@@ -1,4 +1,3 @@
-import { ContactForm } from '../components/contact/ContactForm.jsx'
 import { ValueCta } from '../components/value/ValueCta.jsx'
 import { ValueSection } from '../components/value/ValueSection.jsx'
 import { ValueSpotlight } from '../components/value/ValueSpotlight.jsx'
@@ -80,46 +79,21 @@ export function ValuePropositionPage() {
               tone="benefit"
             />
           )}
+
+          {principles.length > 0 && (
+            <ValueSection
+              id="principios"
+              eyebrow="Principios"
+              title="Cómo trabajamos"
+              description="Criterios que aplicamos en cada proyecto, desde la primera conversación hasta la entrega."
+              items={principles}
+              tone="principle"
+            />
+          )}
         </>
       )}
 
       <ValueCta />
-
-      <section
-        id="contacto"
-        className="contact-layout value-contact"
-        aria-labelledby="value-contact-title"
-      >
-        <div className="contact-intro">
-          <span className="eyebrow">Contacto</span>
-          <h2 id="value-contact-title">Hablemos de tu proyecto</h2>
-          <p className="contact-intro__lead">
-            Cuéntanos qué necesitas y qué problema quieres resolver. Con esa
-            información podemos proponerte un alcance inicial.
-          </p>
-
-          {principles.length > 0 && (
-            <div className="contact-intro__principles">
-              <h3>Principios de trabajo</h3>
-              <ol className="value-list" aria-label="Principios de trabajo">
-                {principles.map((principle, index) => (
-                  <li className="value-card" key={principle.id}>
-                    <span className="value-card__number" aria-hidden="true">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                    <div>
-                      <h4>{principle.title}</h4>
-                      <p>{principle.description}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          )}
-        </div>
-
-        <ContactForm />
-      </section>
     </section>
   )
 }

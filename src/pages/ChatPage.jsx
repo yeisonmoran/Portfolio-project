@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ChatComposer } from '../components/chat/ChatComposer.jsx'
 import { ChatMessageList } from '../components/chat/ChatMessageList.jsx'
 import { ChatTypingIndicator } from '../components/chat/ChatTypingIndicator.jsx'
+import { ContactForm } from '../components/contact/ContactForm.jsx'
 import { Button } from '../components/ui/Button.jsx'
 import { SectionHeading } from '../components/ui/SectionHeading.jsx'
 import { useChat } from '../hooks/useChat.js'
@@ -61,9 +62,9 @@ export function ChatPage() {
   return (
     <section className="page chat-page">
       <SectionHeading
-        eyebrow="Asistente con IA"
+        eyebrow="Chat de conversación"
         title="Conversa con el portafolio"
-        description="Pregunta por los proyectos, las tecnologías, la experiencia o la trayectoria del equipo."
+        description="Conversa con el asistente sobre los proyectos, las tecnologías y la experiencia del equipo, o cuéntanos tu proyecto en el formulario de contacto."
       />
 
       <div className="chat-layout">
@@ -220,6 +221,10 @@ export function ChatPage() {
             Las respuestas se generan con inteligencia artificial a partir del
             contenido del portafolio. Verifica la información importante.
           </p>
+        </div>
+
+        <div id="contacto" className="chat-contact">
+          <ContactForm />
         </div>
       </div>
     </section>

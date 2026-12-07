@@ -10,5 +10,5 @@ export const SITE_IDENTITY = {
 
 export const HEADER_CTA = {
   label: 'Hablemos',
-  to: ROUTES.value,
+  to: `${ROUTES.chat}#contacto`,
 }

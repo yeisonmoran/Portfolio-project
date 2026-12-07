@@ -189,22 +189,22 @@ Sin `.env`, las peticiones de portafolio, chat y contacto deben devolver `DATABA
 11. Navegar a otra vista y volver: la conversación debe seguir visible.
 12. Borrar el historial, cancelar una vez y confirmar el borrado en la segunda.
 13. Con el backend apagado, enviar un mensaje debe mostrar el error de conexión y permitir reintentar.
-14. En Propuesta de valor, enviar el formulario vacío: deben aparecer los cinco errores y el foco debe ir al nombre.
+14. En Chat, enviar el formulario vacío: deben aparecer los cinco errores y el foco debe ir al nombre.
 15. Escribir un nombre con números y otro de 21 caracteres: el mensaje debe indicar letras o máximo 20.
 16. Probar un correo sin formato válido y un teléfono con letras o menos de 7 dígitos.
 17. Escribir una descripción de menos de 10 caracteres y comprobar el error.
 18. Con Supabase configurado, enviar datos válidos: debe aparecer la confirmación y la fila debe existir en `contact_messages`.
 19. Con el backend apagado, enviar datos válidos: debe aparecer el error y el formulario debe conservar lo escrito.
 20. Revisar el formulario a 375 px y comprobar que los campos pasan a una columna.
-21. Abrir Propuesta de valor y comprobar las secciones de servicios, problemas, tecnologías, beneficios y CTA.
+21. Abrir Propuesta de valor y comprobar las secciones de servicios, problemas, tecnologías, beneficios, principios y CTA, sin formulario de contacto.
 22. Verificar que las tarjetas de servicios, problemas y beneficios muestran tres elementos cada una.
 23. Revisar que las tecnologías aparecen agrupadas por frontend, backend, herramientas e IA, con sus logos.
-24. Pulsar “Explorar servicios” y “Hablemos”: deben desplazar a las secciones correspondientes.
+24. Pulsar “Explorar servicios” y “Hablemos”: deben desplazar a servicios y abrir `/chat#contacto`, respectivamente.
 25. Pulsar “Ver proyectos”: debe abrir `/proyectos`.
 26. Comprobar que el footer compartido sigue visible al final de la página.
 27. Revisar la vista a 980 px y 375 px: el bloque inicial, las tarjetas y el CTA deben apilarse sin desbordarse.
 28. Abrir Inicio y comprobar el hero, las cuatro métricas, los proyectos destacados, el stack y los servicios.
-29. Pulsar “Ver proyectos” y “Hablemos”: deben navegar a `/proyectos` y a la propuesta de valor.
+29. Pulsar “Ver proyectos” y “Hablemos”: deben navegar a `/proyectos` y a `/chat#contacto`.
 30. Abrir un proyecto destacado desde Inicio: debe cargar `/proyectos?proyecto=<slug>` con el panel abierto.
 31. En Proyectos, confirmar 10 tarjetas y el texto “20 de 20 proyectos”.
 32. Combinar categoría y tecnología; al cambiar un filtro la página debe volver a 1.
@@ -434,6 +434,19 @@ La atribución inicial se corrigió con la información del equipo: Yeison tambi
 | Base de datos | Conserva 5 experiencias y 4 estudios; la interfaz muestra 3 experiencias y 0 estudios |
 | Build | CSS 47.44 kB y JS 312.53 kB; `npm run lint` y `npm run build` sin errores |
 
+## Formulario movido a la vista de chat — 2026-12-07
+
+| Prueba | Resultado |
+|---|---|
+| Navegación | “Chat IA” se reemplazó por “Chat”; la página se identifica como “Chat de conversación” |
+| Vista `/chat` | Contiene la conversación con el asistente, el compositor y el formulario de contacto (`#contacto`) |
+| Vista `/propuesta-de-valor` | Ya no renderiza `ContactForm`; conserva servicios, problemas, tecnologías, beneficios, principios y CTA |
+| Principios de trabajo | Se movieron a una sección propia (`ValueSection` con `tone="principle"`) |
+| Enlaces | Inicio, header, `ValueCta` y `ValueSpotlight` apuntan a `/chat#contacto` |
+| Anclas | `MainLayout` hace scroll a la sección cuando la URL trae `hash` |
+| CSS | Se retiraron los estilos del bloque de contacto de la propuesta de valor y se conservaron los del formulario |
+| Build | CSS 46.15 kB y JS 312.02 kB; `npm run lint` y `npm run build` sin errores |
+
 ## Pruebas de regresión
 
 Estas pruebas se conservan para repetirlas después de cada cambio. `✓` significa que ya se ejecutó; lo demás sigue pendiente.
@@ -444,6 +457,7 @@ Estas pruebas se conservan para repetirlas después de cada cambio. `✓` signif
 - ✓ Se muestran 4 servicios, 3 problemas, 3 beneficios y 3 principios desde Supabase.
 - ✓ El stack se carga desde `tech_stack` y los logos de `public/tech/` se ven.
 - ✓ Los enlaces internos funcionan con el header sticky.
+- ✓ La vista muestra los principios en una sección propia y no renderiza el formulario de contacto.
 - ✓ La vista se revisó en escritorio y 390 px.
 
 ### Proyectos
@@ -462,6 +476,7 @@ Estas pruebas se conservan para repetirlas después de cada cambio. `✓` signif
 - ✓ Enviar un mensaje produce una respuesta real de Gemini.
 - ✓ Borrar el historial desde la UI: la sesión temporal desapareció de Supabase.
 - ✓ Cambiar de vista y volver al chat: el estado y los mensajes siguen vivos.
+- ✓ El formulario de contacto aparece en la misma vista y el ancla `/chat#contacto` desplaza hasta él.
 - Pendiente: probar manualmente timeout, error 429 y fallo de red.
 
 ### Contacto
