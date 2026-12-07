@@ -53,10 +53,10 @@ export async function apiRequest(
       throw timeoutError
     }
 
-    // TypeError: fetch no encontró el servidor (backend apagado o URL mal).
+    // TypeError: fetch no encontró el servidor (servicio apagado o URL mal).
     if (error instanceof TypeError) {
       const connectionError = new Error(
-        'No se pudo conectar con el servidor. Verifica que el backend esté activo con "npm run dev:server".',
+        'No se pudo conectar con el servidor. Intenta de nuevo en unos minutos.',
       )
       connectionError.code = 'CONNECTION_ERROR'
       throw connectionError

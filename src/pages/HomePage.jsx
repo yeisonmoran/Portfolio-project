@@ -168,10 +168,6 @@ export function HomePage() {
               <dd>{education.length}</dd>
             </div>
           </dl>
-
-          <p className="home-hero__panel-note">
-            Datos cargados desde Supabase y servidos por la API de Express.
-          </p>
         </div>
       </section>
 
@@ -247,8 +243,8 @@ export function HomePage() {
           </div>
           <div className="home-section__aside">
             <p>
-              Una muestra del catálogo completo: filtros por categoría y
-              tecnología, paginación y detalle lateral.
+              Desarrollo web, APIs, soporte técnico e integración con
+              inteligencia artificial.
             </p>
             <Link className="home-section__link" to={ROUTES.projects}>
               Ver los {projects.length} proyectos{' '}
@@ -258,10 +254,7 @@ export function HomePage() {
         </div>
 
         {showcaseProjects.length === 0 ? (
-          <EmptyState
-            title="Todavía no hay proyectos registrados."
-            description="Carga el seed de Supabase o agrega proyectos en la tabla projects."
-          />
+          <EmptyState title="Muy pronto habrá proyectos publicados." />
         ) : (
           <div className="home-projects">
             {showcaseProjects.map((project, index) => (
@@ -295,10 +288,7 @@ export function HomePage() {
         </div>
 
         {previewTechnologies.length === 0 ? (
-          <EmptyState
-            title="Todavía no hay tecnologías registradas."
-            description="Carga el seed de Supabase para ver el stack."
-          />
+          <EmptyState title="Muy pronto habrá tecnologías publicadas." />
         ) : (
           <ul className="home-tech-list" aria-label="Tecnologías principales">
             {previewTechnologies.map((technology) => (

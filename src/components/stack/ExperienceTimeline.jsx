@@ -7,12 +7,7 @@ import { ProfileBadge } from '../ui/ProfileBadge.jsx'
 
 export function ExperienceTimeline({ experiences = [], profiles = [] }) {
   if (experiences.length === 0) {
-    return (
-      <EmptyState
-        title="Todavía no hay experiencias registradas."
-        description="Agrega las etapas laborales, personales y académicas en la tabla experiences."
-      />
-    )
+    return <EmptyState title="Muy pronto habrá experiencias publicadas." />
   }
 
   return (

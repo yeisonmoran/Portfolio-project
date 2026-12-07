@@ -397,6 +397,18 @@ La migración se validó en un PostgreSQL embebido temporal (PGlite) antes de to
 
 La atribución inicial se corrigió con la información del equipo: Yeison también es dueño de IE Normal Superior la Inmaculada y de By Marnin Mokeup (que es un proyecto, no una experiencia laboral), mientras que el proyecto personal de la API pertenece a Bayron. La corrección no modificó ningún texto: agregó la relación con `profiles` y cambió `experiences.type` de By Marnin a `personal`. Las dos filas de UNIAJC son válidas porque una pertenece a cada integrante.
 
+## Limpieza de textos internos — 2026-12-07
+
+| Prueba | Resultado |
+|---|---|
+| Chat sin panel “Cómo funciona” | La vista muestra solo la conversación, el compositor y el aviso de IA; sin pasos de React/Express/Gemini ni referencias a `localStorage` o `server/.env` |
+| Contacto sin “Qué ocurre al enviar” | El formulario conserva validación, confirmación y errores; se retiró la explicación de React/Express/Supabase |
+| Estados vacíos | Muestran “Muy pronto habrá…” en lugar de pedir cargar el seed o editar tablas |
+| Mensaje de conexión | “No se pudo conectar con el servidor. Intenta de nuevo en unos minutos.”; no menciona comandos locales |
+| Copy de Inicio, Proyectos, Stack, Tecnologías e IA | Describe el trabajo del equipo, no la interfaz ni la arquitectura |
+| Clases CSS sin uso | Se eliminaron `chat-aside`, `chat-info-card`, `chat-steps`, `contact-process`, `home-hero__panel-note`, `chat-composer__hint` y `chat-composer__suggestions-label` |
+| Build de producción | CSS 49.33 kB (antes 51.58 kB) y JS 314.49 kB (antes 318.49 kB); `npm run lint` y `npm run build` sin errores |
+
 ## Pruebas de regresión
 
 Estas pruebas se conservan para repetirlas después de cada cambio. `✓` significa que ya se ejecutó; lo demás sigue pendiente.

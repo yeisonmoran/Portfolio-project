@@ -51,9 +51,6 @@ export function ChatComposer({
     <form className="chat-composer" onSubmit={handleSubmit}>
       {suggestions.length > 0 && (
         <div className="chat-composer__suggestions">
-          <span className="chat-composer__suggestions-label">
-            Prueba con:
-          </span>
           {suggestions.map((suggestion) => (
             <button
               type="button"
@@ -82,7 +79,6 @@ export function ChatComposer({
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
           onKeyDown={handleKeyDown}
-          aria-describedby="chat-composer-hint"
         />
         <span
           className={`chat-composer__count${draft.length > MAX_MESSAGE_LENGTH - 100 ? ' chat-composer__count--low' : ''}`}
@@ -92,15 +88,10 @@ export function ChatComposer({
         </span>
       </div>
 
-      <div className="chat-composer__footer">
-        <p className="chat-composer__hint" id="chat-composer-hint">
-          Enter envía · Shift + Enter hace un salto de línea
-        </p>
-        <div className="chat-composer__actions">
-          <Button type="submit" disabled={!canSend}>
-            {isSending ? 'Enviando…' : 'Enviar'}
-          </Button>
-        </div>
+      <div className="chat-composer__actions">
+        <Button type="submit" disabled={!canSend}>
+          {isSending ? 'Enviando…' : 'Enviar'}
+        </Button>
       </div>
     </form>
   )

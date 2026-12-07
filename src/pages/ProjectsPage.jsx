@@ -95,7 +95,7 @@ export function ProjectsPage() {
       <SectionHeading
         eyebrow="Proyectos"
         title="Proyectos que resuelven necesidades concretas"
-        description="Explora el catálogo por categoría o tecnología, revisa diez proyectos por página y abre el detalle de cada uno."
+        description="Una selección de trabajos de desarrollo web, APIs, soporte técnico e integración con inteligencia artificial."
       />
 
       <div className="projects-toolbar">
@@ -115,14 +115,11 @@ export function ProjectsPage() {
       </div>
 
       {projects.length === 0 ? (
-        <EmptyState
-          title="Todavía no hay proyectos registrados."
-          description="Carga el seed de Supabase o agrega proyectos en la tabla projects."
-        />
+        <EmptyState title="Muy pronto habrá proyectos publicados." />
       ) : filteredProjects.length === 0 ? (
         <div className="projects-empty">
-          <strong>No hay proyectos que coincidan con esos filtros.</strong>
-          <p>Prueba con otra categoría u otra tecnología.</p>
+          <strong>No hay proyectos con esos filtros.</strong>
+          <p>Prueba otra combinación o limpia los filtros.</p>
           <Button variant="secondary" onClick={handleResetFilters}>
             Limpiar filtros
           </Button>

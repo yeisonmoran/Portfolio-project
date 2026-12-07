@@ -63,7 +63,7 @@ export function ChatPage() {
       <SectionHeading
         eyebrow="Asistente con IA"
         title="Conversa con el portafolio"
-        description="Pregunta por los proyectos, las tecnologías o la trayectoria. El asistente responde con el contenido guardado en Supabase y la API Key permanece en el backend."
+        description="Pregunta por los proyectos, las tecnologías, la formación o la trayectoria del equipo."
       />
 
       <div className="chat-layout">
@@ -221,72 +221,6 @@ export function ChatPage() {
             contenido del portafolio. Verifica la información importante.
           </p>
         </div>
-
-        <aside className="chat-aside" aria-label="Cómo funciona el asistente">
-          <section className="chat-info-card">
-            <span className="eyebrow">Cómo funciona</span>
-            <h2>React → Express → Gemini</h2>
-            <ol className="chat-steps">
-              <li>
-                <span className="chat-steps__number" aria-hidden="true">
-                  01
-                </span>
-                <div>
-                  <strong>Escribes y envías</strong>
-                  <p>
-                    El componente guarda el texto con useState y lo muestra
-                    al instante en la conversación.
-                  </p>
-                </div>
-              </li>
-              <li>
-                <span className="chat-steps__number" aria-hidden="true">
-                  02
-                </span>
-                <div>
-                  <strong>React llama a Express</strong>
-                  <p>
-                    El navegador solo conoce /api/chat. La API Key nunca
-                    llega al frontend.
-                  </p>
-                </div>
-              </li>
-              <li>
-                <span className="chat-steps__number" aria-hidden="true">
-                  03
-                </span>
-                <div>
-                  <strong>Express consulta a Gemini</strong>
-                  <p>
-                    El backend añade el contexto del portafolio y los últimos
-                    mensajes del historial.
-                  </p>
-                </div>
-              </li>
-              <li>
-                <span className="chat-steps__number" aria-hidden="true">
-                  04
-                </span>
-                <div>
-                  <strong>La respuesta se guarda</strong>
-                  <p>
-                    Supabase conserva la conversación para recuperarla en la
-                    próxima visita.
-                  </p>
-                </div>
-              </li>
-            </ol>
-          </section>
-
-          <section className="chat-info-card chat-info-card--soft">
-            <h2>Privacidad y datos</h2>
-            <ul>
-              <li>Solo se guarda un identificador anónimo en localStorage.</li>
-              <li>El historial vive en las tablas chat_sessions y chat_messages.</li>
-              <li>Las credenciales permanecen en server/.env.</li>
-            </ul>
-          </section>
-        </aside>
       </div>
     </section>
   )

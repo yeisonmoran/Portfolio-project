@@ -62,16 +62,13 @@ export function StackPage() {
             <h2 id="stack-title">Herramientas que utilizamos</h2>
           </div>
           <p>
-            Organizadas por área para mostrar el soporte, la interfaz, la API y
-            la base de datos.
+            Herramientas de soporte, desarrollo web, datos e inteligencia
+            artificial.
           </p>
         </div>
 
         {techStack.length === 0 ? (
-          <EmptyState
-            title="Todavía no hay tecnologías registradas."
-            description="Carga el seed de Supabase para ver el stack."
-          />
+          <EmptyState title="Muy pronto habrá tecnologías publicadas." />
         ) : (
           <div className="tech-groups">
             {groups.map((group) => (
@@ -101,8 +98,8 @@ export function StackPage() {
             <span className="eyebrow">Inteligencia artificial</span>
             <h2 id="ai-title">Herramientas de IA utilizadas</h2>
             <p>
-              La IA no se presenta como un adorno: se integra desde el backend,
-              con contexto del portafolio y reglas claras para responder.
+              Inteligencia artificial aplicada al desarrollo, al soporte y a la
+              experiencia del portafolio.
             </p>
           </div>
 
@@ -120,14 +117,11 @@ export function StackPage() {
             <span className="eyebrow">Estudios</span>
             <h2 id="studies-title">Formación académica</h2>
           </div>
-          <p>La formación que sostiene las decisiones técnicas del proyecto.</p>
+          <p>La formación académica de los integrantes del equipo.</p>
         </div>
 
         {education.length === 0 ? (
-          <EmptyState
-            title="Todavía no hay estudios registrados."
-            description="Agrega la formación en la tabla education."
-          />
+          <EmptyState title="Muy pronto habrá estudios publicados." />
         ) : (
           <div className="study-grid">
             {education.map((study) => (
@@ -148,8 +142,8 @@ export function StackPage() {
             <h2 id="timeline-title">Tres tipos de experiencia</h2>
           </div>
           <p>
-            Una línea de tiempo para separar el trabajo, los proyectos propios y
-            la formación.
+            Experiencia laboral, proyectos propios y formación académica de cada
+            integrante.
           </p>
         </div>
 

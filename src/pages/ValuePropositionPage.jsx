@@ -43,10 +43,7 @@ export function ValuePropositionPage() {
       {status === 'success' && (
         <>
           {propositions.length === 0 && techStack.length === 0 && (
-            <EmptyState
-              title="Todavía no hay contenido de propuesta de valor."
-              description="Carga el seed de Supabase para ver servicios, problemas y beneficios."
-            />
+            <EmptyState title="Muy pronto habrá contenido disponible." />
           )}
 
           {services.length > 0 && (
@@ -119,33 +116,6 @@ export function ValuePropositionPage() {
               </ol>
             </div>
           )}
-
-          <div className="contact-process">
-            <h3>Qué ocurre al enviar</h3>
-            <ol>
-              <li>
-                <span aria-hidden="true">1</span>
-                <p>
-                  <strong>React valida</strong> los campos en el navegador y
-                  muestra los errores junto a cada input.
-                </p>
-              </li>
-              <li>
-                <span aria-hidden="true">2</span>
-                <p>
-                  <strong>Express repite la validación</strong> antes de tocar
-                  la base de datos.
-                </p>
-              </li>
-              <li>
-                <span aria-hidden="true">3</span>
-                <p>
-                  <strong>Supabase guarda</strong> el mensaje en
-                  contact_messages y la interfaz muestra la confirmación.
-                </p>
-              </li>
-            </ol>
-          </div>
         </div>
 
         <ContactForm />

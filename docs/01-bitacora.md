@@ -489,3 +489,13 @@
 - La variante real “Institutto Ser Internacional Diamante” también recibe `profile_id = 2`; la migración no reescribe el texto.
 - UI: con un mock que añade `profileId` a los datos reales, los 4 estudios y las 8 etapas muestran el badge correcto a 1280 px y 390 px, sin desbordamiento ni errores de consola. Con el backend real sin migrar, la vista sigue mostrando 8 etapas y 0 badges.
 - Pendiente: ejecutar `server/db/schema.sql` en el SQL Editor de Supabase para que la base real devuelva `profileId`; después, `db:check` y la revisión visual de los badges en `/stack`.
+
+## 2026-12-07 — Limpieza de textos internos y optimización
+
+- Se retiró del chat el panel “Cómo funciona” con los pasos React → Express → Gemini y la tarjeta de privacidad técnica; eran explicaciones de implementación, no contenido del portafolio.
+- Se eliminó “Qué ocurre al enviar” del formulario de contacto, que describía la validación del cliente, la del servidor y la tabla `contact_messages`.
+- Los estados vacíos ya no piden cargar el seed ni editar tablas: muestran un texto neutro (“Muy pronto habrá…”).
+- Se quitaron la nota “Datos cargados desde Supabase y servidos por la API de Express”, el atajo de teclado del chat y la etiqueta “Prueba con:”. El mensaje de error de conexión ya no menciona `npm run dev:server`.
+- Se reescribieron descripciones de Inicio, Proyectos, Stack, Tecnologías e IA para hablar del trabajo del equipo en lugar de explicar la interfaz o la arquitectura.
+- Optimización: se eliminaron los estilos de `chat-aside`, `chat-info-card`, `chat-steps`, `contact-process`, `home-hero__panel-note`, `chat-composer__hint` y `chat-composer__suggestions-label`. El CSS de producción bajó de 51.58 kB a 49.33 kB y el JS de 318.49 kB a 314.49 kB.
+- Verificación: `npm run lint` y `npm run build` sin errores.

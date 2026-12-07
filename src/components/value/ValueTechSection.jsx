@@ -34,16 +34,12 @@ export function ValueTechSection({ technologies }) {
           <h2 id="value-tech-title">Con qué trabajo</h2>
         </div>
         <p>
-          Soporte, frontend, backend, herramientas e inteligencia artificial
-          organizados por área.
+          Tecnologías de soporte, desarrollo, datos e inteligencia artificial.
         </p>
       </div>
 
       {groups.length === 0 ? (
-        <EmptyState
-          title="Todavía no hay tecnologías registradas."
-          description="Carga el seed de Supabase para ver el stack."
-        />
+        <EmptyState title="Muy pronto habrá tecnologías publicadas." />
       ) : (
         <div className="value-tech-groups">
           {groups.map((group) => (
