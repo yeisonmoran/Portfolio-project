@@ -529,3 +529,12 @@
 - Los enlaces del header, Inicio, `ValueCta` y `ValueSpotlight` apuntan a `/chat#contacto`; `MainLayout` hace scroll a la sección cuando la URL trae `hash`.
 - Se conservaron los estilos del bloque de contacto y del formulario, ahora dentro de la vista de chat.
 - Verificación: `npm run lint` y `npm run build` sin errores. CSS 46.78 kB y JS 312.57 kB.
+
+## 2026-12-07 — Stack con tres tarjetas
+
+- La vista `/stack` quedó con exactamente tres tarjetas de tecnologías: React, Node.js y PostgreSQL, cada una con su logo local.
+- `src/data/stack.js` define `FEATURED_TECHNOLOGY_NAMES` y `getFeaturedTechnologies`, que busca esas tres filas en `tech_stack` para conservar la descripción y el icono de la base. Si falta una, completa la sección con las demás tecnologías disponibles.
+- `StackPage` ya no agrupa por categorías ni renderiza el panel de herramientas de IA; mantiene solo el timeline con las 3 experiencias laborales.
+- Se eliminaron los estilos `.tech-groups`, `.tech-group` y `.ai-panel`, que quedaron sin uso en esta vista.
+- La base conserva las 21 tecnologías, 5 experiencias y 4 estudios; la vista muestra 3 tarjetas y 3 experiencias.
+- Verificación: `npm run lint` y `npm run build` sin errores. CSS 46.00 kB y JS 311.80 kB.

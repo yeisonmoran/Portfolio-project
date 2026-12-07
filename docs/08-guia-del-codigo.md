@@ -70,7 +70,7 @@ Los archivos de contexto están separados de los componentes para que el recarga
 | `src/data/navigation.js` | Rutas y etiquetas del menú. |
 | `src/data/site.js` | Nombre, iniciales, lema y CTA del header. |
 | `src/data/projects.js` | Filtros, paginación y `PROJECTS_PER_PAGE = 10`. |
-| `src/data/stack.js` | Categorías de tecnologías y metadatos de la experiencia laboral. |
+| `src/data/stack.js` | Selección de las tres tecnologías destacadas, categorías de la propuesta de valor y metadatos de la experiencia laboral. |
 | `src/data/value.js` | Agrupa la propuesta de valor por categoría. |
 | `src/utils/contactValidation.js` | Reglas de validación del formulario. |
 | `src/utils/chatSession.js` | UUID anónimo en `localStorage`. |
@@ -81,7 +81,7 @@ Los archivos de contexto están separados de los componentes para que el recarga
 |---|---|
 | `src/pages/HomePage.jsx` | Hero, perfiles, métricas, destacados, stack, servicios y CTA. |
 | `src/pages/ProjectsPage.jsx` | Filtros, paginación y panel de detalle. |
-| `src/pages/StackPage.jsx` | Tecnologías, herramientas de IA y timeline con badges por perfil. |
+| `src/pages/StackPage.jsx` | Tres tarjetas de tecnologías (React, Node.js y PostgreSQL) y timeline con badges por perfil. |
 | `src/components/ui/ProfileBadge.jsx` | Nombre del integrante dueño de una etapa laboral. |
 | `src/pages/ChatPage.jsx` | Conversación con el asistente y bloque completo de contacto. |
 | `src/pages/ValuePropositionPage.jsx` | Servicios, problemas, beneficios y principios; sin formulario. |
@@ -250,7 +250,7 @@ Es un proyecto académico y el requisito es JavaScript. Los nombres y las valida
 El requisito no los pide. La verificación está en `docs/06-pruebas.md` y en las funciones puras de `src/data/projects.js`, que se pueden probar a mano.
 
 **¿Qué falta?**
-Los 20 proyectos siguen siendo de ejemplo; la vista Stack ya solo muestra las 3 experiencias laborales y no renderiza estudios; y falta configurar las URLs de producción. Ver la sección 8.
+Los 20 proyectos siguen siendo de ejemplo; la vista Stack muestra tres tarjetas de tecnologías y las 3 experiencias laborales, sin estudios; y falta configurar las URLs de producción. Ver la sección 8.
 
 ## 8. Estado real y limitaciones
 
@@ -259,7 +259,7 @@ Los 20 proyectos siguen siendo de ejemplo; la vista Stack ya solo muestra las 3 
 - Dos perfiles reales: Yeison Lara y Bayron Daniel Saldana.
 - Avatares reales en Supabase Storage.
 - 20 proyectos, 10 por página, dos filtros y panel de detalle.
-- 21 tecnologías y 13 propuestas de valor; la vista Stack muestra 3 experiencias laborales y no renderiza estudios.
+- 21 tecnologías y 13 propuestas de valor; la vista Stack muestra 3 tarjetas destacadas (React, Node.js y PostgreSQL), 3 experiencias laborales y no renderiza estudios.
 - Cada experiencia laboral tiene `profile_id`; la vista muestra el badge del integrante. La base conserva 5 experiencias y 4 estudios, pero solo las 3 laborales se renderizan y se envían al chat.
 - Chat con Gemini, historial persistente y borrado.
 - Contacto validado en React y Express, con inserción real.
@@ -293,7 +293,7 @@ npm run build
 npm --prefix server run db:check
 ```
 
-`db:check` debe reportar 2 perfiles, 20 proyectos, 5 experiencias, 4 estudios, 21 tecnologías y 13 propuestas. La vista Stack solo muestra las 3 experiencias laborales y ninguna sección de estudios.
+`db:check` debe reportar 2 perfiles, 20 proyectos, 5 experiencias, 4 estudios, 21 tecnologías y 13 propuestas. La vista Stack muestra 3 tarjetas de tecnologías, las 3 experiencias laborales y ninguna sección de estudios.
 
 ## 10. Convenciones del repositorio
 

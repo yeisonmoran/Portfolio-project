@@ -42,9 +42,9 @@ npm run dev:server
 
 | Prueba | Resultado |
 |---|---|
-| Tarjetas de tecnologías con icono, nombre y descripción | Implementado |
-| Agrupación por frontend, backend y herramientas | Implementado |
-| Sección independiente de herramientas de IA | Implementado |
+| Tres tarjetas de tecnologías (React, Node.js y PostgreSQL) con icono, nombre y descripción | Implementado |
+| Selección desde `tech_stack` con `getFeaturedTechnologies` | Implementado |
+| Herramientas de IA en Stack | Fuera de la vista; la base conserva ChatGPT, Gemini API y OpenCode |
 | Timeline con las 3 experiencias laborales | Implementado; sin estudios ni proyectos personales |
 | Leyenda de tipos | Eliminada; todas las etapas son laborales |
 | Números de etapa generados con el índice de `map()` | Implementado |
@@ -138,7 +138,7 @@ npm run dev:server
 | Sección de tecnologías agrupadas por área | Implementado |
 | Sección de beneficios para el cliente | Implementado |
 | CTA con enlace al contacto y a proyectos | Implementado |
-| Principios de trabajo dentro del bloque de contacto | Implementado |
+| Principios de trabajo en una sección propia | Implementado |
 | Footer compartido desde `MainLayout` | Implementado |
 | `ValueCard` reutilizada por `ValueSection` | Implementado |
 | `ValueSection` reutilizada en servicios, problemas y beneficios | Implementado |
@@ -447,6 +447,19 @@ La atribución inicial se corrigió con la información del equipo: Yeison tambi
 | CSS | El bloque de contacto se reutiliza en la vista de chat; se retiraron los estilos que quedaron sin uso en la propuesta de valor |
 | Build | CSS 46.78 kB y JS 312.57 kB; `npm run lint` y `npm run build` sin errores |
 
+## Stack con tres tarjetas — 2026-12-07
+
+| Prueba | Resultado |
+|---|---|
+| Sección de tecnologías | Exactamente tres tarjetas: React, Node.js y PostgreSQL |
+| Imágenes | `/tech/react.svg`, `/tech/node.svg` y `/tech/postgresql.svg` desde `public/tech/` |
+| Selección de datos | `getFeaturedTechnologies` busca los nombres en `tech_stack` y conserva descripción e icono |
+| Timeline | Solo las 3 experiencias laborales: Servicios freelance, Agrícola Himalaya y Suprapack |
+| Fuera de la vista | Herramientas de IA, categorías agrupadas, estudios y proyectos personales |
+| Código eliminado | Estilos `.tech-groups`, `.tech-group` y `.ai-panel`, ya sin uso |
+| Base de datos | Conserva 21 tecnologías, 5 experiencias y 4 estudios |
+| Build | CSS 46.00 kB y JS 311.80 kB; `npm run lint` y `npm run build` sin errores |
+
 ## Pruebas de regresión
 
 Estas pruebas se conservan para repetirlas después de cada cambio. `✓` significa que ya se ejecutó; lo demás sigue pendiente.
@@ -459,6 +472,13 @@ Estas pruebas se conservan para repetirlas después de cada cambio. `✓` signif
 - ✓ Los enlaces internos funcionan con el header sticky.
 - ✓ La vista muestra los principios en una sección propia y no renderiza el formulario de contacto.
 - ✓ La vista se revisó en escritorio y 390 px.
+
+### Stack
+
+- ✓ `GET /api/portfolio` entrega las 21 tecnologías y la vista toma solo React, Node.js y PostgreSQL.
+- ✓ Las tres tarjetas muestran su logo local y su descripción.
+- ✓ El timeline conserva las 3 experiencias laborales y ningún estudio.
+- Pendiente: revisión visual de las tres tarjetas en escritorio y 390 px.
 
 ### Proyectos
 
