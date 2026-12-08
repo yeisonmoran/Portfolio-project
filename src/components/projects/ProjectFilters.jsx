@@ -10,15 +10,17 @@ export function ProjectFilters({
   technologies,
   onCategoryChange,
   onTechnologyChange,
+  onApply,
   onReset,
 }) {
-  const hasActiveFilters = category !== 'all' || technology !== 'all'
+  const hasDraftFilters =
+    category !== 'all' || technology.trim().length > 0
 
   return (
-    <div
+    <form
       className="projects-filters"
-      role="group"
       aria-label="Filtros de proyectos"
+      onSubmit={onApply}
     >
       <div className="projects-filter">
         <label className="projects-filter__label" htmlFor="project-category">
@@ -41,31 +43,36 @@ export function ProjectFilters({
 
       <div className="projects-filter">
         <label className="projects-filter__label" htmlFor="project-technology">
-          Tecnología
+          Tecnología (texto libre)
         </label>
-        <select
+        <input
           id="project-technology"
-          className="projects-filter__select"
+          className="projects-filter__input"
+          type="search"
           value={technology}
           onChange={onTechnologyChange}
-        >
-          <option value="all">Todas las tecnologías</option>
+          list="project-technology-options"
+          autoComplete="off"
+          placeholder="Ej. React, Node, PostgreSQL"
+        />
+        <datalist id="project-technology-options">
           {technologies.map((technologyName) => (
-            <option key={technologyName} value={technologyName}>
-              {technologyName}
-            </option>
+            <option key={technologyName} value={technologyName} />
           ))}
-        </select>
+        </datalist>
       </div>
 
-      <Button
-        variant="secondary"
-        className="projects-filter__reset"
-        onClick={onReset}
-        disabled={!hasActiveFilters}
-      >
-        Limpiar filtros
-      </Button>
-    </div>
+      <div className="projects-filter__actions">
+        <Button type="submit">Filtrar</Button>
+        <Button
+          variant="secondary"
+          className="projects-filter__reset"
+          onClick={onReset}
+          disabled={!hasDraftFilters}
+        >
+          Limpiar filtros
+        </Button>
+      </div>
+    </form>
   )
 }

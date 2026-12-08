@@ -2,6 +2,20 @@
 
 Aplicación full stack para presentar el portafolio de Yeison Lara y Bayron Daniel Saldana, explorar proyectos, revisar su trayectoria y conversar con un asistente que responde usando el contenido real del portafolio.
 
+## Contenido
+
+- [Stack](#stack)
+- [Estructura](#estructura)
+- [Descripción de las vistas](#descripción-de-las-vistas)
+- [Características de las partes del sistema](#características-de-las-partes-del-sistema)
+- [API](#api)
+- [Variables de entorno](#variables-de-entorno)
+- [Requisitos del entorno](#requisitos-del-entorno)
+- [Procedimiento para colocar en funcionamiento](#procedimiento-para-colocar-en-funcionamiento)
+- [Comandos](#comandos)
+- [Datos de muestra](#datos-de-muestra)
+- [Documentación](#documentación)
+
 ## Stack
 
 - React 19 + Vite 8
@@ -38,22 +52,24 @@ Presenta a los dos integrantes con su foto o sus iniciales, un resumen de las m�
 
 ### Proyectos (`/proyectos`)
 
-Muestra el catálogo completo en tarjetas reutilizables. Permite combinar dos filtros, navegar entre páginas y abrir el detalle de cada proyecto en un panel lateral.
+Muestra el catálogo completo en tarjetas reutilizables. Permite combinar un selector de categoría con una búsqueda libre por tecnología, navegar entre páginas y abrir el detalle de cada proyecto en un panel lateral.
 
 **Requerimientos de la vista**
 
 - Mostrar los 20 proyectos registrados en Supabase.
 - Mostrar diez proyectos por página con paginación.
-- Filtrar por categoría (`frontend`, `backend`, `fullstack`) y por tecnología.
-- Combinar ambos filtros y ofrecer “Limpiar filtros”.
+- Cada tarjeta expone los cinco atributos obligatorios: título, resumen, categoría, año y tecnologías (hasta cuatro visibles y el resto como “+N”).
+- Filtrar por categoría con un `select` (`frontend`, `backend`, `fullstack`) y por tecnología con un campo de texto libre que sugiere las tecnologías existentes mediante `datalist`.
+- Aplicar los filtros solo al pulsar “Filtrar” y restablecerlos con “Limpiar filtros”; los cambios pendientes no alteran la lista hasta confirmarlos.
 - Mostrar el contador de resultados y un estado vacío cuando no haya coincidencias.
 - Abrir el detalle en un panel con `role="dialog"`, foco inicial, trampa de foco, cierre con `Escape`, botón de cierre y clic fuera.
+- El panel “Ver detalle” muestra los ocho atributos completos: título, resumen, descripción, categoría, año, destacado, tecnologías y aportes principales; además incluye demo y repositorio cuando existen.
 - Guardar el proyecto abierto en la URL con `?proyecto=<slug>` para recargar o compartir el enlace.
 - Restaurar el foco a la tarjeta cuando se cierra el panel.
 
 ### Stack tecnológico (`/stack`)
 
-Reúne tres tarjetas principales de tecnologías, las herramientas de IA y la experiencia laboral en un timeline.
+Reúne tres tarjetas principales de tecnologías, las herramientas de IA, la experiencia laboral y los estudios en dos timelines.
 
 **Requerimientos de la vista**
 
@@ -64,10 +80,11 @@ Reúne tres tarjetas principales de tecnologías, las herramientas de IA y la ex
 - Mostrar un timeline con las 3 experiencias laborales: Servicios freelance, Agrícola Himalaya y Suprapack.
 - Numerar las etapas y renderizar los logros cuando existan.
 - Mostrar en cada etapa el badge con el nombre del integrante al que pertenece (`profile_id`).
+- Mostrar “Estudios y certificaciones” con las 4 filas de `education`: institución, título, periodo, estado (completado o en curso) y descripción.
 - Mantener la vista estable si la base aún no tiene `profile_id`: en ese caso el badge simplemente no se muestra.
-- No renderizar estudios, proyectos personales ni formación académica.
+- No renderizar proyectos personales en el timeline laboral.
 
-> Atribución: Yeison Lara aparece en Servicios freelance y Agrícola Himalaya; Bayron Daniel Saldana aparece en Suprapack. El timeline deja fuera los proyectos personales y los estudios, aunque sus filas siguen en la base de datos.
+> Atribución: Yeison Lara aparece en Servicios freelance, Agrícola Himalaya, la IE Normal Superior la Inmaculada y UNIAJC; Bayron Daniel Saldana aparece en Suprapack, el Instituto Ser Internacional Diamante y UNIAJC. Los proyectos personales siguen en la base, pero el timeline laboral solo renderiza las 3 experiencias de tipo `work`.
 
 ### Chat de conversación (`/chat`)
 
@@ -84,6 +101,7 @@ Permite conversar con un asistente que responde con el contenido del portafolio 
 - Permitir reintentar un mensaje fallido y limpiar el historial con confirmación.
 - Mostrar sugerencias cuando la conversación está vacía y errores controlados si faltan credenciales o falla la red.
 - Incluir el bloque completo de contacto (introducción y formulario) debajo de la conversación, con el ancla `#contacto` para los enlaces externos.
+- Controlar los tokens: el backend envía como máximo los últimos 16 mensajes y 6000 caracteres, recorta cada campo del prompt y reutiliza el prompt del sistema durante dos minutos.
 
 #### Formulario de contacto
 
@@ -158,9 +176,11 @@ Cualquier ruta desconocida muestra un mensaje claro y un enlace para volver al i
 
 ### Chat de conversación
 
-- Gemini responde con un prompt construido a partir del portafolio.
-- El prompt incluye el nombre del integrante al que pertenece cada experiencia laboral.
-- El backend envía los últimos 16 mensajes como contexto.
+- Gemini responde con un prompt construido a partir del portafolio: perfiles, proyectos, experiencias laborales, estudios, stack y propuesta de valor.
+- El prompt incluye el nombre del integrante al que pertenece cada experiencia laboral y cada estudio.
+- El backend envía como máximo los últimos 16 mensajes y 6000 caracteres de conversación.
+- Cada campo del prompt se recorta a un límite propio para evitar párrafos repetidos; el prompt del sistema se cachea durante 120 segundos.
+- La respuesta de Gemini se limita a 800 tokens de salida.
 - La conversación se guarda en `chat_sessions` y `chat_messages`.
 - La interfaz conserva la sesión con un UUID anónimo en `localStorage`.
 - Los errores de cuota, autenticación, timeout y respuesta vacía se traducen a mensajes controlados.
@@ -203,6 +223,30 @@ Cualquier ruta desconocida muestra un mensaje claro y un enlace para volver al i
 | `DELETE` | `/api/chat/:sessionId` | Implementado |
 
 El contrato completo está en `docs/04-api.md`.
+
+## Variables de entorno
+
+### Frontend (`.env.local`)
+
+| Variable | Obligatoria | Descripción |
+|---|---|---|
+| `VITE_API_URL` | Sí | URL base de la API Express. En desarrollo: `http://localhost:3001/api`. |
+
+Cualquier valor con prefijo `VITE_` se incluye en el bundle del navegador. Nunca debe contener claves privadas.
+
+### Backend (`server/.env`)
+
+| Variable | Obligatoria | Descripción |
+|---|---|---|
+| `PORT` | No | Puerto de Express. Por defecto `3001`. |
+| `CLIENT_ORIGIN` | No | Orígenes permitidos por CORS, separados por coma. Por defecto `http://localhost:5173,http://127.0.0.1:5173`. |
+| `SUPABASE_URL` | Sí | URL del proyecto de Supabase. |
+| `SUPABASE_SECRET_KEY` | Sí* | Secret key de Supabase (`sb_secret_...`). |
+| `SUPABASE_SERVICE_ROLE_KEY` | Sí* | Alternativa heredada a la secret key. Usar solo una de las dos. |
+| `GEMINI_API_KEY` | Sí para el chat | API key de Google AI Studio. Sin ella, el resto del sitio funciona y el chat muestra un error controlado. |
+| `GEMINI_MODEL` | No | Modelo de Gemini. Por defecto `gemini-3.6-flash`. |
+
+\* Se requiere `SUPABASE_SECRET_KEY` o `SUPABASE_SERVICE_ROLE_KEY`.
 
 ## Requisitos del entorno
 
@@ -277,9 +321,9 @@ El resultado esperado es:
 ```text
 ✓ profiles: 2 filas
 ✓ projects: 20 filas
-✓ experiences: 4 filas
+✓ experiences: 5 filas
 ✓ education: 4 filas
-✓ tech_stack: 20 filas
+✓ tech_stack: 21 filas
 ✓ value_propositions: 13 filas
 ✓ contact_messages: 0 filas
 ✓ chat_sessions: 0 filas
@@ -315,8 +359,8 @@ El backend se detiene si cierras su terminal; Vite puede seguir respondiendo. Lo
 
 1. Abrir `http://localhost:5173`.
 2. Verificar que Inicio muestre los dos perfiles y las métricas.
-3. Entrar a Proyectos y probar los filtros, la paginación y el detalle.
-4. Revisar Stack tecnológico: tres tarjetas (React, Node.js y PostgreSQL) con sus logos, el panel de IA (ChatGPT, Gemini API y OpenCode), 3 experiencias laborales y ninguna sección de estudios.
+3. Entrar a Proyectos y probar el selector de categoría, la búsqueda libre por tecnología, “Filtrar”, “Limpiar filtros”, la paginación y el detalle.
+4. Revisar Stack tecnológico: tres tarjetas (React, Node.js y PostgreSQL) con sus logos, el panel de IA (ChatGPT, Gemini API y OpenCode), 3 experiencias laborales y la sección “Estudios y certificaciones” con las 4 filas de formación.
 5. Abrir el chat: enviar una pregunta y, en la misma vista, enviar el formulario de contacto con datos válidos.
 6. Confirmar que `/api/health` responda:
 
@@ -355,7 +399,7 @@ No hay framework de tests automatizados. La verificación se documenta en `docs/
 
 ## Datos de muestra
 
-El seed incluye los dos perfiles reales de Yeison Lara y Bayron Daniel Saldana, 20 proyectos de ejemplo, 21 tecnologías y 13 tarjetas de propuesta de valor. La vista Stack muestra solo 3 tarjetas destacadas (React, Node.js y PostgreSQL) de esas 21 y conserva el panel con ChatGPT, Gemini API y OpenCode. También conserva 5 experiencias (3 laborales y 2 proyectos personales) y 4 estudios, pero la vista Stack solo renderiza las 3 experiencias laborales y no muestra estudios. Los proyectos siguen identificados como ejemplos y deben reemplazarse por proyectos reales antes de presentar el portafolio.
+El seed incluye los dos perfiles reales de Yeison Lara y Bayron Daniel Saldana, 20 proyectos de ejemplo, 21 tecnologías y 13 tarjetas de propuesta de valor. La vista Stack muestra 3 tarjetas destacadas (React, Node.js y PostgreSQL) de esas 21, el panel con ChatGPT, Gemini API y OpenCode, el timeline con las 3 experiencias laborales y la sección “Estudios y certificaciones” con las 4 filas de formación. Los proyectos siguen identificados como ejemplos y deben reemplazarse por proyectos reales antes de presentar el portafolio.
 
 En la base actual, los dos perfiles tienen avatar en Supabase Storage y el seed incluye esas URLs. Si un perfil no tuviera foto, la interfaz muestra sus iniciales. En un proyecto de Supabase nuevo hay que subir las imágenes o dejar `avatar_url` en `null`.
 
@@ -366,7 +410,7 @@ La atribución de las experiencias laborales se contrastó con el historial de G
 | Yeison Lara | Servicios freelance; Agrícola Himalaya |
 | Bayron Daniel Saldana | Suprapack |
 
-Los proyectos personales y los estudios siguen en la base, pero ya no se renderizan en Stack ni se envían al contexto del chat. En una base existente, ejecutar de nuevo `server/db/schema.sql` agrega `profile_id`, asigna las filas históricas y exige el valor para las futuras.
+Los proyectos personales siguen en la base, pero ni el timeline laboral ni el contexto del chat los usan: solo se envían las experiencias de tipo `work`. Los estudios sí se renderizan en Stack y se incluyen en el prompt del asistente. En una base existente, ejecutar de nuevo `server/db/schema.sql` agrega `profile_id`, asigna las filas históricas y exige el valor para las futuras.
 
 ## Documentación
 

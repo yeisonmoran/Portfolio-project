@@ -1,3 +1,4 @@
+import { EducationTimeline } from '../components/stack/EducationTimeline.jsx'
 import { ExperienceTimeline } from '../components/stack/ExperienceTimeline.jsx'
 import { TechnologyCard } from '../components/stack/TechnologyCard.jsx'
 import {
@@ -22,11 +23,12 @@ export function StackPage() {
 
   const techStack = portfolio?.techStack ?? []
   const experiences = portfolio?.experiences ?? []
+  const education = portfolio?.education ?? []
   const profiles = portfolio?.profiles ?? []
 
-  // La vista muestra tres tarjetas principales, las herramientas de IA y
-  // solo las experiencias laborales. Los proyectos personales y la
-  // formación quedan fuera.
+  // La vista muestra tres tarjetas principales, las herramientas de IA,
+  // las experiencias laborales y los estudios. Los proyectos personales
+  // quedan fuera del timeline laboral.
   const featuredTechnologies = getFeaturedTechnologies(techStack)
   const aiTechnologies = techStack.filter(
     (technology) => technology.category === 'ai',
@@ -98,6 +100,21 @@ export function StackPage() {
           experiences={workExperiences}
           profiles={profiles}
         />
+      </section>
+
+      <section className="stack-section" aria-labelledby="education-title">
+        <div className="stack-section__header">
+          <div>
+            <span className="eyebrow">Formación</span>
+            <h2 id="education-title">Estudios y certificaciones</h2>
+          </div>
+          <p>
+            La formación académica que complementa la experiencia y el stack
+            técnico.
+          </p>
+        </div>
+
+        <EducationTimeline education={education} profiles={profiles} />
       </section>
     </section>
   )

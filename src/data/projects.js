@@ -30,18 +30,31 @@ export function getProjectTechnologies(projects) {
   )
 }
 
+function normalizeFilter(value) {
+  return typeof value === 'string'
+    ? value.trim().toLocaleLowerCase('es')
+    : ''
+}
+
 // Devuelve solo los proyectos que cumplen AMBOS filtros.
-// "all" significa "sin filtrar".
+// La categoría es exacta y la tecnología es texto libre: basta con que
+// alguna tecnología del proyecto contenga lo escrito por el usuario.
+// "all" o un texto vacío significan "sin filtrar".
 export function filterProjects(
   projects,
-  { category = 'all', technology = 'all' } = {},
+  { category = 'all', technology = '' } = {},
 ) {
+  const technologyQuery =
+    technology === 'all' ? '' : normalizeFilter(technology)
+
   return projects.filter((project) => {
     const matchesCategory =
       category === 'all' || project.category === category
     const matchesTechnology =
-      technology === 'all' ||
-      (project.technologies ?? []).includes(technology)
+      !technologyQuery ||
+      (project.technologies ?? []).some((item) =>
+        normalizeFilter(item).includes(technologyQuery),
+      )
 
     return matchesCategory && matchesTechnology
   })

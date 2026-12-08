@@ -52,7 +52,7 @@ export async function generateChatReply({ systemPrompt, messages }) {
           contents: toGeminiContents(messages),
           generationConfig: {
             temperature: 0.6,
-            maxOutputTokens: 900,
+            maxOutputTokens: 800,
           },
         }),
         signal: controller.signal,

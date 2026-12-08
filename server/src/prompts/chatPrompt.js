@@ -1,6 +1,33 @@
 // Este archivo solo arma el texto que se le envía a Gemini.
 // No llama a Gemini ni a Supabase: recibe el portafolio ya cargado.
 // Cada función convierte una lista de objetos en líneas de texto.
+//
+// Los textos se recortan a un máximo por campo. El asistente necesita el
+// contexto completo del portafolio, pero no párrafos enteros repetidos en
+// cada mensaje: así se controla el consumo de tokens sin perder datos clave.
+
+const CONTEXT_LIMITS = {
+  headline: 120,
+  bio: 320,
+  location: 80,
+  projectSummary: 240,
+  projectTechnologies: 180,
+  experienceDescription: 280,
+  achievement: 120,
+  educationDescription: 180,
+  techDescription: 120,
+  valueDescription: 200,
+}
+
+function compactText(value, maxLength) {
+  const text = typeof value === 'string' ? value.trim().replace(/\s+/g, ' ') : ''
+
+  if (!text) return ''
+
+  return text.length > maxLength
+    ? `${text.slice(0, maxLength - 1).trimEnd()}…`
+    : text
+}
 
 function formatProfiles(profiles = [], fallbackProfile = null) {
   // Si llega el arreglo nuevo, se usa; si no, se intenta el perfil antiguo.
@@ -20,10 +47,14 @@ function formatProfiles(profiles = [], fallbackProfile = null) {
         .filter(Boolean)
         .join(' | ')
 
-      const location = member.location ?? 'Ubicación no registrada'
+      const location =
+        compactText(member.location, CONTEXT_LIMITS.location) ||
+        'Ubicación no registrada'
+      const headline = compactText(member.headline, CONTEXT_LIMITS.headline)
+      const bio = compactText(member.bio, CONTEXT_LIMITS.bio)
       const contactLine = contact ? `. Contacto: ${contact}` : ''
 
-      return `- ${member.fullName} — ${member.headline} (${location}). Bio: ${member.bio}${contactLine}`
+      return `- ${member.fullName} — ${headline} (${location}). Bio: ${bio}${contactLine}`
     })
     .join('\n')
 }
@@ -34,11 +65,18 @@ function formatProjects(projects = []) {
   return projects
     .map((project) => {
       const technologies = project.technologies?.length
-        ? project.technologies.join(', ')
+        ? compactText(
+            project.technologies.join(', '),
+            CONTEXT_LIMITS.projectTechnologies,
+          )
         : 'sin tecnologías registradas'
       const year = project.year ? `, ${project.year}` : ''
+      const summary = compactText(
+        project.summary,
+        CONTEXT_LIMITS.projectSummary,
+      )
 
-      return `- ${project.title} (${project.category}${year}): ${project.summary} Tecnologías: ${technologies}.`
+      return `- ${project.title} (${project.category}${year}): ${summary} Tecnologías: ${technologies}.`
     })
     .join('\n')
 }
@@ -68,12 +106,47 @@ function formatExperiences(experiences = [], profileNames = new Map()) {
   return experiences
     .map((experience) => {
       const type = labels[experience.type] ?? 'Experiencia'
-      const achievements = experience.achievements?.length
-        ? ` Logros: ${experience.achievements.join('; ')}.`
+      const achievementsList = (experience.achievements ?? [])
+        .slice(0, 3)
+        .map((achievement) =>
+          compactText(achievement, CONTEXT_LIMITS.achievement),
+        )
+        .filter(Boolean)
+        .join('; ')
+      const achievements = achievementsList
+        ? ` Logros: ${achievementsList}.`
         : ''
       const owner = formatOwner(profileNames, experience.profileId)
+      const description = compactText(
+        experience.description,
+        CONTEXT_LIMITS.experienceDescription,
+      )
 
-      return `- [${type}] ${experience.role} — ${experience.organization} (${experience.period}): ${experience.description}${owner}${achievements}`
+      return `- [${type}] ${experience.role} — ${experience.organization} (${experience.period}): ${description}${owner}${achievements}`
+    })
+    .join('\n')
+}
+
+function formatEducation(education = [], profileNames = new Map()) {
+  if (education.length === 0) return 'No hay estudios registrados.'
+
+  const labels = {
+    completed: 'Completado',
+    in_progress: 'En curso',
+    planned: 'Planeado',
+  }
+
+  return education
+    .map((item) => {
+      const status = labels[item.status] ?? 'Formación académica'
+      const owner = formatOwner(profileNames, item.profileId)
+      const description = compactText(
+        item.description,
+        CONTEXT_LIMITS.educationDescription,
+      )
+      const detail = description ? ` ${description}` : ''
+
+      return `- ${item.degree} — ${item.institution} (${item.period}, ${status}).${detail}${owner}`
     })
     .join('\n')
 }
@@ -91,7 +164,7 @@ function formatTechStack(techStack = []) {
   return techStack
     .map(
       (technology) =>
-        `- [${labels[technology.category] ?? technology.category}] ${technology.name}: ${technology.description ?? 'Sin descripción.'}`,
+        `- [${labels[technology.category] ?? technology.category}] ${technology.name}: ${compactText(technology.description, CONTEXT_LIMITS.techDescription) || 'Sin descripción.'}`,
     )
     .join('\n')
 }
@@ -100,13 +173,16 @@ function formatValuePropositions(valuePropositions = []) {
   if (valuePropositions.length === 0) return 'No hay propuestas registradas.'
 
   return valuePropositions
-    .map((proposition) => `- ${proposition.title}: ${proposition.description}`)
+    .map(
+      (proposition) =>
+        `- ${proposition.title}: ${compactText(proposition.description, CONTEXT_LIMITS.valueDescription)}`,
+    )
     .join('\n')
 }
 
 // Construye el "system prompt": las instrucciones fijas del asistente más
-// el contenido real del portafolio. Se recalcula en cada mensaje para que
-// el chat siempre use los datos actuales de Supabase.
+// el contenido real del portafolio. chatService lo reutiliza durante dos
+// minutos para no reconstruirlo ni consultar Supabase en cada mensaje.
 export function buildSystemPrompt(portfolio) {
   const profiles = portfolio?.profiles ?? []
   const profileNames = getProfileNames(profiles)
@@ -147,6 +223,9 @@ ${formatExperiences(
   ),
   profileNames,
 )}
+
+ESTUDIOS Y CERTIFICACIONES
+${formatEducation(portfolio?.education, profileNames)}
 
 STACK TECNOLÓGICO
 ${formatTechStack(portfolio?.techStack)}

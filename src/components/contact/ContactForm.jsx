@@ -65,6 +65,7 @@ export function ContactForm() {
             hint="Solo letras · máx. 20"
             autoComplete="given-name"
             placeholder="María"
+            maxLength={20}
             disabled={isSubmitting}
           />
 
@@ -79,6 +80,7 @@ export function ContactForm() {
             hint="Solo letras · máx. 20"
             autoComplete="family-name"
             placeholder="Pérez Gómez"
+            maxLength={20}
             disabled={isSubmitting}
           />
 
@@ -93,6 +95,7 @@ export function ContactForm() {
             error={errors.email}
             autoComplete="email"
             placeholder="tu-correo@ejemplo.com"
+            maxLength={160}
             disabled={isSubmitting}
           />
 
@@ -109,6 +112,7 @@ export function ContactForm() {
             hint="Solo números · 7 a 15 dígitos"
             autoComplete="tel"
             placeholder="3001234567"
+            maxLength={15}
             disabled={isSubmitting}
           />
         </div>
@@ -125,6 +129,7 @@ export function ContactForm() {
           error={errors.description}
           hint="Mínimo 10 caracteres"
           placeholder="Cuéntame qué quieres construir, para quién y qué problema resuelve."
+          maxLength={2000}
           disabled={isSubmitting}
         />
 

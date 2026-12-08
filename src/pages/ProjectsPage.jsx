@@ -27,8 +27,13 @@ export function ProjectsPage() {
     [portfolio],
   )
 
-  const [category, setCategory] = useState('all')
-  const [technology, setTechnology] = useState('all')
+  // Los filtros del formulario son "borrador". Solo se aplican al pulsar
+  // Filtrar, así el usuario puede escribir sin que la lista cambie a medias.
+  const [draftFilters, setDraftFilters] = useState({
+    category: 'all',
+    technology: '',
+  })
+  const [appliedFilters, setAppliedFilters] = useState(draftFilters)
   const [page, setPage] = useState(1)
   const [searchParams, setSearchParams] = useSearchParams()
 
@@ -38,8 +43,8 @@ export function ProjectsPage() {
   )
 
   const filteredProjects = useMemo(
-    () => filterProjects(projects, { category, technology }),
-    [projects, category, technology],
+    () => filterProjects(projects, appliedFilters),
+    [projects, appliedFilters],
   )
 
   const pagination = useMemo(
@@ -67,18 +72,32 @@ export function ProjectsPage() {
   }, [searchParams, setSearchParams])
 
   function handleCategoryChange(event) {
-    setCategory(event.target.value)
-    setPage(1)
+    setDraftFilters((currentFilters) => ({
+      ...currentFilters,
+      category: event.target.value,
+    }))
   }
 
   function handleTechnologyChange(event) {
-    setTechnology(event.target.value)
+    setDraftFilters((currentFilters) => ({
+      ...currentFilters,
+      technology: event.target.value,
+    }))
+  }
+
+  function handleApplyFilters(event) {
+    event.preventDefault()
+    setAppliedFilters({
+      category: draftFilters.category,
+      technology: draftFilters.technology.trim(),
+    })
     setPage(1)
   }
 
   function handleResetFilters() {
-    setCategory('all')
-    setTechnology('all')
+    const resetFilters = { category: 'all', technology: '' }
+    setDraftFilters(resetFilters)
+    setAppliedFilters(resetFilters)
     setPage(1)
   }
 
@@ -100,11 +119,12 @@ export function ProjectsPage() {
 
       <div className="projects-toolbar">
         <ProjectFilters
-          category={category}
-          technology={technology}
+          category={draftFilters.category}
+          technology={draftFilters.technology}
           technologies={technologies}
           onCategoryChange={handleCategoryChange}
           onTechnologyChange={handleTechnologyChange}
+          onApply={handleApplyFilters}
           onReset={handleResetFilters}
         />
 

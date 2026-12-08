@@ -13,6 +13,7 @@ export function FormField({
   autoComplete,
   inputMode,
   placeholder,
+  maxLength,
   disabled = false,
 }) {
   const describedBy =
@@ -28,6 +29,7 @@ export function FormField({
     onChange,
     onBlur,
     placeholder,
+    maxLength,
     required: true,
     disabled,
     'aria-required': 'true',

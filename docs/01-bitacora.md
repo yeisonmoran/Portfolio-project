@@ -538,3 +538,16 @@
 - Se eliminaron solo los estilos `.tech-groups` y `.tech-group`, que quedaron sin uso; los estilos `.ai-panel` se conservaron.
 - La base conserva las 21 tecnologías, 5 experiencias y 4 estudios; la vista muestra 3 tarjetas principales, 3 herramientas de IA y 3 experiencias.
 - Verificación: `npm run lint` y `npm run build` sin errores. CSS 46.52 kB y JS 312.38 kB.
+
+## 2026-12-07 — Auditoría estricta: estudios, filtros libres y control de tokens
+
+Esta entrada reemplaza la decisión anterior de retirar los estudios: el requisito del curso pide un timeline de experiencias laborales **y** estudios/certificaciones.
+
+- Se restauró la sección “Estudios y certificaciones” en `/stack` con `EducationTimeline.jsx`, `EDUCATION_STATUS_LABELS` y estilos propios (incluido el modo oscuro). Muestra los 4 estudios con institución, título, periodo, estado y badge del integrante.
+- El filtro de tecnología dejó de ser un `select` cerrado: ahora es un campo de texto libre con `datalist` que acepta coincidencias parciales sin distinguir mayúsculas (`react`, `post`, `NODE`).
+- `ProjectFilters` es un formulario con botones “Filtrar” y “Limpiar filtros”. `ProjectsPage` separa los filtros en borrador de los aplicados, así la lista no cambia mientras se escribe; al aplicar, la página vuelve a 1.
+- Las tarjetas de proyecto documentan los cinco atributos obligatorios (título, resumen, categoría, año y tecnologías) y el panel de detalle expone los ocho atributos completos, además de demo y repositorio cuando existen.
+- El formulario de contacto declara `maxLength` en nombre y apellidos (20), correo (160), teléfono (15) y descripción (2000), además de la validación existente.
+- `chatPrompt.js` compacta cada campo con `CONTEXT_LIMITS`, limita los logros a tres por experiencia y agrega “ESTUDIOS Y CERTIFICACIONES” al contexto. `chatService.js` recorta el historial a 16 mensajes y 6000 caracteres, y cachea el prompt 120 segundos. `geminiService.js` baja `maxOutputTokens` a 800.
+- Verificación: 7 casos de `filterProjects` correctos; prompt de 10 701 caracteres con todas las secciones y 63 líneas de contexto; `db:check` con 2 perfiles, 20 proyectos, 5 experiencias, 4 estudios, 21 tecnologías, 13 propuestas y atribución completa; `npm run lint` y `npm run build` sin errores (CSS 47.10 kB, JS 314.66 kB).
+- Se actualizaron `README.md`, `AGENTS.md` y los documentos 02, 03, 04, 05, 06, 07 y 08 para que las instrucciones de demo y los conteos coincidan con la interfaz actual.

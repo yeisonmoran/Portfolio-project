@@ -70,7 +70,7 @@ Los archivos de contexto están separados de los componentes para que el recarga
 | `src/data/navigation.js` | Rutas y etiquetas del menú. |
 | `src/data/site.js` | Nombre, iniciales, lema y CTA del header. |
 | `src/data/projects.js` | Filtros, paginación y `PROJECTS_PER_PAGE = 10`. |
-| `src/data/stack.js` | Selección de las tres tecnologías destacadas, categorías de la propuesta de valor y metadatos de la experiencia laboral. |
+| `src/data/stack.js` | Selección de las tres tecnologías destacadas, categorías de la propuesta de valor, metadatos de la experiencia laboral y etiquetas del estado de los estudios. |
 | `src/data/value.js` | Agrupa la propuesta de valor por categoría. |
 | `src/utils/contactValidation.js` | Reglas de validación del formulario. |
 | `src/utils/chatSession.js` | UUID anónimo en `localStorage`. |
@@ -81,8 +81,10 @@ Los archivos de contexto están separados de los componentes para que el recarga
 |---|---|
 | `src/pages/HomePage.jsx` | Hero, perfiles, métricas, destacados, stack, servicios y CTA. |
 | `src/pages/ProjectsPage.jsx` | Filtros, paginación y panel de detalle. |
-| `src/pages/StackPage.jsx` | Tres tarjetas de tecnologías (React, Node.js y PostgreSQL), panel de herramientas de IA y timeline con badges por perfil. |
-| `src/components/ui/ProfileBadge.jsx` | Nombre del integrante dueño de una etapa laboral. |
+| `src/pages/StackPage.jsx` | Tres tarjetas de tecnologías (React, Node.js y PostgreSQL), panel de herramientas de IA, timeline laboral y sección de estudios, con badges por perfil. |
+| `src/components/stack/ExperienceTimeline.jsx` | Timeline de las 3 experiencias laborales. |
+| `src/components/stack/EducationTimeline.jsx` | Timeline de “Estudios y certificaciones” con estado, periodo e institución. |
+| `src/components/ui/ProfileBadge.jsx` | Nombre del integrante dueño de una etapa laboral o de un estudio. |
 | `src/pages/ChatPage.jsx` | Conversación con el asistente y bloque completo de contacto. |
 | `src/pages/ValuePropositionPage.jsx` | Servicios, problemas, beneficios y principios; sin formulario. |
 | `src/components/projects/ProjectDetailPanel.jsx` | Panel lateral accesible con foco atrapado. |
@@ -101,9 +103,9 @@ Los archivos de contexto están separados de los componentes para que el recarga
 | `server/src/routes/` | Define las URLs de la API. |
 | `server/src/controllers/` | Recibe la petición y llama al servicio. |
 | `server/src/services/portfolioService.js` | Consulta las seis tablas y traduce a camelCase. |
-| `server/src/services/chatService.js` | Historial, sesión y guardado de mensajes. |
-| `server/src/services/geminiService.js` | Llama a Gemini con timeout y errores controlados. |
-| `server/src/prompts/chatPrompt.js` | Convierte el portafolio en texto para el prompt. |
+| `server/src/services/chatService.js` | Historial acotado, caché del prompt, sesión y guardado de mensajes. |
+| `server/src/services/geminiService.js` | Llama a Gemini con timeout, 800 tokens de salida y errores controlados. |
+| `server/src/prompts/chatPrompt.js` | Convierte el portafolio en texto compacto para el prompt. |
 | `server/src/services/contactService.js` | Revalida y guarda el contacto. |
 | `server/scripts/check-db.mjs` | Verifica tablas, columnas y conteos. |
 
@@ -175,7 +177,9 @@ Si `avatar_url` es `null`, `MemberAvatar` muestra las iniciales. Si tiene una UR
 | `chatService.js`: `.eq('session_id', sessionId)` | `readMessages` devolvería mensajes de todas las sesiones: fuga de historial. |
 | `chatService.js`: `ensureSession(...)` | Insertar un mensaje puede fallar por la clave foránea de `chat_sessions`. |
 | `chatService.js`: `takeRecentConversation(...)` | Se enviaría todo el historial a Gemini y crecería el costo del prompt. |
-| `chatService.js`: `HISTORY_LIMIT = 16` | Sin límite, el prompt puede ser enorme y costoso. |
+| `chatService.js`: `HISTORY_LIMIT = 16` y `HISTORY_MAX_CHARS = 6000` | Sin límites, el prompt puede ser enorme y costoso. |
+| `chatService.js`: `PROMPT_CACHE_TTL_MS` | Se consultaría Supabase y se reconstruiría el prompt en cada mensaje. |
+| `chatPrompt.js`: `compactText(...)` | Cada campo se enviaría completo y el prompt crecería sin control. |
 | `chatPrompt.js`: `buildSystemPrompt(portfolio)` | Gemini respondería sin contexto del portafolio y podría inventar. |
 | `chatPrompt.js`: `formatProfiles(...)` | El asistente no sabría quiénes son los integrantes ni cómo contactarlos. |
 | `geminiService.js`: `GEMINI_API_KEY` leída en el servidor | Si se mueve a una variable `VITE_`, la clave queda visible en el navegador. |
@@ -229,7 +233,7 @@ El UUID anónimo vive en `localStorage`; los mensajes viven en `chat_sessions` y
 React valida al salir de cada campo y al enviar; Express repite las mismas reglas en `contactService.js` antes de insertar.
 
 **¿Cómo funcionan los filtros?**
-`ProjectsPage` guarda categoría y tecnología con `useState`; `filterProjects` es una función pura que recibe la lista y devuelve solo las coincidencias.
+`ProjectsPage` guarda dos objetos con `useState`: los filtros en borrador y los aplicados. El formulario solo actualiza el borrador; “Filtrar” copia los valores a los aplicados y “Limpiar filtros” restablece ambos. `filterProjects` es una función pura que recibe la lista y devuelve las coincidencias: la categoría es exacta y la tecnología se busca como texto parcial, sin distinguir mayúsculas.
 
 **¿Cómo se abre el detalle de un proyecto?**
 El slug se guarda en la URL (`?proyecto=<slug>`). Así el enlace se puede recargar o compartir.
@@ -250,7 +254,7 @@ Es un proyecto académico y el requisito es JavaScript. Los nombres y las valida
 El requisito no los pide. La verificación está en `docs/06-pruebas.md` y en las funciones puras de `src/data/projects.js`, que se pueden probar a mano.
 
 **¿Qué falta?**
-Los 20 proyectos siguen siendo de ejemplo; la vista Stack muestra tres tarjetas de tecnologías, el panel de IA y las 3 experiencias laborales, sin estudios; y falta configurar las URLs de producción. Ver la sección 8.
+Los 20 proyectos siguen siendo de ejemplo; la vista Stack muestra tres tarjetas de tecnologías, el panel de IA, las 3 experiencias laborales y los 4 estudios; y falta configurar las URLs de producción. Ver la sección 8.
 
 ## 8. Estado real y limitaciones
 
@@ -258,9 +262,9 @@ Los 20 proyectos siguen siendo de ejemplo; la vista Stack muestra tres tarjetas 
 
 - Dos perfiles reales: Yeison Lara y Bayron Daniel Saldana.
 - Avatares reales en Supabase Storage.
-- 20 proyectos, 10 por página, dos filtros y panel de detalle.
-- 21 tecnologías y 13 propuestas de valor; la vista Stack muestra 3 tarjetas destacadas (React, Node.js y PostgreSQL), el panel de IA con ChatGPT, Gemini API y OpenCode, 3 experiencias laborales y no renderiza estudios.
-- Cada experiencia laboral tiene `profile_id`; la vista muestra el badge del integrante. La base conserva 5 experiencias y 4 estudios, pero solo las 3 laborales se renderizan y se envían al chat.
+- 20 proyectos, 10 por página, selector de categoría, búsqueda libre por tecnología y panel de detalle.
+- 21 tecnologías y 13 propuestas de valor; la vista Stack muestra 3 tarjetas destacadas (React, Node.js y PostgreSQL), el panel de IA con ChatGPT, Gemini API y OpenCode, 3 experiencias laborales y los 4 estudios en “Estudios y certificaciones”.
+- Cada experiencia laboral y cada estudio tienen `profile_id`; la vista muestra el badge del integrante. Las 3 experiencias laborales y los 4 estudios se renderizan y se envían al chat; los 2 proyectos personales quedan fuera.
 - Chat con Gemini, historial persistente y borrado.
 - Contacto validado en React y Express, con inserción real.
 - Menú móvil, `Escape`, foco atrapado y revisión a 390 px.
@@ -268,7 +272,7 @@ Los 20 proyectos siguen siendo de ejemplo; la vista Stack muestra tres tarjetas 
 ### Lo que falta o conviene decidir
 
 1. **Proyectos de ejemplo**: los 20 proyectos siguen marcados como “Proyecto de ejemplo”. Hay que reemplazarlos por proyectos reales.
-2. **Atribución**: la migración ya se ejecutó en Supabase y los badges aparecen en la vista real. Los estudios siguen en la base aunque ya no se muestren.
+2. **Atribución**: la migración ya se ejecutó en Supabase y los badges aparecen en la vista real. Los estudios se muestran en su timeline y se envían al contexto del chat.
 3. **Producción**: faltan `CLIENT_ORIGIN` y `VITE_API_URL` con las URLs reales.
 4. **Modo oscuro**: los tokens existen, pero no se hizo una revisión visual completa.
 5. **Texto en primera persona en la base**: varias descripciones de `value_propositions` dicen “Atiendo”, “Construyo”, “Diseño”. La interfaz ya habla en plural; si se quiere coherencia total, hay que reescribir esas descripciones en Supabase.
@@ -293,7 +297,7 @@ npm run build
 npm --prefix server run db:check
 ```
 
-`db:check` debe reportar 2 perfiles, 20 proyectos, 5 experiencias, 4 estudios, 21 tecnologías y 13 propuestas. La vista Stack muestra 3 tarjetas de tecnologías, el panel de IA, las 3 experiencias laborales y ninguna sección de estudios.
+`db:check` debe reportar 2 perfiles, 20 proyectos, 5 experiencias, 4 estudios, 21 tecnologías y 13 propuestas. La vista Stack muestra 3 tarjetas de tecnologías, el panel de IA, las 3 experiencias laborales y la sección “Estudios y certificaciones” con los 4 estudios.
 
 ## 10. Convenciones del repositorio
 

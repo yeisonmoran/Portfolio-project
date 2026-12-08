@@ -44,3 +44,9 @@ export function getFeaturedTechnologies(techStack = []) {
 export const EXPERIENCE_TYPE_META = {
   work: { label: 'Experiencia laboral' },
 }
+
+export const EDUCATION_STATUS_LABELS = {
+  completed: 'Completado',
+  in_progress: 'En curso',
+  planned: 'Planeado',
+}

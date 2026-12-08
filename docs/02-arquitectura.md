@@ -62,14 +62,15 @@ Supabase
 ```text
 PortfolioContext
   → ProjectsPage
-  → filterProjects (categoría + tecnología)
+  → ProjectFilters (categoría select + tecnología libre)
+  → filterProjects (categoría exacta + tecnología parcial)
   → paginateItems (10 por página)
   → ProjectCard
   → ProjectDetailPanel
   → ?proyecto=<slug>
 ```
 
-`HomePage` reutiliza `ProjectCard` y enlaza al mismo detalle. Los filtros y la página viven en `useState`; el proyecto abierto se guarda en la URL para que el enlace se pueda recargar o compartir. El panel lateral se comporta como un diálogo: enfoca el cierre, atrapa el foco, cierra con `Escape` y restaura el foco al salir.
+`HomePage` reutiliza `ProjectCard` y enlaza al mismo detalle. `ProjectsPage` guarda los filtros en borrador y los aplicados por separado: el formulario no altera la lista hasta pulsar “Filtrar”, y “Limpiar filtros” restablece ambos. La página vive en `useState`; el proyecto abierto se guarda en la URL para que el enlace se pueda recargar o compartir. El panel lateral se comporta como un diálogo: enfoca el cierre, atrapa el foco, cierra con `Escape` y restaura el foco al salir.
 
 ## Flujo del chat
 
@@ -124,7 +125,7 @@ La validación se hace en el cliente y se repite en el backend.
 
 La guía archivo por archivo, el glosario y la tabla de “si borras esta línea” están en [`08-guia-del-codigo.md`](08-guia-del-codigo.md).
 
-No se usa contexto para los filtros de proyectos: ese estado es local a `ProjectsPage` (`useState` para categoría, tecnología y página). Las funciones puras de `src/data/projects.js` hacen el filtrado y la paginación.
+No se usa contexto para los filtros de proyectos: ese estado es local a `ProjectsPage` (`useState` para los filtros en borrador, los aplicados y la página). Las funciones puras de `src/data/projects.js` hacen el filtrado y la paginación.
 
 ## Decisiones
 

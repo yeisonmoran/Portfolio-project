@@ -8,6 +8,13 @@ const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 const MAX_MESSAGE_LENGTH = 2000
 const HISTORY_LIMIT = 16
+// Además del límite de mensajes, se limita el total de caracteres enviados
+// a Gemini. Así una conversación con mensajes largos no dispara los tokens.
+const HISTORY_MAX_CHARS = 6000
+// El prompt del portafolio cambia poco. Se reutiliza durante dos minutos
+// para no consultar Supabase ni reconstruir el texto en cada mensaje.
+const PROMPT_CACHE_TTL_MS = 2 * 60 * 1000
+let promptCache = { value: '', expiresAt: 0 }
 
 function assertSessionId(sessionId) {
   if (typeof sessionId !== 'string' || !UUID_PATTERN.test(sessionId)) {
@@ -72,10 +79,45 @@ function mapMessage(row) {
 
 function takeRecentConversation(messages) {
   const recentMessages = messages.slice(-HISTORY_LIMIT)
+  const selectedMessages = []
+  let characterCount = 0
 
-  return recentMessages[0]?.role === 'assistant'
-    ? recentMessages.slice(1)
-    : recentMessages
+  // Se recorre desde el final para conservar siempre los mensajes más
+  // recientes. El primero se incluye aunque supere el presupuesto.
+  for (let index = recentMessages.length - 1; index >= 0; index -= 1) {
+    const message = recentMessages[index]
+    const contentLength = message.content?.length ?? 0
+
+    if (
+      selectedMessages.length > 0 &&
+      characterCount + contentLength > HISTORY_MAX_CHARS
+    ) {
+      break
+    }
+
+    selectedMessages.unshift(message)
+    characterCount += contentLength
+  }
+
+  return selectedMessages[0]?.role === 'assistant'
+    ? selectedMessages.slice(1)
+    : selectedMessages
+}
+
+async function getCachedSystemPrompt() {
+  if (promptCache.value && Date.now() < promptCache.expiresAt) {
+    return promptCache.value
+  }
+
+  const portfolio = await getPortfolio()
+  const systemPrompt = buildSystemPrompt(portfolio)
+
+  promptCache = {
+    value: systemPrompt,
+    expiresAt: Date.now() + PROMPT_CACHE_TTL_MS,
+  }
+
+  return systemPrompt
 }
 
 async function ensureSession(client, sessionId) {
@@ -146,8 +188,7 @@ export async function sendChatMessage({ sessionId, message }) {
     ? previousMessages
     : [...previousMessages, userMessage]
 
-  const portfolio = await getPortfolio()
-  const systemPrompt = buildSystemPrompt(portfolio)
+  const systemPrompt = await getCachedSystemPrompt()
 
   const assistantContent = await generateChatReply({
     systemPrompt,

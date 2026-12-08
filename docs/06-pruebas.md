@@ -45,7 +45,8 @@ npm run dev:server
 | Tres tarjetas de tecnologías (React, Node.js y PostgreSQL) con icono, nombre y descripción | Implementado |
 | Selección desde `tech_stack` con `getFeaturedTechnologies` | Implementado |
 | Sección independiente de herramientas de IA | Implementado con ChatGPT, Gemini API y OpenCode |
-| Timeline con las 3 experiencias laborales | Implementado; sin estudios ni proyectos personales |
+| Timeline con las 3 experiencias laborales | Implementado; sin proyectos personales |
+| Timeline de estudios y certificaciones | Implementado con los 4 estudios de `education` (restaurado en la auditoría del 2026-12-07) |
 | Leyenda de tipos | Eliminada; todas las etapas son laborales |
 | Números de etapa generados con el índice de `map()` | Implementado |
 | Logros opcionales renderizados con un segundo `map()` | Implementado |
@@ -479,14 +480,16 @@ Estas pruebas se conservan para repetirlas después de cada cambio. `✓` signif
 - ✓ `GET /api/portfolio` entrega las 21 tecnologías y la vista toma solo React, Node.js y PostgreSQL.
 - ✓ Las tres tarjetas muestran su logo local y su descripción.
 - ✓ El panel de IA conserva ChatGPT, Gemini API y OpenCode con sus logos.
-- ✓ El timeline conserva las 3 experiencias laborales y ningún estudio.
-- Pendiente: revisión visual de las tres tarjetas en escritorio y 390 px.
+- ✓ El timeline conserva las 3 experiencias laborales.
+- ✓ “Estudios y certificaciones” muestra los 4 estudios con institución, título, periodo y estado.
+- Pendiente: revisión visual de las tres tarjetas y de los dos timelines en escritorio y 390 px.
 
 ### Proyectos
 
 - ✓ `GET /api/portfolio` devuelve los 20 proyectos.
 - ✓ La primera página muestra 10 y la segunda los otros 10.
-- ✓ Los filtros funcionan con las categorías y tecnologías reales.
+- ✓ Los filtros funcionan con las categorías reales y la búsqueda libre por tecnología (coincidencia parcial sin distinguir mayúsculas).
+- ✓ “Filtrar” aplica el formulario y “Limpiar filtros” restablece ambos campos y vuelve a la página 1.
 - ✓ El detalle abre el proyecto correcto.
 - ✓ `npm --prefix server run db:check` confirma las nueve tablas y los conteos.
 - Pendiente: validar que los enlaces de demo o repositorio de cada proyecto sean reales.
@@ -517,3 +520,21 @@ Estas pruebas se conservan para repetirlas después de cada cambio. `✓` signif
 - Pendiente: `aria-current` en la ruta activa.
 - Pendiente: contraste en modo oscuro.
 - Pendiente: respeto a `prefers-reduced-motion`.
+
+## Auditoría estricta de requisitos — 2026-12-07
+
+| Prueba | Resultado |
+|---|---|
+| Estudios en Stack | `EducationTimeline` renderiza los 4 estudios con estado “Completado” o “En curso”, periodo, institución y descripción |
+| Estudios en el chat | El prompt incluye “ESTUDIOS Y CERTIFICACIONES” con los 4 registros y el dueño de cada uno |
+| Filtro de categoría | `select` con “Todas las categorías”, `frontend`, `backend` y `fullstack` |
+| Filtro de tecnología | Campo de texto libre con `datalist`; acepta coincidencias parciales como `react`, `post` o `NODE` |
+| Botones de filtros | `Filtrar` envía el formulario; `Limpiar filtros` restablece los valores aplicados |
+| Prueba de funciones puras | 7 casos correctos: sin filtros, categoría, `react`, `post`, `NODE`, sin coincidencias y filtros combinados |
+| Tarjetas de proyecto | Muestran título, resumen, categoría, año y tecnologías (máximo 4 + “+N”) |
+| Detalle de proyecto | Panel con título, resumen, descripción, categoría, año, destacado, tecnologías, aportes principales y enlaces cuando existen |
+| `maxLength` del contacto | Nombre y apellidos 20, correo 160, teléfono 15, descripción 2000 |
+| Optimización del prompt | Recorte por campo, máximo 3 logros por experiencia, 6000 caracteres de historial y caché de 120 s |
+| Verificación del prompt | 10 701 caracteres, secciones `INTEGRANTES`, `PROYECTOS`, `EXPERIENCIAS`, `ESTUDIOS Y CERTIFICACIONES`, `STACK` y `PROPUESTA`, 63 líneas de contexto y ChatGPT presente |
+| `db:check` | 2 perfiles, 20 proyectos, 5 experiencias, 4 estudios, 21 tecnologías, 13 propuestas y todas las filas atribuidas |
+| Lint y build | `npm run lint` y `npm run build` sin errores; CSS 47.10 kB y JS 314.66 kB |

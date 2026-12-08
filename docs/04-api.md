@@ -159,7 +159,7 @@ Respuesta `201`:
 }
 ```
 
-El backend valida los datos, crea la sesión si no existe, guarda el mensaje del usuario antes de llamar a Gemini, carga los últimos 16 mensajes, construye el prompt con el contenido de Supabase y guarda la respuesta del asistente. El prompt incluye el `profileId` de cada experiencia y estudio para que el asistente atribuya cada etapa al integrante correcto.
+El backend valida los datos, crea la sesión si no existe, guarda el mensaje del usuario antes de llamar a Gemini, carga los últimos 16 mensajes con un máximo de 6000 caracteres, construye (o reutiliza durante 120 segundos) el prompt con el contenido de Supabase y guarda la respuesta del asistente. El prompt incluye el `profileId` de cada experiencia y estudio para que el asistente atribuya cada etapa al integrante correcto, y limita cada campo para controlar los tokens.
 
 Si el último mensaje guardado es del usuario y coincide exactamente con el nuevo, el backend reutiliza ese registro en lugar de insertar un duplicado. Así el botón Reintentar no crea dos mensajes del usuario cuando Gemini falló después de guardar el primero.
 
