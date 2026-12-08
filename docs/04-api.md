@@ -257,4 +257,4 @@ Backend (server/): PORT=3001
 
 ## CORS
 
-El backend permite los orígenes definidos en `CLIENT_ORIGIN`, separados por comas. En desarrollo se aceptan `http://localhost:5173` y `http://127.0.0.1:5173`; en producción debe configurarse el dominio real.
+El backend permite los orígenes exactos definidos en `CLIENT_ORIGIN`, separados por comas. Fuera de producción también acepta cualquier puerto de `http://localhost` y `http://127.0.0.1`, porque Vite puede pasar de 5173 a 5174 o 5175 cuando el puerto habitual está ocupado. En producción debe configurarse el dominio real.

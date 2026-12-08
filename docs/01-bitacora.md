@@ -551,3 +551,11 @@ Esta entrada reemplaza la decisión anterior de retirar los estudios: el requisi
 - `chatPrompt.js` compacta cada campo con `CONTEXT_LIMITS`, limita los logros a tres por experiencia y agrega “ESTUDIOS Y CERTIFICACIONES” al contexto. `chatService.js` recorta el historial a 16 mensajes y 6000 caracteres, y cachea el prompt 120 segundos. `geminiService.js` baja `maxOutputTokens` a 800.
 - Verificación: 7 casos de `filterProjects` correctos; prompt de 10 701 caracteres con todas las secciones y 63 líneas de contexto; `db:check` con 2 perfiles, 20 proyectos, 5 experiencias, 4 estudios, 21 tecnologías, 13 propuestas y atribución completa; `npm run lint` y `npm run build` sin errores (CSS 47.10 kB, JS 314.66 kB).
 - Se actualizaron `README.md`, `AGENTS.md` y los documentos 02, 03, 04, 05, 06, 07 y 08 para que las instrucciones de demo y los conteos coincidan con la interfaz actual.
+
+## 2026-12-08 — Corrección CORS cuando Vite cambia de puerto
+
+- Síntoma: con backend y frontend en ejecución, la vista mostraba “No se pudo conectar con el servidor”.
+- Causa: quedaban dos procesos de Vite vivos. El puerto 5173 ya estaba ocupado, así que la nueva terminal publicó el frontend en 5174; pero `CLIENT_ORIGIN` solo autorizaba 5173 y el navegador bloqueaba el `fetch` por CORS. `apiClient.js` convierte ese `TypeError` en `CONNECTION_ERROR`.
+- Corrección: fuera de producción, Express también acepta `localhost`/`127.0.0.1` en cualquier puerto. En producción manda únicamente `CLIENT_ORIGIN`.
+- Corrección secundaria: `server/src/server.js` ahora usa `env.port`, cuyo valor por defecto es 3001, en vez de repetir un `3000` distinto al puerto esperado por el frontend.
+- Verificación: `/api/health` respondió 200 y devolvió `Access-Control-Allow-Origin` para 5173, 5174 y 5175; `npm run lint` pasó sin errores.

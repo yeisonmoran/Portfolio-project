@@ -17,9 +17,21 @@ const clientOrigins = (
   .map((origin) => origin.trim())
   .filter(Boolean)
 
+const isProduction =
+  process.env.NODE_ENV?.trim().toLowerCase() === 'production'
+
+// Vite puede pasar al puerto 5174/5175 si el 5173 ya está ocupado. En
+// desarrollo se acepta cualquier puerto local; en producción solo mandan
+// los orígenes exactos declarados en CLIENT_ORIGIN.
+const LOCAL_DEVELOPMENT_ORIGIN =
+  /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/iu
+
 export const env = {
   port: Number.isFinite(parsedPort) ? parsedPort : 3001,
   clientOrigins,
+  corsOrigins: isProduction
+    ? clientOrigins
+    : [...clientOrigins, LOCAL_DEVELOPMENT_ORIGIN],
   clientOrigin: clientOrigins[0],
   supabaseUrl: process.env.SUPABASE_URL?.trim() || '',
   supabaseServiceRoleKey,

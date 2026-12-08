@@ -158,7 +158,7 @@ Cualquier ruta desconocida muestra un mensaje claro y un enlace para volver al i
 
 - Express 5 en un paquete independiente dentro de `server/`.
 - Rutas, controladores y servicios separados por responsabilidad.
-- CORS limitado a los orígenes configurados en `CLIENT_ORIGIN`.
+- CORS limitado en producción a los orígenes configurados en `CLIENT_ORIGIN`; en desarrollo también acepta `localhost`/`127.0.0.1` en cualquier puerto, por si Vite cambia de 5173 a 5174 o 5175.
 - Límite de 100 KB para el cuerpo JSON.
 - Validación de contacto y chat antes de consultar la base o Gemini.
 - Manejo centralizado de errores con códigos como `VALIDATION_ERROR`, `DATABASE_NOT_CONFIGURED`, `AI_TIMEOUT` y `AI_RATE_LIMITED`.
@@ -239,7 +239,7 @@ Cualquier valor con prefijo `VITE_` se incluye en el bundle del navegador. Nunca
 | Variable | Obligatoria | Descripción |
 |---|---|---|
 | `PORT` | No | Puerto de Express. Por defecto `3001`. |
-| `CLIENT_ORIGIN` | No | Orígenes permitidos por CORS, separados por coma. Por defecto `http://localhost:5173,http://127.0.0.1:5173`. |
+| `CLIENT_ORIGIN` | No | Orígenes exactos permitidos por CORS en producción, separados por coma. Por defecto `http://localhost:5173,http://127.0.0.1:5173`. En desarrollo también se acepta cualquier puerto de `localhost`/`127.0.0.1`. |
 | `SUPABASE_URL` | Sí | URL del proyecto de Supabase. |
 | `SUPABASE_SECRET_KEY` | Sí* | Secret key de Supabase (`sb_secret_...`). |
 | `SUPABASE_SERVICE_ROLE_KEY` | Sí* | Alternativa heredada a la secret key. Usar solo una de las dos. |
